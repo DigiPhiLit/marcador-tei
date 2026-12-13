@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://dracor.org/schema.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="fil000001" xml:lang="es">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title type="main">El cablegrama fatal</title>
+        <title type="sub">Intermedio histórico en un acto</title>
+        <author>
+          <persName><forename>Severino</forename> <surname>Reyes</surname></persName>
+          <idno type="wikidata">Q3548400</idno>
+        </author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher xml:id="dracor">DraCor</publisher>
+        <idno type="URL">https://dracor.org</idno>
+        <availability>
+          <licence target="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="digitalSource">
+          <ref target="https://www.cervantesvirtual.com/">Biblioteca Virtual Miguel de Cervantes</ref>
+        </bibl>
+        <bibl type="originalSource"><author>Severino Reyes</author>: <title>El cablegrama fatal</title>. <pubPlace>Manila</pubPlace>: <publisher>Imprenta de I. R. Morales</publisher>, <date when="1916">1916</date>.</bibl>
+        <listEvent>
+          <event type="print" when="1916">
+            <desc/>
+          </event>
+          <event type="premiere" when="1915-12-30">
+            <desc/>
+          </event>
+        </listEvent>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <particDesc>
+        <listPerson>
+          <person xml:id="marques_de_pena_plata" sex="MALE">
+            <persName>Marqués de Peña Plata</persName>
+          </person>
+          <person xml:id="viejo_general" sex="MALE">
+            <persName>El Viejo General</persName>
+          </person>
+          <person xml:id="padre_labarriga" sex="MALE">
+            <persName>Padre Labarriga</persName>
+          </person>
+          <person xml:id="ministro_de_la_guerra" sex="MALE">
+            <persName>El Ministro de la Guerra</persName>
+          </person>
+          <person xml:id="ministro_de_ultramar" sex="MALE">
+            <persName>El Ministro de Ultramar</persName>
+          </person>
+          <person xml:id="caballero_1" sex="MALE">
+            <persName>Caballero 1º</persName>
+          </person>
+          <person xml:id="caballero" sex="MALE">
+            <persName>Caballero</persName>
+          </person>
+          <person xml:id="en_ordenanza" sex="MALE">
+            <persName>En ordenanza</persName>
+          </person>
+          <person xml:id="ordenanza" sex="MALE">
+            <persName>El Ordenanza</persName>
+          </person>
+          <personGrp xml:id="todos" sex="UNKNOWN">
+            <name>Todos</name>
+          </personGrp>
+          <person xml:id="m" sex="MALE">
+            <persName>El M</persName>
+          </person>
+        </listPerson>
+      </particDesc>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-11-24">Codificación generada con Marcador TEI-DraCor (LINHD-UNED). Método: reglas (procesamiento por lotes). Requiere revisión filológica.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <front>
+      <div type="front">
+        <p>El Cablegrama Fatal INTERMEDIO HISTORICO EN UN ACTO POR D. Severino Reyes DEDICADO AL FUEBLO FILIPINO MANILA, 1916 IMPRENTA DE I. R. MORALES Plaza Miranda Guiapo.</p>
+        <p>"EL CABLEGRAMA FATAL" INTERMEDIO HISTÓRICO ESCRITO POR SEVERINO REYES EXPRESAMENTE PARA LA COMPAÑÍA TORRIJOS-BLAY QUE ACTÚA EN EL Teatro Zorrilla de Manila, PARA REPRESENTARLO EL DIA 30 DE DICIEMBRE DE 1915, 19º ANIVERSARIO DE LA MUERTE DEL ILUSTRE PATRICIO FILIPINO Dr. José Rizal y Mercado MANILA 1916 impretira, librería y Papetería de l. R. Morales Plaza Miranda. Quiapo.</p>
+      </div>
+      <castList>
+        <head>REPARTO</head>
+        <head>ACTORES</head>
+        <head>PERSONAJES</head>
+        <castItem>
+          <role corresp="#marques_de_pena_plata">Marqués de Peña Plata</role>
+          <actor>SR. TORRIJOS</actor>
+        </castItem>
+        <castItem>
+          <role corresp="#viejo_general">Un viejo General</role>
+          <actor>ALCALÁ</actor>
+        </castItem>
+        <castItem>
+          <role corresp="#padre_labarriga">Padre Labarriga</role>
+          <actor>SANJUÁN</actor>
+        </castItem>
+        <castItem>
+          <role corresp="#ministro_de_la_guerra">El Ministro de la Guerra</role>
+          <actor>CORNADO</actor>
+        </castItem>
+        <castItem>
+          <role corresp="#ministro_de_ultramar">El Ministro de Ultramar</role>
+          <actor>SERRA</actor>
+        </castItem>
+        <castItem>
+          <role corresp="#caballero_1">Caballero 1º</role>
+          <actor>MARTINEZ</actor>
+        </castItem>
+        <castItem>
+          <role corresp="#caballero">Caballero</role>
+          <actor>FARRÁS</actor>
+        </castItem>
+        <castItem>
+          <role corresp="#en_ordenanza">En ordenanza</role>
+          <actor>GALLARI</actor>
+        </castItem>
+      </castList>
+      <div type="front">
+        <p>La acción pasa en Madrid; en la tarde del 30 de Diciembre de 1896, en el Ministerio de la Guerra. Época contemporánea.</p>
+        <p>Derecha e izquierda del espectador.</p>
+        <p>(1).—Un viejo General, de carácter gruñón, de muy mal genio.</p>
+        <p>(2) —Padre Labarriga, sacerdote, vestido de paisano. NOTA:—Todos los demás personajes menos el Ordenanza irán vestidos de levita. El viejo General, él Marqués de Peña Plata, y el Ministro de la Guerra con fagin de General.</p>
+        <p>¿Y..., a usted, quién le presenta?... Es la primera vez en mi vida de escritor,—si así se puede llamar a un hombre que para el público escribe,— que un amigo me pide un prólogo para una obra suya.</p>
+        <p>Tratándose de quien es el amigo y del gusto con que hacemos todo cuanto y nos demanda, nos parece de perlas el escribir para presentarle; y mucho más cuando él no necesita de presentaciones y quizá el que presenta debía ser el presentado; pero en la obra que hemos de precederle es para nosotros asunto tan espinoso como delicado, el revolver cosas que necesariamente tienen que sacarse a colación por haber causado alguna polvareda el manuscrito de este INTERMEDIO HISTÓRICO, como su autor lo titula, aún antes de su representación. Pero todos estos prejuicios y elucubraciones, de los espíritus esaltados se petrificaron para resolverse después en un momento de entusiasmo, en una prolongada, salva de aplausos que culminó gallardamente en apoteosis luminosa como premió a las gallardías y altiveces del talento preclaro y diamantino del autor de EL CABLEGRAMA FATAL, tan traído y llevado por unos y otros. Todos los que lean este libro conocerán á don Severino Reyes, pues su labor y talento le han hecho acreedor meritísimo a su popularidad en Filipinas como autor de obras teatrales.</p>
+        <p>EL CABLEGRAMA FATAL es un apropósito de palpitante actualidad y que ha sido hecho por su autor en pocas horas, apremiado por el deseo de dar algo altamente patriótico al público filipino en la noche de <pb n="10"/>décimonono aniversario del más ilustre de los patricios Dr. Jose Rizal y Mercado.</p>
+        <p>No necesita el autor de WALANG SUGAR de galeatos ni de críticas para triunfar a decaer en el espíritu público. Don Severino Reyes posée el alto sentido de la adaptación, movimiento y mecanismo teatrales; y más que nada arraiga en él el secreto de los gustos, aficiones y resortes mágicos que enloquecen y hacen conmover esas ocultas fibras pasionales de sus espectadores. Vino a la escena con una constancia y un brío desconocidos hasta hoy en Filipinas, creando casi se puede decir, él solo, una escuela teatral por la cual senda han desfilado unos cuantos autores con más o menos fortuna.</p>
+        <p>Cuando se llevó a la escena rápida y apremiantemente el manuscrito de la obra que nos ocupa, corrieron de boca en boca frases poco halagüeñas que hubieran desconcertado a otro autor que no fuera del temple y capacidad de nuestro querido don Severino; pero él, recibió con fría parsimonia todos los CUCHICHEOS que a su alrededor se alzaban y con uno inconmovible calma en su habitual temperamento, continuó imperturbable, paseando lentamente por el escenario del Teatro Zorrilla mientras tras los actores ensayaban su INTERMEDIO HISTÓRICO EL CABLEGRAMA FATAL.</p>
+        <p>Llegó el encono de los impresionables a mandar a los intérpretes de la obra anónimos deprimentes que causaron en algunos de ellos hondos temores de conflicto con el público; pero ante la calma y la sangre fría del padre del libreto, todos se sentían animados de valor; y la obra llegado el día y la hora señalados en el programa, se representó.</p>
+        <p>Los que ocupaban butacas y palcos, iban predispuestos y prontos a protestar de las atrocidades y del libelo que allí se iba a perpetuar en aquella noche memorable; y es claro, la zozobra, el mal estar y los murmullos hervían en los entreactos, comentando el <pb n="11"/>atropello. Llegó el momento supremo, se alzó la cortina y todas tus caras estaban hoscas y presentado perfiles violáceos de indignación; pero a medida que los actores avanzaban en el diálogo y los personajes que integraban la trama se iban despojando de aquella expresión de ferocidad con que le vulgaridad les había sambenitado, los perfiles se fueron ablandando, los cuerpos fueron tomando otras posturas menos trágicas y las comisuras labiales se desplegaron sabiamente para dar paso a una placidez respasana.</p>
+        <p>. Y a este paso, a la primera escena, ya se había metido en el bolsillo, como vulgarmente se dice, el actor, a la fiera, que llegó de uñas para condenarle enérgicamente; y surgió el primer plano y después de este atrevido, toda la sala unánime prorrumpió en un estampido de aprobación. El autor de EL CABLEGRAMA FATAL no se inmutó; esperaba este desenlace; y a poco en uno de los diálogos, ya al final, resonaron varias voces, gritando: ¡El autor! ¡el autor! y en un trivajo de palmas y vitores fué sacado a escena el veterano, el esforzado soldado del arte teatral en Filipinas. A don Severino le debemos mucho todos los filipinos; ha extirpado la perniciosa comedia de MORO-MORO que tan mal decía de los gustos de nuestras masas y tan deprimente efecto causaba en la apreciación del extranjero que nos visitaba y nos juzgaba con rápida y displicente sonrisa.</p>
+        <p>Don Severino ha formado en Filipinas un teatro tagalo y ha inducido a muchos, con su ejemplo y desinterés de abnegado a que escriben y fomenten el drama, la tragedia, la zarzuela, en idioma vernacular. El romance castellano también D. Severino ha producido bastantes obras, todas ellas con buena y brillante, aceptación.</p>
+        <p>Se necesita tener no lo han constante y bien templada como la suya para el trabajo y el sacrificio para continuar hasta hoy aferrado a su idea y <pb n="12"/>luchando constantemente con la idiosincrasia del populacho y con la escasez de ambiente y de orientación; y más que nada con la extremada aflicción en que está hasta hoy el arte teatral; pues no contamos ni con un teatro que reuna condiciones idóneas para albergar cinco o seis mil almas y poder abaratar el precio de la entrada para que se ilustre nuestro público y se lucre el autor. Pero dejemos aparte estas consideraciones, para fijarnos en el asunto y trama de la obra, que la podemos juzgar con cuatro palabras se le pidió al autor de EL CABLEGRAMA FATAL un libreto ligero, de actualidad palpitante, de momento, en un asunto tan trascendental como el fusilamiento de Risul, para ser representado una sola noche, sin miras de lucro, y para una velada, a la que sabía positivamente habían de asistir españoles peninsulares, hijos de estos, y otras entidades, además del público filipino, simpatizadores todos más o menos de España y su obra en Filipinas; y tuvo el raro talento don Severino de tocar este tema candentísimo y expuesto a toda clase de criticas, sin herir las susceptibilidades ni de los unos ni de los otros. Esto, señores, digase lo que se quiera, es audacia, decisión, talento, tacto y habilidad escénicas.</p>
+        <p>Cualquiera que juzgue la obra de don Severino Reyes, tiene que reconocer en él un civismo muy por encima de todos los que hoy alardean de hombres intachables y condescendientes en asuntos de esta índole. Así lo reconocieron todos los elementos disidentes que momentos antes de levantarse el telón atacaban ferozmente su atrevimiento. Así también lo oímos de los españoles que asistieron, atraídos por los eternos chismógrafos del Manila maldiciente.</p>
+        <p>Y... ¿para que más, lector?</p>
+        <p>Ahí tienes la obra, léela entera, desmenúzala párrafo por párrafo y me darás la razón.</p>
+        <p>José Sedano.</p>
+        <p>Manila, 12 de Abril, de 1916.</p>
+      </div>
+    </front>
+    <body>
+      <div type="act" n="1">
+        <head>ACTO UNICO</head>
+        <div type="scene" n="1">
+          <head>ESCENA I.</head>
+          <stage>En el despacho del Ministro de la Guerra. EL MINISTRO DE LA GUERRA,—CABALLERO 1º — CABALLERO 2º—EL VIEJO GENERAL Y EL ORDENANZA.</stage>
+          <sp who="#ministro_de_la_guerra">
+            <speaker>EL M. DE LA GUERRA.</speaker>
+            <p>Señores, yo no sé, cada vez me resulta esto más nebuloso. <stage>(Acaba de leer unos papeles.)</stage> Los partes que recibo se contradicen entre sí; mientras que esas benditos curitas......</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GENERAL</speaker>
+            <p>¡Benditos curitas! ¡recontra!</p>
+          </sp>
+          <sp who="#ministro_de_la_guerra">
+            <speaker>EL M. DE LA GUERRA</speaker>
+            <p>Me envían notas oficiosas muy tranquilizadoras, en las que me dicen que aquello va bien; que las aprehensiones indicadas por ellos, están dando el resultado apetecido, y que la rebelión será sofocada en breve tiempo; en cambio los partes oficiales son muy lamentables y dicen todo lo contrario: que aquello está peor, que arde la tea revolucionaria en todas partes. ¡Crean ustedes que hay para volverse loco!</p>
+          </sp>
+          <sp who="#caballero_1">
+            <speaker>CABALLERO 1º</speaker>
+            <p>Me parece, mi General, que allá se están enredando las cosas de manera tal, que todo se vuelve enigmático.</p>
+          </sp>
+          <pb n="14"/>
+          <sp who="#caballero">
+            <speaker>CABALLERO 2º</speaker>
+            <p>Estamos completamente desorientados.</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>¡Y locos! ¡recontra! ¡Se ha hecho un lío de cinco mil demonios! ¡recontra! ¡Me dan ganas de ponerme delante de los mios y gritar... ¡recontra!</p>
+          </sp>
+          <sp who="#caballero_1">
+            <speaker>CABALLERO 1º</speaker>
+            <p>Pero, ¿qué gritaría usted, mi General?<stage>(En tono de broma, pero sin ofender.)</stage></p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>¡Recontra! ¡gritaría! ¡Abajo los culpables! ¡anularlos y castigarlos...! ¡recontra!</p>
+          </sp>
+          <sp who="#caballero">
+            <speaker>CABALLERO 2º</speaker>
+            <p>¡Uf!</p>
+          </sp>
+          <sp who="#caballero_1">
+            <speaker>CABALLERO 1º</speaker>
+            <p>¡Eso es muy comprometido, mi General!</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL.</speaker>
+            <p>¡¡Re...!!</p>
+          </sp>
+          <sp who="#ordenanza">
+            <speaker>EL ORDENANZA</speaker>
+            <p>Su Excelencia el señor Marqués de Peña Plata.</p>
+          </sp>
+          <sp who="#caballero_1 #caballero">
+            <speaker>CABALLEROS 1º y 2º</speaker>
+            <p>¡El General Blanco!</p>
+          </sp>
+        </div>
+        <div type="scene" n="2">
+          <head>ESCENA II.</head>
+          <stage>DICHOS Y EL MARQUÉS DE PEÑA PLATA. Saludos, etc., etc.. LA V. I. F. ELR AA. ¿Qué hay? ¿Se ha recibido alguna nueva</stage>
+          <sp who="#ministro_de_la_guerra">
+            <speaker>EL M. DE LA GUERRA.</speaker>
+            <p>Compañero, seguimos con las contradicciones y más contradicciones. ¡Estamos peor!</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA.</speaker>
+            <p>Quiere decir, que el caos continúa....</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>Ramón. Ramón, ¿qué bien lo han hecho, eh? ¡recontra! Relevarte para embrollarlo todo. ¡Ahora, que baje Manuel y que lo desenrede! ¡Recontra! ¡Si me autorizara el Rey, lo arreglaría todo en un periquete, en menos tiempo que se fuma un cigarro: ya lo creo que lo arreglaría. Pero caerán cabezas, millares de cabezas, ¡recontra!</p>
+          </sp>
+          <sp who="#caballero">
+            <speaker>CABALLERO 2º</speaker>
+            <p>Entonces si que no quisiera ser filipino y encontrarme en Filipinas.</p>
+          </sp>
+          <sp who="#caballero_1">
+            <speaker>CABALLERO 1º</speaker>
+            <p>Ni yo tampoco.</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>¿Cómo? ¿qué se han creído? ¿qué he de continuar con esa política del terror? ¿con esas prácticas inquisitoriales? ¡Tonto fuera! ¡La revolución no se sofoca así.</p>
+          </sp>
+          <pb n="17"/>
+          <sp who="#caballero">
+            <speaker>GABALLERO 2º</speaker>
+            <p>Como dijo usted, que caerán cabezas... creí que...</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>Si señor; caerán cabezas, pero serán cabezas de esos bergantes que tanto daño están haciendo a España, ¡recontra! ¡Si me autorizara el Rey! ¡Si pudiera volver a Filipinas con amplios poderes, ¡recontra! ¡sería otra cosa! ¡recontra!</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA.</speaker>
+            <p>No es posible, compañero, no es posible. Todo nuestro buen deseo tiene que estrellarse. contra ese bloque. Hoy en el estado en que se halla aquello, el que ha de desempeñar el cargo de Gobernador General de Filipinas, para que saliera airoso y resulten un éxito sus gestiones tendrá que gobernar a lo Don Pedro el Cruel; en eso tiene razón mi compañero, <stage>(Al viejo General.)</stage> pues, no siendo así nequa-quam; forzosamente irá al fracaso.</p>
+          </sp>
+          <sp who="#caballero_1">
+            <speaker>CABALLERO 1º</speaker>
+            <p>Mi General, no sólo en las actuales circunstancias, aún en tiempo de paz, meterse a gobernar Filipinas, es meterse en laberintos; no en vano dicen los del bloque, que un lego, de un convento vale mil veces más que un Gobernador en Filipinas. En Filipinas los que gobiernan son ellos, y los responsables somos nosotros: ¡que bonito!</p>
+          </sp>
+          <sp who="#caballero">
+            <speaker>CABALLERO 2º</speaker>
+            <p>¡Qué cómodo!</p>
+          </sp>
+          <pb n="20"/>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+            <p>Esa es una verdad como un templo; léase la Historia. No hablemos más de los Bustamantes y de los Ronquillos, que siendo Gobernadores Generales de Filipinas murieron cargados de cadenas en un tétrico calabozo, y todo por obra y gracia de ese funesto bloque: hablemos sólo de nuestros contemporáneos. Todo el mundo sabe lo que le pasó al pobre Jovellar, que en paz descanse; cuando quiso sentar la mano y dar fin a los excesos, demasías y crímenes que allá se cometían por ciertos elementos del bloque; visitó personalmente el sitio denunciado por el pueblo indignado, y efectivamente Jovellar pudo comprobar con sus propios ojos la existencia de los hechos que motivaban la denuncia; hechos que horrorizarían al más empedernido mortal: pero, precisamente, cuando mi compañero Jovellar empezaba a tomar cartas en el asunto... ¡pum! un lacónico cablegrama del Ministro de Ultramar, que dice: “Jovellar, no se meta en esas cosas." El pobre Jovellar: como ustedes comprenderán se quedó... en el término medio; disgustadísimo y desengañado, dejó en manos de su segundo Cabo, el Gobierno, y tranquilamente se refugió como un anacoreta en el edificio de la traida de aguas de Carriedo en San Juan del Monte, y allí esperó el día de la terminación de su mando, para volver a España.</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>¡Recontra! si me sucediera un caso parecido; maldito el caso que haría yo del cablegrama del Ministro; primero haría yo lo que a mi me saliera de la real gana, y después, que arda Troya, ¡recontra!</p>
+          </sp>
+          <pb n="21"/>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+            <p><stage>(Pensativo.)</stage> Recuerdo aún de qué enfermedad fingió aquejarse el pobre Jovellar...</p>
+          </sp>
+          <sp who="#caballero_1">
+            <speaker>CABALLERO 1º</speaker>
+            <p>Creo que de una disentería aguda...</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+            <p>No; de una indigestión de aliguí.</p>
+          </sp>
+          <sp who="#caballero">
+            <speaker>CABALLERO 2º</speaker>
+            <p>¿Y qué es eso de aliguí?</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+            <p>Nosotros, los que hemos estado en Filipinas, lo conocemos: es la gordura encarnada de los mariscos, los cangrejos son los que la dan más.</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>Lo conozco; los chinos dicen que el aliguí es muy sustancioso y tiene virtudes medicinales.</p>
+          </sp>
+          <sp who="#caballero">
+            <speaker>CABALLERO 2º</speaker>
+            <p>¡Caramba! ¡muy buenas virtudes!</p>
+          </sp>
+          <sp who="#ordenanza">
+            <speaker>EL ORDENANZA</speaker>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>El Padre Labarriga.</speaker>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>Este si que es un mal aliguí.</p>
+          </sp>
+        </div>
+        <div type="scene" n="3">
+          <head>ESCENA III</head>
+          <stage>DICHOS Y EL PADRE LABARRIGA Saludos, etc., etc.</stage>
+          <sp who="#ministro_de_la_guerra">
+            <speaker>EL M. DE LA GUERRA</speaker>
+            <p>¿Qué hay, Pater? ¿hay alguna novedad? ¡Tiene S. R. la faz demudada! ¿sucede algo grave?</p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA.</speaker>
+            <p>¿Qué si hay novedad? ¡Mucha; tremenda, tremebunda, horripilante, señores, horripilante!...</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>TODOS.</speaker>
+            <p>¿Eh?...<stage>(Con ansiedad.)</stage></p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA.</speaker>
+            <p>Señores, un hermano mío, quizá el más sagaz de todos nosotros...</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>Y sin quizás, ¡recontra! ¡Si sois todos sagaces! ¡recontra!</p>
+          </sp>
+          <sp who="#ministro_de_la_guerra">
+            <speaker>EL M. DE LA GUERRA</speaker>
+            <p>Siga usted, Pater, siga usted.</p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA</speaker>
+            <p>Mi buen hermano, por su habilidad, y medios muy ladinos, consiguió que una ahijada suya le revelase el secreto de su esposo; un secreto, señores, ¡que eriza los cabellos! ¡El cuerpo del delito, lo tengo yo, señores! <stage>(Crece la ansiedad.)</stage> ¡Los indios se han conjurado para cortar el coco a todos los españoles allí residentes! ¡Pásmense!</p>
+          </sp>
+          <stage>(Todos, asustadísimos.)</stage>
+          <pb n="25"/>
+          <sp who="#caballero_1 #caballero">
+            <speaker>CABALLEROS 1º y 2º</speaker>
+            <p>¡Pobres hermanos nuestros!</p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA</speaker>
+            <p>La buena mujer, por la salvación de su robo a su esposo criminal el testimonio, seña maldita, ante la cual los indios presjuramento de cumplir con lo acordado. Labarriga saca de la bolsa un mandil ma del grado noveno, y con voz grave, dice:) emeceos! ¡He aquí la enseña horrenda; la la del castila cercenada y el fatídico pu- ¡el indio!<stage>(El Pater observa si ha hecho efecto dramático, y ve que resultó lo contrario, pues todo el mundo se echa a reir a manera batiente.)</stage></p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+            <p>Reverendo Pater. Estais tocando el violón la orquesta.<stage>(Risas.)</stage></p>
+          </sp>
+          <sp who="#caballero_1">
+            <speaker>CABALLERO 1º</speaker>
+            <p>¡Metió la pata!</p>
+          </sp>
+          <sp who="#caballero">
+            <speaker>CABALLERO 2º</speaker>
+            <p>¡Hasta el corvejón!</p>
+          </sp>
+          <stage>(El P. Labarriga queda corrido.)</stage>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>¡Recontra! con descubrimientos como el que de llevar a cabo su sagaz hermano, muy quedaría arreglado el Archipiélago. ¡Recontra! ¡Vuestro miedo cerval, os hace ver y veis enemigos de España hasta en cido. ¡Recontra! <pb n="26"/>MANDIL MASÓNICO DEL GRADO 9º Presentado por el Padre Labarriga como prueba.</p>
+          </sp>
+        </div>
+        <div type="scene" n="4">
+          <head>Escena 3ª- Página 18</head>
+          <pb n="27"/>
+          <sp who="#m">
+            <speaker>EL M.</speaker>
+            <p>DE F. FLATA Ese es un mandil masónico que usan los del grado noveno, y por tanto, esa tela no tiene nada que ver con la revolución. Lo que S. R. teme, no sucederá, le aseguro, porque los filipinos no odian a los españoles; me consta.</p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA.</speaker>
+            <p><stage>(Con risa satánica.)</stage> ¿Si no odian los indios a los españoles, por qué se levantan en armas?</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+            <p><stage>(Con marcada intención.)</stage> Reverendo Pater, eso no debéis de preguntarlo siquiera; harto sabéis porqué motivo ¡vaya!</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>¡Recontra! ¿Y por que ese empeño que tenéis en llamar indio al nativo del Archipiélago eso es pernicioso, muy pernicioso; sabéis que para un nativo es un insulto el llamarle indio, ¿por qué lo hacéis adrede, para mortificarles? ¿cuesta algo llamarles por su verdadero nombre: filipinos? ¡Recontra! No quisiera llamaros ingratos, pero vuestra conducta os hace acreedores a tal calificativo. ¿Por qué desprecias a ese pueblo que os ha colmado de bienestar, prosperidad e inmensas haciendas? ¿Puede haber en el orbe entero mejor vida que la regalada que gozais en Filipinas? ¡Recontra!</p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA.</speaker>
+            <p>Pero, mi Gene...</p>
+          </sp>
+          <sp who="#ordenanza">
+            <speaker>EL ORDENANZA</speaker>
+            <p>El Excelentísimo señor Ministro de Ultramar.</p>
+          </sp>
+        </div>
+        <div type="scene" n="5">
+          <head>ESCENA IV.</head>
+          <stage>DICHOS Y EL MINISTRO DE ULTRAMAR. Saludos, etc., etc. EE M. DE ULTRAMAR (Entregando al de la Guerra un cablegrama.) Leed ese cablegrama. (Todos pendientes de la lectura.)</stage>
+          <sp who="#ministro_de_la_guerra">
+            <speaker>EL M. DE LA GUERRA</speaker>
+            <p><stage>(Lée.)</stage> "Rizal fusilado.—Polavieja."</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>TODOS.</speaker>
+            <p>¡Rizal fusilado!<stage>(Consternación.)</stage></p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+          </sp>
+          <stage>(Coge el cablegrama y lo le para si.)</stage>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA</speaker>
+            <p>
+              <stage>(Poniendo los ojos en alto. ¡Por fin! ¡Gracias! agere Domine!</stage>
+            </p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>¡Gratias agere domine per pecatum vuestram! ¡Recontra!</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA.</speaker>
+            <p>Se salieron con la suya. ¡Rizal fusilado!</p>
+          </sp>
+          <sp who="#ministro_de_ultramar">
+            <speaker>EL M. DE ULTRAMAR.</speaker>
+            <p>Quiere decir, que lo que no quiso hacer don Ramón lo hizo un don Camilo.</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+            <p>Ya me pedían que yo fusilara a diestro y siniestro, a lo que siempre les contestaba que <pb n="31"/>para fusilar hay tiempo; que fusilar es fácil; lo que es dificil, es, no fusilar.</p>
+          </sp>
+          <sp who="#ministro_de_ultramar">
+            <speaker>EL M. DE ULTRAMAR</speaker>
+            <p>Nos ha dado una sorpresa don Camilo.</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+            <p>¿Pero, qué crimen la cometido Rizal para que mereciera esa horrible pena? ¿Se ha podido evidenciar por ventura, que Rizal tuviese que ver con la revolución?</p>
+          </sp>
+          <sp who="#ministro_de_ultramar">
+            <speaker>EL M. DE ULTRAMAR.</speaker>
+            <p>Rizal no ha tenido arte ni parte en esa rebelión. Rizal no era partidario del levantamiento.</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA.</speaker>
+            <p>Entonces, ¿por qué le han fusilado?</p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA</speaker>
+            <p>¡Caramba con don Ramón! ¿quiere su excelencia más motivo todavía? ¿Rizal, no es el autor del "Noli me tangere"? Pues basta y sobra. El Noli es un libro asqueroso, anti-español y abiertamente separatista.</p>
+          </sp>
+          <sp who="#caballero">
+            <speaker>CABALLERO1º</speaker>
+            <p>Señores, yo he leído el "Noli me tangere," y dispense el Pater que yo declare que no he visto en el libro nada de lo que su Reverencia dice.</p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA</speaker>
+            <p>¿Que no, eh?</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+            <p>Su autor me regaló un ejemplar y yo lo <pb n="32"/>he leido de cabo a rabo. ¿Lo ha leído su reverencia?</p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA</speaker>
+            <p>No; porque no leo libros condenados.</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+            <p>Dispense. Pater, que le diga, que entonces su reverencia está hablando de memoria.</p>
+          </sp>
+          <sp who="#caballero_1">
+            <speaker>CABALLERO 1º</speaker>
+          </sp>
+          <stage>(Otra metidura.)</stage>
+          <sp who="#caballero">
+            <speaker>CABALLERO 2º</speaker>
+          </sp>
+          <stage>(También hasta el corvejón.)</stage>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>¿Y quién lo ha condenado?</p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA</speaker>
+            <p>El Prelado Metropolitano de Manila.</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>¡Ah!</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA.</speaker>
+            <p>Señores: un detalle y verán lo que son las cosas; ese Prelado que según el Pater ha condenado la obra de Rizal, fué el mismo que cuando no era más que un simple sacerdote, catedrático de una Universidad y fué consultado por el Arzobispo Payo, que era entonces el prelado de Manila, cuando apareció en Filipinas el "Noli me tangere", después de leer el libro, expuso su imparcial parecer, diciendo: “Desgraciadamente no encuentro motivo para condenar el libro y excomulgar a su autor, pues no <pb n="35"/>contiene nada contra el dogma católico". Pero hoy ese mismo señor, cambiando de opinión, lo condena. ¡Nada, son cosas de la vida!</p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA</speaker>
+            <p>¡Lo ignoro! ¡no estoy enterado de ese talle, mi General!</p>
+          </sp>
+          <sp who="#viejo_general">
+            <speaker>EL VIEJO GRAL</speaker>
+            <p>¡Recontra! ¡qué falsarios! irecontra!</p>
+          </sp>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA</speaker>
+            <p>Señores, para mi el "Noli me tangere", no es más que un toque de atención, una advertencia del médico leal, del amigo sincero, que dijo:—“Madre España, tu hija Filipinas está enferma y bastante grave; pero puede aún salvarse si acudes a tiempo". Pero la madre, en vez de dar crédito al sincero Doctor, lo desprecio y ratificó su confianza a la pérfida nodriza que cuidaba de la niña. Y ya veis; hoy ya es tarde; demasiado tarde; la crisis se ha presentado; el desenlace fatal esta encima. ¡La hija se muere!</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>TODOS.</speaker>
+            <p>¡Si, demasiado tarde!</p>
+          </sp>
+          <sp who="#padre_labarriga">
+            <speaker>EL P. LABARRIGA</speaker>
+          </sp>
+          <stage>(¡Qué mal me están poniendo aquí!) (Se escurre y vase.)</stage>
+          <sp who="#marques_de_pena_plata">
+            <speaker>EL M. DE P. PLATA.</speaker>
+            <p><stage>(Coge el cablegrama y lo tritura entre los dedos.)</stage> Este cablegrama fatal, nos anuncia, señores, un desastre, una sensible, desgracia <pb n="36"/>nacional. ¡Qué hemos perdido a Filipinas para siempre! <stage>(Pausa.)</stage> En este solemne instante, ese pueblo a quién hemos dado nuestro corazón, nuestra alma, nuestra lengua y modelado por más de tres siglos sus costumores a las nuestras, ese pueblo, que es hoy la codicia de los extraños y llamado por nuestros egregios poetas, la rica Perla del Oriente, la joya de más preciado valor que adorna la Corona de España, hoy, señores, en este momento, esa joya se desprende del sitio donde está engarzada. An!... Nuestro imperdonable error, ha matado al unico hombre que podría servirnos de valioso puente para que España, nuestra sana España, pueda llegar al corazón de ese digno pueblo, que solo nos pide un poco de justicia. DIRIGIÉNDOSE AL PÚBLICO Público muy respetado; el libreto ha concluido, y lo que en él ha ocurrido por la historia está probado. Es un hecho consumado que Filipinas no es parte de España; ya su estandarte aquí arriado ya está; pero España vivirá en las almas por su Arte.</p>
+          </sp>
+          <stage>TELÓN</stage>
+        </div>
+      </div>
+    </body>
+    <back>
+      <div type="back">
+        <p>D. Severino Reyes AUTOR DE "EL CABLEGRAMA FATAL" <pb n="39"/>Er COMERCIO, ¡81 Diciembre. 1915..</p>
+        <p>Seguía: en'val' órden: del espestaculo el. es- «treno «de un intermedio histórico, titulado "El cablegrama. fatal, debido pl veterano autor filipino don Severinmb. Reyes.. La escena ocuirre en el des- “pacho deu ministerio en Madrid, donde apárecen personajes conocidos por todos los que.en Manila “viven y. cuentan “algunos lustros en su- vida pasada.' Azcárraga, Despujols, Blanco, «(gobervadores «generales que fuerou de estas islas, principales personajes «de un coloquio con un señor Labarriga que representa a alguien que el -autor ha. querido que se le yea sin tener «ne- «cesidad de nominarle. El intermedio es corto, muy corto; tres escenas solamente, en las que al escuchar ciertas frases estallaba: en el pú: blico una tempestad de aplausos que obligaron al aitor 2 presentarse en la escena antes de terminar la obra, siendo llamado nuevamente al caer la cortina.</p>
+        <p>-.EL TEATRO, Lo Enero 1918.</p>
+        <p>Por la noche del mismo. día se celepró en ' el Teatro Zorrilla una velada en memoria del , ilustre y malogrado patricio, en la que se re-. presentaron Lili, obra- de Buenaventura Rodxi- .guez, la conocida zarzuela La Noche de Reyes, quecbtuvo,esmerada interpretación, sobresalienao la señora Terrés, Amorós y Cortés, los señores Torrijos León; Alcalá, Sanjuan, Serra, Gallart y. coro general. El cablegrama fatal, *de D. Severino Reye3,: apropósito escrito expresamente -para este día y en el. que se distinguieron Torrijos, Cornadó, Martinez, Serra, Alcalá y San- Juán; el autor fué llamado dos. veces al pros- . <pb n="40"/>cenióo entre atronadores y justísimos apla- USOs.. | CONSOLIDACIÓN. Naciowar, .81 Diciembre 1915. Había ' gran espectatión de... parte. del público por conocer la..obra . del muy “conocido y veterano dramaturgo filipino D. Severino Reyes.. La' obra que se estrenó anteanoche fué. El cadlegrama fate, drama que fué escrióo expresamente para esta. fonción:: “Es una. obra muy corta, son apenas “tres escenas, pero que nos delata: con verismo pasurante:la impresión que causara allá, en; el gabinete de un poderoso rsinistro de Madrid, la “horrible tragedia ocurrida hace 19 aos en el campo de Bagumbayan. El Sr. Reyes, con esa sutil intuición psicológica gue 1» ha caracterizado siempré, supo dar a cada persodaje de su obra ese sello especial que hace que las obras así presentadas triunfen, como ántearcche triunfó. D. Severino. en El cadlégrama fatal. En cuanto a su interpretación sólo tenemos frases de elogio para los Sres. Torrijos, Alcalá, Sanjuán, Coraadó, Serra; Marti-- nez y. Farrás que también supieron cayacterizar sus réspectivos papeles. El autor fué llamado . dos veces 4 escena...</p>
+        <p>EL. MERCANTIL, 81 Diciembre"1915.</p>
+        <p>CAMPAÑA TEATRAL DE 1915, EN EL ZORRILLA, -— Para. conmemorar el aniversario de la muerte de Rizal, ofreció ayer la Empresa. del teatro Zorrilla dos funciones de gala, una de tarde, con la representación de la popularísima Viuda. ¡Alegre/ con el-éxito de siempre, -y otra. en - la <pb n="41"/>, El E hna” Paria, de donciao..</p>
+        <p>É Ano esbozo de. comedia: de Roa guez como La “Noche de. Reyes, 'obtuviergú una esmerada” Iintefpretación, si bien : todo. el interés del; ¿prógtama: estaba concentrado en los: últimos números. :</p>
+        <p>El cablegrama. fatal se reduce a. un episodio - madrileño: de los muchos. a que 416 Jugar la «noticia de"la trágica muerte del Dz: Rizal. Claro 25. que no habiendo. sido .presenciado- por el autor, . y estando. tejido con referencias más 0 meños fidedignas; tiene que adolecer de cierto : artificio teatral - -que le resta fuerza, pero ple- “side en todo“él, una. tendencia laudable.2 ate: - buár gomplicidades y deslindar . “actitudes que -Tavorecen las - generosas ' relaciones entle. dos :pueblos que “un día. se pusieran en frente. El “dlálogo es “tan. castizo. como oportuno y fácil, —demostrándose una yez més las raras aptitudes del dramaturgo: Severinó Reyes pare. el trabajo de' teatro. Fué. insisténtemente llamado a escena. en uno: de los “momentos de "la obra y 2 su: término, recibieudo una. cariñose ovación. EL“ TEATRO, 15 Enero. 1910.</p>
+        <p>¿N VESTRÁ. PORTADA.</p>
+        <p>Pon Berea: Reyes, conocido. escritor que acaba de- estrenar uh entramés con motiyo. de la” velada. del. Risal: Daga: titulado . Y: «Cablegrama Jatal, és quien”. ochpa : hoy; 'nuestra. portada de honor <pb n="42"/>— 13 AARÁ Don Severino es autor de varias. ol e que se han hecho'en seguida pi por- su sabor local y arte escénico. .</p>
+        <p>ción 4 los gustos del. público. flios reconote como uno: de sus más fecundos dre : maturgos.</p>
+        <p>. En. castellano también D. Severino se. ha sabido couquistar el aplauso y el beneplácito de 'arítica y público tan difíciles de conseguir. Reciente está aun su éxito alcanzado el 81 de Diciembre con su obra El cablegrama fetal, que motivó auónimos y alebrestó a más de cuatro espíritus pusilánimes que creyeron ver en la producción de D. Severino un ataque a la co-.. lonia española y a los pasados dominadores: pero. cuando se levantó la- cortina y poco a poco los que ubrigaban el prejuicio o alentaban una censura en sus pechos contra el autor, se fueron convenciendo que esta obra hubiera podido frmarle: el español más patriota y el filipino mésvehemente, el público en masa prorrumpió en un apláuso unánime y sincero de simpatía y las aclamaciones. de ¡el autor, el -antor! resonaron en todos los ámbitos del teatro, obligando a D. Severino a presentarse en el paleo escé-. “nico a recoger la corona más imparcial y en-. tusiasta de sus láuros.</p>
+        <p>.. Y decimos más imparcial, porque los aplausos Fu unánimes de parte de los españoles y filipinos que. o el teatro aquella noche. : dio ¿Por qué? Logs el autor. de El eablegrama | fatal, posée el raro talento de aunar: voluntades y fundir corazones: en: una frase vibrante. de : exaltado patriotismo que no reconoce rivalidades. - -y que. despierta las .pasiones . y las” amalgama en ua propio. y común ideal:- los: sentimientos - <pb n="43"/>Mz de amor a la Madre Fonsi SAA FOcOnOCen. limites. di Irontejas..</p>
+        <p>E O cutido y. :mal hablado . antes. de" su estreno 0 tirios- y, troyános. F por el. talénto. de adapte "ción. que -posée: don. Severimo, triunfará: slémpre -eñ. sel” "testeo.</p>
+        <p>THE. INDEPENDENT,, Eúero- 1.0 1918.</p>
+        <p>EL GENIAL DRAMATURGO Severino Reyes es el autor del intermedio “histórico intitulado El -cablegrama fatal, repre: sentado con éxito anteenoche por. la Compañia Pastor en el Teatro Zorrilla. . E _ He aquí el reparto de la obrita: o de Peña Plata, Sr. Torrijos; Un viejo General, Sr, Alcalá; P: Labarriga Sr. Saujuán; El Mi- «nistro de le Guerra, 'Sr. Cornadó; El Ministro de Ultramar, Sr. Serra; Caballero 1.0, Sr. Mar- ¡tinez; Caballero 2,0, Sr, Furát Tu Ordepanzs, ¿Sr.. Gallart. :</p>
+        <p>. La acción pasa. en drid, en la tenle del 80. de Diciembre de 1998, en el Ministerio de la “Guerra. :</p>
+        <p>La VANGUARDIA, | 81 Diciembre, 1915, EN EL ' 'ZORRILD añ, El cadleghama fatal, intermedio. histórico que ha escrito expresamente. el veterano. y aplaudido “autor. “Si... Severino” Reyes ' 'pára esto noche; fué aplaudido * y gustó al público. | “Los, señores To- .Trijos, Alealá, Sanjuán, Serra, Cornadó, “Martinez, y Farrás, desempetñafon sus respectivos papeles con acierto” y buens voluntad, a pésar de que estos 'fuéeron prevenidos por, 'algonoj: maliciosos <pb n="44"/>que la. .Obrita' erá antipatriótica. para. los: espá «foles..</p>
+        <p>«Eh IDEAL. 31 Diciembre. 1915, LÁ. FUNCIÓN DE GALA"</p>
+        <p>POR, EL “RIZAL DAY".</p>
+        <p>Fué grande .el entusiasmo que. la Compañía de Opera y. Opereta española Torrijos-Blay de- “mostró ayer, en las funciohes de gala que la 'misma había dedicado.'a la memoria «del, Gran Martir Filipino Dr. Joxé Rizal, y- BO menos grandes los esfuerzos del Comité Ejecutivo del Rizal Day para que resultaran un éxito. Y al fin lo consiguieron, a pesar del proceder conde: nable de ciertos elementos que se esforzaron -en trabajar lo indecible para deslucirsla velada 98 “anoche en el Zorrilla, . 7 o - Las obras escogidas: para esta melo de «gala fueron, La Viuda Alegre €n motinés, y Lili, ¡La noche de Reyes y El cablegrama. fatal, con un. acto. de concierto vocal e instrumentel por la, «noche. Li y El cablegramea fatal son obras de. “autores locales, los conocidos dramaturgos Se: E fores Buenaventura, Rodríguez y Severino, Reyes, ' respectivamente. Esta última obra es un intermedio histórico, escrito expresamente para ese .día donde se demuestra como algunos españoles, los elementos sanos de la antigua metrópoli, se: habían, opuesto abiertamente al trágico fusilamiento del Martir de Bagumbayan y que el ul-. trawmontavismo fué el único responsable de aquel . asesinato político del más graude de los filipinos. En la representación de esta obra 'portáronse - aduiirablemente todos sus intérpretes, en espe. cial el Sr. Torrijos.eu su papel de Marqués de- Pela, Plata, Alcalá en el suyo de viejo General, <pb n="45"/>Sanjuán que- erat tad abr! bien el personaje que. encarnaba, * y todos los' demás; “ha acción de la -obra pasa en Madrid en la terde. del 30 de «Diciembre de' 1896, .en el; Ministerio de la Guerra, cuando de prouto el Minfstro (Sr. Cornadó) recibé un cablegrama. fatal, que participa la femprana muérte de! Patriota. Rizal fusilado, decía: el tablegrama, y todos los allá reunidos, a excepción del P, Labarriga, representante de la frailocracia Hegra, lamentan la ejecución que determinó resueltamente a separación de- Fili. pinas de la madre España.</p>
+        <p>La obra fué muy aplaudida y.el autor llamado dos veces: al proscenio:</p>
+        <p>bio E TN vil A A los Propietarios de Automós Qué: y Fábrica de ne: va s ñ : ¿+ Deseamos haceries saber" que foros lo los anios Agentes en las 0 7 E Jslas Filipinas de los renombrados BARNICES: EN COLO. “0 e - RES o de la Gran. Fabrica “WILLEY"</p>
+        <p>le OEA + + LE il pales E AA “Talleres de Pinturas y Barnices de C, As WILLEY 00. NY. Ya E, U, de A. :</p>
+        <p>EUA AE IATA TAE, PARA. atlas lr AR O l E Para coches, antomóviles y Escribanos per muestrario de! velíenlos de todas cluzca, Sila 0 por ista de previos. Lo grande y variado de nues- |” | Los dneños de automóviles o “tras existencias dejará saris- .coches, deben exijir a sus ca-. fecho u cuulquiera que nos froceros, el uso de Barnives : visite, aun al más exigente. y Pinturas de ““W al | UNNICOS AGENTÉS EN" FILIPISAS BAZAR “SIGLO LA”. o o Mreodoro R Ro Yangóo a aa oa - Plaza del Conde, Binondó, a 0 “Teléfonos: <pb n="48"/>de y S SOBRE ALMAS en E LAS era LIBLE HAY EN LA GEL RIO FIN SU EE yLULI de S S EE.</p>
+        <p>la FILUIERA CURLERCIVIV MUSIGU un HHIINE BETAN BUIIINI raza Sta. Cruel. Azcárraga uno, Tondo—tel, nos y la atado, semparecer suya. terersay yo. 17 terrar 19341930, toto manta, I. F.</p>
+        <p>MANILA, I. F.</p>
+        <p>OFALINAS POSTALES AMPLIACIONES FOIUUILLOS A OUE AAAAA ALLIAM AL FASTEL.</p>
+        <p>ACHARELAS GALERIA ARTISTA MUERTA REVELACIONES COPIAS.</p>
+        <p>y E RETES MARCOS ARTITICOS HLIHHILA GUILLUD Y FIGUU SE RETRATA EL HU. GEON A BULAVILIO nia, mitar, mu, él y. en ve VENU LA UNA rall fabrica de Javor JUIERO, RELUJER FIRIERO Calle Fulgueras, No. 125, Tondo.</p>
+        <p>raprica de Botonaduras de ijo. JUSE T. DE JESUS Propietario. Echaque sio, quiapo, Manila. dacon para lavar.</p>
+        <p>se regimen toda clase de Japón de chino.</p>
+        <p>trabajos concernientes al varon para el servicio de ramo y venta del toda buques.</p>
+        <p>le amaras con Bi- Un perfumado. Interias y piedras Para tocador.</p>
+        <p>tuya. Su Capital, netamente rupo. Telefoneos.</p>
+        <p>ESPESA ma <pb n="49"/>de de E E E y y y en lo es tan moreno, arria. ITILLO CASAU E. UU. PROPIETARIOS A é AILEILIA UNO LA LEE tierro para teenar y sus adherentes, los para construcciones, en pianenuetas, barras y capitas. Muelles y ejes para coches y carretones. Cocinas económicas. Utensilios de cocina, artiquios para alumorado, vajillas. Cristalerias. Cupiertos y toda clase de objetos de metal. Muentes de Viena y del País. Oramentos de igiesta. Material para coches, Artículos de metal, manco, objetos de escritorio, Ferrumeria de Y EN SU DEFARTAMENTO DE TEJIDOS Y NO- VEDADES DE EUROPA. CELINA AMERICA ri- SATUA SI VULERA EL UEVA ASTIIIIA TNE ello a la ILA, MUSICA SUIN tejidos de Lana, seda, nito, seda artificial, y sigodón, para trajes de Sras. Caballeros y Ninos, tejidos santasia para faldas y soprefaldas de Señoras, tejidos de punto. Camisetas, dedías, calcetines. Cintas de todas clases. Tiras, pordadas. Entredoses, encajes. Velos para Novias. Juegos, guirnaldas, ramos y Bouquets de nores de azanar, rito y seda en carretes y madejas.., sombrias y parasoles de seda, retuenes de seda, pasamanerías, aplicaciones, poritas y otros adornos. Cortinas para puertas? y ventanas.</p>
+        <p>Y una manidad de artículos, que por su muena extención se nace unen de detanas, siendo todos enos de las ultimas novedades. IUISA no Culipina a Silantes visitar el de LA V ES A UN U GRAU A UNA ALULU AMILIA en <pb n="50"/>LIILILINE ENES y las las de A pesar de los pesares será siempre la preferida.</p>
+        <p>del público SULU FUN SUS PRUFIOS MERIOS <pb n="51"/>a todo LA EL AFERA A LA A LA e un acto; R. I. F.</p>
+        <p>sainete cómico, satírico en tagalog contra el Moromero. Ang manta y caraucias en tagalog, música del maestro fulgencio pentino.</p>
+        <p>A San Lazaro, zarzuela en tagalog, música del maestro Cripino Reyes.</p>
+        <p>Al pagong rausto zarzuela en tagalog, música del maesti- Crispino Reyes.</p>
+        <p>Linar ng rilian, zarzuela en tagalog, música del maestro tamon L. Corpus El Margaritang siananan zarzuela en tagalog, música del maestro Francisco Santiago.</p>
+        <p>Ang tipera itamana zarzuela en tagalog, música del maestra dose estera.</p>
+        <p>Doctor Merengue. Dentista sin dolor", juguete cómico en tagalog Hadas nupinas, ante la ampa de Rizar, aproposito en tagalog o de Diciembre de 1916.</p>
+        <p>Filipinas una e indivisible apropósito en castellano, escrito tra el Carnaval de 1910.</p>
+        <p>Ala nipina comedia en castellano, teditada... De dos actos; Filipinas para los mipinos zarzuela en tagalog, música del maestro Estela.</p>
+        <p>La Venta de Filipinas al Japon, zarzucia en tagalos, música del maestro Estela.</p>
+        <p>Era tres actos; tiene Sua zarzuela herida en tagalo, musita nuestro intestino.</p>
+        <p>tita, zarzuela en tagalos, música del maestro, Juan Se ternandez.</p>
+        <p>“La ne Bugos, zarzuela en tagalos, musica del maestro- Juan se ternandez.</p>
+        <p>“Puso no tan numeverales en tagalos, música del maestro dual se tiername, por estrenar.</p>
+        <p>en Tallone tame, zarzuela en tagar, musica del maestro Ramón de Corpus Ang Lugang asaya zarzuela en tagalos, musica del maestro ramon L. Corpus, por estrenar.</p>
+        <p>rielaria o Haveas Corpus zarzuela en tagalog, música maestro comoro Araulio.</p>
+        <p>La moda de San Pedro zarzuela en tagalog, música del maestro G. Cartuen.</p>
+        <p>talina Patio Luna n Pugo, zarzuela en tagalos, música del maestro y. Carien¬ May suya; y zarzuela en tagalo, música del maestro Carlen.</p>
+        <p>“Los carnes de la patria drama lírico en a actos, muslo del maestro orentino.</p>
+        <p>Ana punay na fulcanmelodrama en tagalog en actos.</p>
+        <p>Lagrimas del corazón drama en castellano en actos, por editar.</p>
+        <p>“Restitución zarzuela en castellano en s actos, musica de un joven Pibiesta, por estrenarla.</p>
+        <p>Novelas:</p>
+        <p>Valang nuno al valang dulo, tesitada “Parosa no mios, tentada).</p>
+        <p>tan na navay por estar de <pb n="52"/>sunción en el Gusto Calidad Con el objeto de dar oportunidad a todos los que quisieran saborear el riquísimo LA VALAV IX jamón el más popular.</p>
+        <p>que lleva la garantía El de todas las cualidades ENE exigibles para una opipara comida, participo.</p>
+        <p>en al público que se vende de:</p>
+        <p>IY Fue, por pedazos, el kilo y 250 Unico punto de venta, con garantía EINI Ve Ee ESCOLTA</p>
+      </div>
+    </back>
+  </text>
+</TEI>
