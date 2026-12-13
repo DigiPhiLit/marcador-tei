@@ -4,7 +4,7 @@
 
 **Aplicación local para etiquetar obras de teatro en XML-TEI conforme al esquema de [DraCor](https://dracor.org/doc/odd)**, a partir de PDF (con o sin capa de texto), imágenes o texto plano. Funciona sin servicios comerciales de inteligencia artificial: todo se ejecuta en el propio ordenador, con software libre y, solo si se quiere, con un modelo de lenguaje de pesos abiertos servido en local (por defecto, Gemma 4 a través de Ollama).
 
-Desarrollada en el [LINHD · Laboratorio de Innovación en Humanidades Digitales](https://linhd.uned.es/) de la UNED, como continuación del experimento [DigiPhiLit/teatro-filipino](https://github.com/DigiPhiLit/teatro-filipino), ahora con interfaz.
+Desarrollada en el [LINHD · Laboratorio de Innovación en Humanidades Digitales](https://linhd.uned.es/) de la UNED, por Rocío Ortuño Casanova como continuación del experimento [DigiPhiLit/teatro-filipino](https://github.com/DigiPhiLit/teatro-filipino), ahora con interfaz.
 
 ![Pantalla de inicio](docs/capturas/01-inicio.png)
 
@@ -27,17 +27,17 @@ Desarrollada en el [LINHD · Laboratorio de Innovación en Humanidades Digitales
 
 | Paso | Qué ocurre | Herramienta |
 |---|---|---|
-| **1. Texto** | Lee la capa de texto del PDF con su geometría y tipografía. Las páginas sin texto, o con texto de mala calidad, se leen con OCR. | PyMuPDF · Tesseract (o un modelo de visión abierto) |
+| **1. Texto** | Lee la capa de texto del PDF y realiza un OCR para leer las páginas sin texto, o con texto de mala calidad | PyMuPDF · Tesseract. También se da la opción de descargar y usar un modelo de visión en local (VLM) para el OCR |
 | **2. Estructura** | Etiqueta cada línea: acto, escena, reparto, hablante, parlamento en prosa o en verso, acotación, paratexto o ruido. | Reglas propias · opcionalmente un modelo abierto local |
 | **3. Revisión** | La persona editora corrige etiquetas con el teclado, viendo la página original al lado; fusiona variantes de nombres de personaje; completa metadatos. | Interfaz web local |
-| **4. TEI** | Se genera el XML de forma determinista y se valida con el **Relax NG** y el **Schematron** oficiales de DraCor. | lxml · jing · SaxonC-HE |
+| **4. TEI** | Se genera el XML basado en reglas (determinista) y se valida con el **Relax NG** y el **Schematron** oficiales de DraCor. | lxml · jing · SaxonC-HE |
 
 Principios de diseño:
 
 - **Sostenible y local.** Ningún dato sale del ordenador. Sin claves de API ni servicios de pago.
 - **La IA es opcional y nunca escribe XML.** El modelo solo propone etiquetas (en JSON restringido por un esquema); el XML lo construye siempre el programa. Así se evitan los errores observados en el experimento anterior: `@who` inconsistentes, personajes duplicados, XML truncado o mal formado.
 - **Siempre válido.** El TEI producido valida contra el esquema DraCor vigente (ODD de noviembre de 2026) sin intervención manual.
-- **Revisión humana central.** Cada etiqueta lleva una confianza; los filtros llevan directamente a las líneas dudosas, y las correcciones manuales nunca se sobrescriben al reanalizar.
+- **Revisión humana.** Cada etiqueta lleva una estimación de la confianza en su exactitud para revisar las que generan más dudas; los filtros llevan directamente a las líneas dudosas, y las correcciones manuales nunca se sobrescriben al reanalizar.
 
 ---
 
@@ -101,7 +101,7 @@ python -m pytest -q           # pruebas (pip install -r requirements-dev.txt)
 
 ### 3.1 Subir una obra
 
-En la portada se arrastra el PDF (o TXT, JPG, PNG, TIFF) y se eligen el idioma del OCR (`spa`, `spa+tgl` para obras con pasajes en tagalo, `spa+lat`…), el motor de OCR y la forma de la obra (detectar prosa y verso, o forzar una de las dos). El análisis inicial siempre es por reglas (instantáneo); la IA se lanza después si se quiere.
+En la portada hay un hueco al que se arrastra el PDF (o TXT, JPG, PNG, TIFF) y se eligen el idioma del OCR (`spa`, `spa+tgl` para obras con pasajes en tagalo, `spa+lat`…), el motor de OCR y la forma de la obra (detectar prosa y verso, o forzar una de las dos). El análisis inicial siempre es por reglas (instantáneo), pero se da la posibilidad de usar un modelo de IA en local después, si se quiere.
 
 ### 3.2 Páginas
 
@@ -179,21 +179,21 @@ Genera, por obra, el TEI y un `.marcador.json` que se puede importar en la inter
 
 ### 4.1 Punto de partida: el experimento anterior
 
-El repositorio [teatro-filipino](https://github.com/DigiPhiLit/teatro-filipino) comparó, sobre nueve obras filipinas en español, dos métodos de marcado TEI-DraCor: expresiones regulares y un modelo de lenguaje (`gemma-4-26b-a4b-it`, llamado por la API de Google) que recibía el texto completo y devolvía el XML. Sus conclusiones orientan este diseño:
+Partimos del repositorio [teatro-filipino](https://github.com/DigiPhiLit/teatro-filipino) en el que comparábamos, sobre nueve obras filipinas en español, dos métodos de marcado TEI-DraCor: expresiones regulares y un modelo de lenguaje (`gemma-4-26b-a4b-it`, llamado por la API de Google) que recibía el texto completo y devolvía el XML. A partir de las conclusiones extraidas de la evaluación de ambos métodos, orientamos el diseño de esta aplicación:
 
-- el modelo obtuvo mejor macro-F1 medio (0,818 frente a 0,596), pero **sobreproducía parlamentos, duplicaba personajes y generaba `@who` inconsistentes**, y necesitaba validación y posprocesado;
-- las reglas eran **deterministas y muy sólidas cuando la tipografía coincidía con lo previsto**, pero se hundían ante formatos distintos (nombres de personaje sin mayúsculas, títulos de acto como hablantes, acotaciones cortas no detectadas, sin `<l>` ni `<roleDesc>`).
+- el modelo obtuvo mejor macro-F1 medio (0,818 frente a 0,596), pero sobreproducía parlamentos, duplicaba personajes y generaba `@who` inconsistentes, y necesitaba validación y posprocesado;
+- las reglas eran deterministas y muy sólidas cuando la tipografía coincidía con aquella prevista, presente en las obras con las que se estaba trabajando, pero no funcionaba tan bien ante formatos distintos (incluía nombres de personaje sin mayúsculas, títulos de acto como hablantes, acotaciones cortas no detectadas, sin `<l>` ni `<roleDesc>`).
 
 Además, aquel flujo partía de `.txt` ya transcritos, usaba una API comercial y no tenía interfaz de revisión. Y el propio estándar de referencia contenía un problema de validez: usaba el mismo `xml:id` en `<person>` y en `<role>` (lo que jing rechaza como «ID already defined»).
 
 **Decisiones de diseño derivadas:**
 
-1. Partir del PDF, con OCR solo donde haga falta.
-2. Un sistema de reglas más robusto que el anterior (tolerante a OCR, a dos estilos de hablante, a abreviaturas y ordinales), que **funciona solo** y además sirve de propuesta para la IA.
+1. Partimos del PDF, pero tenemos la opción de relectura con OCR solo donde haga falta, o de leer entero con OCR si es un PDF sin capa de texto.
+2. Hemos integrado un sistema de reglas más robusto que el anterior generado con CODEX a partir del anterior, que es tolerante a errores de OCR, a dos estilos de hablante, a abreviaturas y ordinales, y que funciona tanto solo como de propuesta previa para una revisión con IA local.
 3. La IA, local y de pesos abiertos, **solo corrige etiquetas línea a línea**, nunca escribe XML.
-4. Un generador TEI determinista que garantiza la validez (ids únicos, `castItem/role/@corresp` en lugar de ids repetidos, todos los `@who` resueltos contra `particDesc`).
+4. Un generador TEI por reglas (determinista) que revisa el xml y comprueba con el esquema de DRACOR que no haya errores (se asegura de que los ids sean diferentes para `castItem/role/@corresp` , y resuelve todos los `@who` contra `particDesc`).
 5. Validación con el esquema oficial dentro de la propia aplicación.
-6. Una interfaz pensada para la revisión filológica rápida.
+6. Integra una interfaz pensada para la revisión filológica rápida.
 
 ### 4.2 Arquitectura
 
@@ -229,8 +229,8 @@ Se marcan como **ruido**: números de página; encabezados y pies corridos (text
 3. **Paratexto.** Todo lo anterior al primer acto o escena.
 4. **Vocabulario de hablantes.** Se reúnen (a) los nombres del reparto y (b) las formas candidatas que se repiten: en línea propia en mayúsculas (≥ 2 veces) o como prefijo «Nombre. Texto» / «NOMBRE.—Texto» (≥ 3 veces). Los candidatos en línea se calculan probando cada punto de los primeros 48 caracteres, de modo que «1.er Segador.», «D.a Teodora.» o «Dr. Katigbak.» se cortan bien; no se aceptan prefijos con comas ni sin parlamento detrás (evita «No.» o «Ave María.» como hablantes).
 5. **Estilo dominante.** Si la obra pone el hablante en línea propia (como *Flor del Carmelo* o *El cablegrama fatal*), los hablantes «en línea» solo se aceptan si coinciden con el reparto; y una línea que sigue a un hablante en línea propia es siempre parlamento.
-6. **Recorrido secuencial** con un pequeño autómata: tras un encabezado y antes del primer hablante todo es acotación (decorado, «Salen…», lista de personajes en escena); las líneas entre paréntesis que ocupan renglones completos son acotaciones; los paréntesis a mitad de parlamento se quedan en el parlamento y se convierten después en `<stage>` interno; «MÚSICA», «TELÓN», «FIN», «MUTIS»… son acotaciones independientes, y lo que sigue a «MÚSICA» sin hablante se trata como posible canto.
-7. **Verso o prosa.** Por bloques de parlamento: en prosa las líneas alcanzan el margen derecho del bloque (aunque haya sangría francesa); en verso terminan a alturas distintas. El cálculo se hace por página y por columna, y los bloques de dos líneas exigen además líneas cortas y mayúscula inicial. Un guion de corte de palabra descarta el verso. Se puede forzar prosa o verso para toda la obra.
+6. **Análisis secuencial del texto mediante reglas contextuales**. El programa recorre la obra línea por línea, teniendo en cuenta las etiquetas asignadas anteriormente para identificar la función de cada fragmento dentro de la estructura dramática. Así, por ejemplo, interpreta como acotaciones las descripciones situadas entre el encabezamiento de una escena y la primera intervención de un personaje.
+7. **Verso o prosa.** Se distingue por bloques de parlamento: en prosa las líneas alcanzan el margen derecho del bloque (aunque haya sangría francesa); en verso terminan a alturas distintas. El cálculo se hace por página y por columna, y los bloques de dos líneas exigen además líneas cortas y mayúscula inicial. Un guion de corte de palabra descarta el verso. Se puede forzar prosa o verso para toda la obra.
 8. **Confianza.** Cada decisión lleva una confianza (0,95 encabezados; 0,9 hablantes que casan con el reparto; 0,65–0,8 hablantes por frecuencia; 0,45–0,65 acotaciones por posición…). Es lo que usan el filtro «solo dudosas» y el modo híbrido de la IA.
 
 ### 4.6 Personajes (`app/pipeline/characters.py`, `analyze.py`)
@@ -310,10 +310,10 @@ Qué queda para la revisión humana (lo marcan los filtros de dudas y la tabla d
 
 ## 6. Limitaciones y trabajo futuro
 
-- Las reglas están afinadas para impresos teatrales en español (siglos XIX–XX). Otras lenguas o tradiciones tipográficas funcionarán peor sin IA.
-- No se corrige el OCR (para no introducir errores de normalización); se puede editar el texto por página o usar el OCR con modelo de visión.
-- No se marcan aún `xml:lang` de pasajes en otras lenguas (los cantos en tagalo de *Prisionera de amor*), ni `@part` de versos partidos, ni relaciones entre personajes (`listRelation`). Son extensiones naturales: detección de lengua por parlamento y, con IA, relaciones a partir de `roleDesc`.
-- Falta una evaluación cuantitativa contra los estándares de referencia del experimento anterior (instancia a instancia, no por recuento) y con distintos modelos abiertos.
+- Las reglas están pensadas para impresos teatrales en español de los siglos XIX–XX. Es probable que las obras en otras lenguas o tradiciones tipográficas funcionen peor sin IA (por eso se ofrece la opción).
+- No se corrige el OCR para no introducir errores de normalización; se puede editar el texto por página o usar el OCR con modelo de visión.
+- No se marcan aún `xml:lang` de pasajes en otras lenguas (y en las obras filipinas harían falta, por ejemplo, para marcar los cantos en tagalo de *Prisionera de amor*), ni `@part` de versos partidos (no hay una mayoría de parlamentos en verso en las obras que manejamos), ni relaciones entre personajes (`listRelation`). Son extensiones naturales: detección de lengua por parlamento y, con IA, relaciones a partir de `roleDesc`.
+- Falta una evaluación cuantitativa contra los estándares de referencia del experimento anterior y con distintos modelos abiertos.
 - La validación Relax NG necesita Java; sin él, se ejecutan el Schematron y las comprobaciones propias.
 
 ---
@@ -370,7 +370,7 @@ marcador-tei/
 - TEI Consortium. *TEI P5: Guidelines for Electronic Text Encoding and Interchange*, versión 4.12.0. <https://tei-c.org/guidelines/p5/>
 - Smith, Ray. «An Overview of the Tesseract OCR Engine». *Ninth International Conference on Document Analysis and Recognition (ICDAR 2007)*, 2007.
 
-**Cómo citar**: LINHD-UNED. *Marcador TEI-DraCor: etiquetado de obras de teatro en XML-TEI con herramientas abiertas*, versión 1.0, 2026.
+**Cómo citar**: Ortuño Casanova, Rocío. *Marcador TEI-DraCor: etiquetado de obras de teatro en XML-TEI con herramientas abiertas*, versión 1.0, 2026.
 
 ## Revisión 1.0.4
 
