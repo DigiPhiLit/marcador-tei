@@ -379,3 +379,8 @@ En el análisis por reglas de prosa o forma automática, el Marcador compara la 
 En Metadatos se puede elegir entre 20 fuentes o escribir otra. Al cambiar de biblioteca se actualiza la dirección genérica, conservando un enlace específico ya escrito. Sustituir siempre la portada institucional por la ficha del ejemplar si está disponible.
 
 Las nuevas reglas se aplican al analizar obras. En un proyecto ya corregido, guardar antes una copia del JSON y evitar repetir el análisis completo si se quieren conservar los ajustes manuales.
+
+## Declaración de uso de IA
+
+Las modificaciones de las reglas de reconocimiento de acotaciones y las ampliaciones de la documentación de la versión 1.0.4 se realizaron con asistencia de Codex de OpenAI, identificado en la sesión como basado en GPT-6. El mismo modelo se ha utilizado para realizar un primer borrador de este READ.ME
+
