@@ -1,0 +1,30 @@
+Marcador TEI-DraCor
+Copyright (C) 2026 LINHD · Laboratorio de Innovación en Humanidades Digitales (UNED)
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/agpl-3.0.txt>.
+Texto íntegro incluido en AGPL-3.0.txt.
+
+-----------------------------------------------------------------------------
+Componentes incluidos con otras licencias
+
+app/schema/dracor.rng, dracor.sch, dracor-schematron.xsl
+    Derivados del DraCor Schema (https://github.com/dracor-org/dracor-schema),
+    CC BY 4.0 — ver app/schema/LICENSE-dracor-schema.txt
+
+app/schema/jing.jar
+    Jing, Copyright (c) 2001-2003 Thai Open Source Software Center Ltd.
+    Licencia BSD de 3 cláusulas.
+
+app/static/img/linhd-logo.png
+    Logotipo del LINHD-UNED, usado con fines de identificación institucional.
+
