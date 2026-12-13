@@ -1,0 +1,2554 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://dracor.org/schema.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="fil000003" xml:lang="es">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title type="main">Prisionera de amor</title>
+        <title type="sub">Drama lírico en tres actos</title>
+        <author>
+          <persName><forename>Rosa</forename> <surname>Sevilla de Alvero</surname></persName>
+          <idno type="wikidata">Q12970135</idno>
+        </author>
+      </titleStmt>
+      <publicationStmt>
+        <publisher xml:id="dracor">DraCor</publisher>
+        <idno type="URL">https://dracor.org</idno>
+        <availability>
+          <licence target="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="originalSource"><author>Rosa Sevilla de Alvero</author>: <title>Prisionera de amor</title>. <pubPlace>Tondo, Manila</pubPlace>: <publisher>Imprenta Sevilla</publisher>, <date when="1922">1922</date>.</bibl>
+        <listEvent>
+          <event type="print" when="1922">
+            <desc/>
+          </event>
+        </listEvent>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <particDesc>
+        <listPerson>
+          <person xml:id="maria_luisa" sex="FEMALE">
+            <persName>María Luisa</persName>
+          </person>
+          <person xml:id="leonor" sex="FEMALE">
+            <persName>Leonor</persName>
+          </person>
+          <person xml:id="dona_teodora" sex="FEMALE">
+            <persName>Doña Teodora</persName>
+          </person>
+          <person xml:id="enrique" sex="MALE">
+            <persName>Enrique</persName>
+          </person>
+          <person xml:id="don_cesar" sex="MALE">
+            <persName>Don Cesar</persName>
+          </person>
+          <person xml:id="dr_katigbak" sex="MALE">
+            <persName>Dr. Katigbak</persName>
+          </person>
+          <person xml:id="alberting" sex="MALE">
+            <persName>Alberting</persName>
+          </person>
+          <person xml:id="rosita" sex="FEMALE">
+            <persName>Rosita</persName>
+          </person>
+          <person xml:id="mario" sex="MALE">
+            <persName>Mario</persName>
+          </person>
+          <person xml:id="juana" sex="FEMALE">
+            <persName>Juana</persName>
+          </person>
+          <person xml:id="adela" sex="FEMALE">
+            <persName>Adela</persName>
+          </person>
+          <person xml:id="marasigan" sex="MALE">
+            <persName>Marasigan</persName>
+          </person>
+          <person xml:id="ledesma" sex="MALE">
+            <persName>Ledesma</persName>
+          </person>
+          <person xml:id="pedro" sex="MALE">
+            <persName>Pedro</persName>
+          </person>
+          <person xml:id="juan" sex="MALE">
+            <persName>Juan</persName>
+          </person>
+          <person xml:id="pepay" sex="FEMALE">
+            <persName>Pepay</persName>
+          </person>
+          <person xml:id="anong" sex="MALE">
+            <persName>Anong</persName>
+          </person>
+          <person xml:id="segador_1" sex="MALE">
+            <persName>1.er Segador</persName>
+          </person>
+          <person xml:id="segador_2" sex="MALE">
+            <persName>2.o Segador</persName>
+          </person>
+          <person xml:id="segadora_2" sex="FEMALE">
+            <persName>2.a Segadora</persName>
+          </person>
+          <personGrp xml:id="coro_de_segadores_e_invitados" sex="UNKNOWN">
+            <name>Coro de Segadores e Invitados</name>
+          </personGrp>
+          <personGrp xml:id="todos" sex="UNKNOWN">
+            <name>Todos</name>
+          </personGrp>
+          <person xml:id="victor" sex="MALE">
+            <persName>Victor</persName>
+          </person>
+          <person xml:id="segadora_1" sex="FEMALE">
+            <persName>1.a Segadora</persName>
+          </person>
+          <person xml:id="maring" sex="UNKNOWN">
+            <persName>Maring</persName>
+          </person>
+          <person xml:id="berting" sex="UNKNOWN">
+            <persName>Berting</persName>
+          </person>
+          <person xml:id="forastero" sex="MALE">
+            <persName>Forastero</persName>
+          </person>
+        </listPerson>
+      </particDesc>
+      <textClass>
+        <keywords>
+          <term type="genreTitle">Libreto</term>
+        </keywords>
+        <classCode scheme="http://www.wikidata.org/entity/">Q131084</classCode>
+      </textClass>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-11-24">Codificación generada con Marcador TEI-DraCor (LINHD-UNED). Método: reglas (procesamiento por lotes). Requiere revisión filológica.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <front>
+      <div type="front">
+        <p>"PRISIONERA DE AMOR" Rosa L. Sevilla de Alvero Autora <pb n="2"/>"Prisionera de Amor"</p>
+        <p>Drama Lirico en tres actos Letra de la Directora del "Instituto de Mujeres" D.a Rosa L. Sevilla de Alvero Musica del Maestro Don Bonifacio Abdon Profesor del Conservatorio de Musica de la Universidad de Filipinas.</p>
+        <p>Tondo, Manila, 9 diciembre de 1922 Tramas escritas por la misma autora "La Mejor Ofrenda"</p>
+        <p>¡Madre!</p>
+        <p>"La Reina del Carnaval" "Contigo hacia la Gloria"</p>
+        <p>IMPRENTA SEVILLA JUAN LUNA 6O3.605.607 TONDO, MANILA TELEFONO 8858.</p>
+        <p>ES PROPIEDAD DE LA AUTORA</p>
+      </div>
+      <castList>
+        <head>PERSONAJES</head>
+        <castItem><role corresp="#maria_luisa">MARIA LUISA</role> <roleDesc>Hija de una rica Hacendera</roleDesc></castItem>
+        <castItem><role corresp="#leonor">LEONOR</role> <roleDesc>Hija de un Cacique</roleDesc></castItem>
+        <castItem><role corresp="#dona_teodora">D.A TEODORA VDA. DE MONREAL</role> <roleDesc>Madre de María Luisa</roleDesc></castItem>
+        <castItem><role corresp="#enrique">ENRIQUE MELENDRES</role> <roleDesc>Poeta, esposo de María Luisa</roleDesc></castItem>
+        <castItem><role corresp="#don_cesar">D. CESAR MONTOJO</role> <roleDesc>Rico propietario, esposo de Leonor</roleDesc></castItem>
+        <castItem><role corresp="#dr_katigbak">DR. KATIGBAK</role> <roleDesc>Primo y admirador de María Luisa</roleDesc></castItem>
+        <castGroup>
+          <head>Hijos de María Luisa</head>
+          <castItem>
+            <role corresp="#alberting">ALBERTING</role>
+          </castItem>
+          <castItem>
+            <role corresp="#rosita">ROSITA</role>
+          </castItem>
+          <castItem>
+            <role corresp="#mario">MARIO</role>
+          </castItem>
+          <castItem>
+            <role corresp="#juana">JUANA</role>
+          </castItem>
+        </castGroup>
+        <castGroup>
+          <head>Amigos de Sociedad</head>
+          <castItem>
+            <role corresp="#adela">ADELA</role>
+          </castItem>
+          <castItem>
+            <role corresp="#marasigan">MARASIGAN</role>
+          </castItem>
+          <castItem>
+            <role corresp="#ledesma">LEDESMA</role>
+          </castItem>
+        </castGroup>
+        <castGroup>
+          <head>Sirvientes</head>
+          <castItem>
+            <role corresp="#pedro">PEDRO</role>
+          </castItem>
+          <castItem>
+            <role corresp="#juan">JUAN</role>
+          </castItem>
+          <castItem>
+            <role corresp="#pepay">PEPAY</role>
+          </castItem>
+          <castItem><role corresp="#anong">ANONG</role> <roleDesc>Joven campesino</roleDesc></castItem>
+          <castItem>
+            <role corresp="#segador_1">I. ER SEGADOR</role>
+          </castItem>
+          <castItem>
+            <role corresp="#segador_2">2. O SEGADOR</role>
+          </castItem>
+          <castItem>
+            <role corresp="#segadora_2">2. A SEGADORA</role>
+          </castItem>
+          <castItem>
+            <role corresp="#segadora_2">2. A SEGADORA</role>
+          </castItem>
+          <castItem>
+            <role corresp="#coro_de_segadores_e_invitados">CORO DE SEGADORES E INVITADOS</role>
+          </castItem>
+        </castGroup>
+      </castList>
+      <div type="front">
+        <p>"PRISIONERA DE AMOR"</p>
+      </div>
+    </front>
+    <body>
+      <div type="act" n="1">
+        <head>ACTO PRIMERO</head>
+        <stage>UNA SEMENTERA DE PROVINCIA ILUMINADA POR UN SOL DE TARDE TROPICAL.</stage>
+        <div type="scene" n="1">
+          <head>ESCENA I.a</head>
+          <stage>Salen los segadores llevando haces de palay y las segadoras aparecen pilando, aventando y trillando el grano. Todos cantando un himno a la naturaleza, mientras los hombres colocan los haces a un lado de la escena.</stage>
+          <stage>MUSICA</stage>
+          <stage>Cantemos un himno a la bella natura Al cielo, á las flores y al Dios Creador, Que trueca en dicha, en fruto y ventural Los rudos afanes del buen labrador.</stage>
+          <sp who="#segador_1">
+            <speaker>I.er Segador</speaker>
+            <l>Pongamos el grano</l>
+            <l>En ricos graneros.</l>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.o Segador</speaker>
+            <l>Venid, aparceros</l>
+            <l>Venid y cantad.</l>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>I.er Segador</speaker>
+            <p>Cantad el Kundiman. del solar nativo.</p>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.o Segador</speaker>
+            <l>Que vibre altivo.</l>
+            <l>Nuestro Kumintang.</l>
+            <l>Trabajan todos al son de la música mientras dos más</l>
+            <l>remolones se ponen á bailar hasta que todos toman parte en</l>
+            <l>la jarana.</l>
+          </sp>
+        </div>
+        <div type="scene" n="2">
+          <head>ESCENA 2.a</head>
+          <stage>Salen D.a Teodora, María Luisa y las sirvientas llevando cestos de comida.</stage>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>Venid amigos, dejad á un lado el grano que á merendar tocan.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p><stage>(Echando los sombreros al aire)</stage> Á merendar A merendar.</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>María Luisa, ordena que traigan los panes y los fiambres y no se olviden de traer el dulce basí.</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>¡Viva nuestra amal</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>¡Viva!</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Nanay, es que preparamos poto, dinuguan, pansit, lumpia y otras golosinas en vez de fiambres. Como se trataba de una merienda de campo.....</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>Bien, hija, traed lo que haya, que estos, con que haya un buen basi, ya están contentos. ¿Verdad vosotros?<stage>(dirigiéndose á los segadores.)</stage></p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>Viva D.a Teodora y la Srta. María Luisa.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>¡Vivaaaa!</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p><stage>(A María Luisa que está ocupada con las sirvientas en preparar la merienda sobre grandes hojas de plátano)</stage> Habéis asado maíz en la hoguera y preparado kalamay de pinipig?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Sí, mama <stage>(sigue en sus preparativos)</stage>.</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>Mientras tanto, Anong que tiene buena voz podría cantarnos un Kundiman y después podréis danzar un poco en tanto que se prepara la merienda.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>Si, si, que cante Anong.</p>
+          </sp>
+          <sp who="#anong">
+            <speaker>Anong.</speaker>
+            <p>
+              <stage>(Se aproxima al proscenio con una guitarra para acompañarse y canta un antiguo y popular Kundiman.)</stage>
+            </p>
+            <stage>MÚSICA</stage>
+            <l>Anhin mang tipdin ko sa dibdib ang nasa</l>
+            <l>Al agawing huag may makahalata</l>
+            <l>Sukat ang magmalas ay mauusisà</l>
+            <l>Ang tunay na aking pagkamaralità</l>
+            <l>Ang taon, at buan, lingo, araw, oras</l>
+            <l>Panahon at saka sumandaling kisap</l>
+            <l>Tao, hayop, kahoy, ang tuntuning landas</l>
+            <l>Inip na sa aking buhay na naghirap</l>
+            <l>Nguni't bago sundin ang ano mang hatol</l>
+            <l>Magliwaliw muna't likuran mo'y lingon</l>
+            <l>At makaitlo ng hintong magkabuhol.</l>
+            <l>Yaring hininga ko'y di rin lumulungoy</l>
+            <l>Sa iyo naroon ang salang malaki</l>
+            <l>Sakali't ikaw ma'y ibig ang sumisi</l>
+            <l>Ganda mo'y ang siyang lilong magsasabi</l>
+            <l>Na siyang umakay sa aking pagkasi.</l>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>Bien, muy bien.</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>Ahora á bailar algo.</p>
+          </sp>
+          <stage>(Bailan una danza tipica dos parejas y todos toman parte dando palmoteos mientras Anong les acompaña con la guitarra.)</stage>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>A merendar, vengan a merendar</p>
+          </sp>
+          <pb n="6"/>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>Sí, sí, merendemos.</p>
+          </sp>
+          <stage>(Doña Teodora y María Luisa agasajan á los segadores repartiendo las golosinas mientras estos meriendan con apetito.)</stage>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>Tomad hijos, no tengas verguenza.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Aquí está el poto, mirad que calentito está.</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>¡Pobre de mi que nadie me atiende!</p>
+          </sp>
+          <sp who="#segadora_1">
+            <speaker>1.a Segadora.</speaker>
+            <p>¿Para qué, si ya estás comiendo por cuatro?</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1. er Segador.</speaker>
+            <p>¿Quieres callarte mujer?</p>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.o Segador.</speaker>
+            <p>Yo sí que no me callo como no me deis poto y dinuguan.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Toma hombre que para eso esta.</p>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.o Segador.</speaker>
+            <p><stage>(Avergonzado)</stage> Gracias, Señorita. Si fue una broma solamente.</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>Vamos hombre no dije que no tengas verguenza.</p>
+          </sp>
+          <sp who="#segadora_1">
+            <speaker>1.a Segadora.</speaker>
+            <p><stage>(Bromeando)</stage> Que dice la Señora; que no tengas verguenza. ¿Lo tuviste acaso alguna vez?</p>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.o Segador.</speaker>
+            <p>Mira, no seas bárbaro. ¡Porque si no!.......</p>
+          </sp>
+          <sp who="#segadora_2">
+            <speaker>2.a Segadora.</speaker>
+            <p>Vamos no armeis camorra.</p>
+          </sp>
+          <sp who="#segadora_1">
+            <speaker>1.a Segadora.</speaker>
+            <p><stage>(Con la boca llena)</stage> Que rico está el pansit. 2.a Segadora Y más el lumpia, pruébalo, toma.</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>Que vengan el basi.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>Sí, sí, que, venga.</p>
+          </sp>
+          <sp who="#segadora_1">
+            <speaker>1. a Segadora.</speaker>
+            <p>No, que luego os emborracháis y ya no servis para nada.</p>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.o Segador.</speaker>
+            <p>No lo creas. Que vemos y trabajamos mejor cuando estamos iluminados.</p>
+          </sp>
+          <sp who="#segadora_2">
+            <speaker>2.a Segadora.</speaker>
+            <p>Sí, lo creo. Por las palizas que me arrimas cuando estás con el espíritu.</p>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.o Segador.</speaker>
+            <p>Calla mujer, no seas indiscreta,</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>Razón tenía aquel refrán....</p>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.er Segador.</speaker>
+            <p>¿Qué? ¿que dice?</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>Que la mujer muda es la mujer perfecta.</p>
+          </sp>
+          <sp who="#segadora_1">
+            <speaker>1.a Segadora.</speaker>
+            <p>Cuenta eso á tu abuela.</p>
+          </sp>
+          <sp who="#segadora_2">
+            <speaker>2.a Segadora.</speaker>
+            <p>Es que eso siempre anda en contra nuestra.</p>
+          </sp>
+          <sp who="#segadora_1">
+            <speaker>1.a Segadora.</speaker>
+            <p>No lo creas tú. Ese, con palabras; que lo que es con obras..... Si siempre está metido con mujeres..... Y si no, prueba vestir un palo con traje de mujer, ya verás como ese sería capaz de enamorarse.</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>Si eso es precisamente por encontrarme si es posible con la mujer perfecta.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>¡Ja, ja, ja!<stage>(Las mujeres le zarandean tirándole de las orejas y pellizcándole! 1.er Segador ¡Aray! Estas mujeres son como los gatos acarician arañando.</stage></p>
+          </sp>
+          <sp who="#segadora_2">
+            <speaker>2.a Segadora.</speaker>
+            <p>¡Oy! ¡Salvage! Eso quisieras tú.</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>¡Oh! Como yo fuera algún día Representante......</p>
+          </sp>
+          <sp who="#segadora_2">
+            <speaker>2.a Segadora.</speaker>
+            <p>¿Que harías vamos á ver?</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>Pues, mi primer proyecto de ley será..... ¿A que no adivinan VV?</p>
+          </sp>
+          <pb n="7"/>
+          <sp who="#segadora_1">
+            <speaker>1.a Segadora.</speaker>
+            <p>Alguna barrabasada como tuya.</p>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.o Segador.</speaker>
+            <p>Vamos dinos. ¿Cual es tu proyecto?</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>Pues, cortar la lengua á todas las mujeres y servirlas en picadillo en un banquete popular.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>Ja, ja, ja,</p>
+          </sp>
+          <sp who="#segadora_1">
+            <speaker>1.a Segadora.</speaker>
+            <p>Al menos para eso serviría, que lo que es vuestras lenguas y sobre todo la del algunos politiquillos no servirían ni para eso. Si acaso será para envenenar á los ratones, porque están emponzoñadas como la de algunas serpientes.</p>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.o Segador.</speaker>
+            <p>¡Eh, eh! No seais cotorras.</p>
+          </sp>
+          <sp who="#segadora_1">
+            <speaker>1.a Segadora.</speaker>
+            <p>Mirad a Anong. Ese si que calla como un muerto, y se bebe los vientos, ¿qué le pasará?</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>Es que ese..... está enfermo. Varias voces. ¿De qué, de qué?</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>De amoritis,</p>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.o Segador.</speaker>
+            <p>¡Ajá! ¿Dí por quién?</p>
+          </sp>
+          <sp who="#segadora_1">
+            <speaker>1.a Segadora.</speaker>
+            <p>Y luego van á decir que las mujeres somos las charlatanas....</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>¿Qué quieres? Es la mala compañía, como estamos siempre con vosotras, se nos pega, no hay remedio.</p>
+          </sp>
+          <sp who="#segador_2">
+            <speaker>2.o Segador.</speaker>
+            <p>Dí ya porquién, hombre despacha de una vez.</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>Pues, mirad. La que se ponga, encarnada como una gumamela, aquella es <stage>(Guiña el ojo señalando a una de las jóvenes que está cerca de él)</stage>.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>¡Ah!</p>
+          </sp>
+          <sp who="#anong">
+            <speaker>Anong.</speaker>
+            <p><stage>(Enojado)</stage>. Vamos, ya estáis achispados.</p>
+          </sp>
+          <sp who="#segador_1">
+            <speaker>1.er Segador.</speaker>
+            <p>No te sulfures hombre.</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>Bueno, Dejad en paz á Anong. Si habeis terminado de merendar, poned los granos en el granero, y al pueblo, que se nos viene la noche.</p>
+          </sp>
+        </div>
+        <div type="scene" n="3">
+          <head>ESCENA 3ª</head>
+          <stage>Se van los segadores con sus haces, las segadoras con sus bilaos y María Luisa queda con las muchachas que recogen los restos de la merienda. Salen todas y queda María Luisa contemplando la naturaleza sentada sobre un tronco.—Entra</stage>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Cuán bella es la creación. Como hablan al alma su elocuencia sin voz, sus estrofas sin palabras y sus sinfonías sin sonidos. Como me parece el cielo un inmenso pentagrama en donde se hallan escritas con notas indelebles y eternas las glorias del Hacedor. Soledad de la naturaleza soledad de los campos, cuanto te amo yo. Y no obstante, cuando admiro tus grandezas siéntome como abrumada por mi pequeñez, y entonces..... siento..... como si me faltara alguién que me ayude á descifrar, á comprender los misterios, las delicias que á todos sabes brindar.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Se acerca lentamente y la contempla arrobado)</stage>. María Luisa, cuán hermosa eres, yo te saludo.</p>
+          </sp>
+          <pb n="8"/>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Sorprendida)</stage>. Enrique. ¿Estabas tu? ¿Me oiste hablar?</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>No María, pero cuanto daría por oir siempre tu voz.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Adulador!</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>No es adulación María, Tu voz es para mi como el murmullo de la fuente. Y tus palabras destilan dulce y sabrosa miel.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Le contempla sonriente)</stage> ¡Enrique!</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Se aproxima y toma las manos de María Luisa con ambas manos)</stage>. Así María, mirame...., llámame así.., y aún cuando estuviera en los confines de la eternidad, volaría á tu lado al conjuro de tu voz.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Mi poeta, mi amor. ¡Cuán grato es para mí, oirte siempre hablar! Y sin embargo...</p>
+          </sp>
+          <stage>(se pone triste).</stage>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Sin embargo que?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Algún día nos tendremos que separar. Nanay me manda alejarme de tí. Y tu debes comprender.....</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Si comprendo que entonces desaparecería el universo para mi. Comprendo María que si me dejas, no sé...... no sé que decir... que yo te amo como jamás en la vida se puede amar.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Enrique, mi pobre poeta. Escucha lo que Nanay me dijo á cerca de ti. ¡Ojalá estuviera en un error!</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Qué dijo tu madre, dí.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Que tu amor y tus palabras son solo vana ilusión, sueño y nada más. Que la vida es una dura realidad.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Mi vida, esa si que será lo que quieras tu,</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María.</speaker>
+            <p>Quieres hoy mismo trocarme en reprobo. Habla. Y mi espíritu sumiso a tu mandato irá á la infernal mansión. Quieres hacer de mi un angel de luz con la frente nimbada por halos de gloria. y felicidad? Amame. Y verás como sabré vencer todo obstáculo. Y aún la muerte misma someteré á mis pies. Verás como sabré remontarme al templo de la gloria y allí te erigire en reyna y soberana de mi corazón.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Enrique mío. Tú sabes que te amo, que por ti arrastraría todo, todo. Pero es mi madre..... A ella debo la vida y todo lo que soy.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Si yo no protesto María, si mi vida es tuya, si puedes disponer de ella lo que mejor se te antoje.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Es que no es antojo, no. He pensado mucho, he llorado mucho..... Es que te amo más que tú á mi.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Paradoja indescifrable es tu corazón. Como es que amándome como tú dices, ¿me arrojas lejos de ti?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Es que...., podrías ser víctima de una ilusión. Enrique, es que después de tan hermoso sueño debe ser horrible el despertar.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>¿Y que quieres con eso decir?</p>
+          </sp>
+          <pb n="9"/>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Que amandote como te amo yo, pondría en tus manos todo lo que soy, que dejaría todo por ti, hasta mi pobre madre <stage>(que Dios me perdone)</stage> que entonces ya no vivire más que en tí y no tendría ya más vida que tu amor.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Y crees María que, sería indigno de ese inmenso cariño?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Quién sabe Enrique.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Luego ¿dudas?...., y dices que es grande tu amor!</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Es que el oro no se prueba sino en el crisol, Enrique, y tu amor no ha pasado aún por ninguna prueba.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Pruébame si quieres María.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Es preciso, Enrique. Es preciso obedecer á mi madre, deja de verme te ruego y olvida... si puedes olvidar.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Si puedo olvidar. No te dije ya mil veces lo inmenso de mi cariño hacia ti? ¿Necesitas pruebas aún? Veo que no me amas, María, que lo que sientes por mi es pura compasión. Porque no serías capaz de martirizarme de ese modo si me amaras como te amo yo. Di ¿quieres que me vaya? ¿Quieres que desaparezca de tu presencia para siempre? María, dulce mía...... ¡Adiós! Quiero, que seas feliz, no quiero que sufras nada por mi. ¡Me voy! Si te estorba mi existencia moriré sin quejarme, sin protestar....</p>
+          </sp>
+          <stage>(Se aleja apesadumbrado.)</stage>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Implorando con las manos extendidas)</stage> Enrique, ven.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Di, ordena. ¿Qué quieres María?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Con transporte)</stage> ¡Quiero que vivas! ¡Quiero tu amor!</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>¡Oh que buena eres y que santa, mi dulce María!<stage>(Exaltado besa la mano de María en transportes de gratitud.</stage></p>
+            <stage>MUSICA</stage>
+            <l>Duo de Amor</l>
+            <l>Yo te amaba vida mía</l>
+            <l>Cual nunca jamás amé</l>
+            <l>Mi dicha, mi alegría</l>
+            <l>Mi gloria te consagre</l>
+            <l>No me niegues tu ternura</l>
+            <l>Déjame en ti vivir,</l>
+            <l>Que es toda mi ventura</l>
+            <l>En tu regazo morir,</l>
+            <l>Yo te amo con delirio</l>
+            <l>Y con ciego frenesí</l>
+            <l>Felicidad ó martirio</l>
+            <l>Yo acepto solo por tí</l>
+            <l>No digas que no te anhelo</l>
+            <l>Que yo tu ruego desoí</l>
+            <l>Pues dejara el mismo cielo</l>
+            <l>Por hallarme junto á tí.</l>
+          </sp>
+        </div>
+        <div type="scene" n="4">
+          <head>ESCENA 4a</head>
+          <stage>Sale la madre de María Luisa toda indignada.</stage>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>Muy bien, muy bien. ¿Así obedeces mis consejos? Yo que te creía más juiciosa.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Humillada ante su madre)</stage> Madre, perdona.</p>
+          </sp>
+          <pb n="10"/>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>¿No te había prohibido todo trato con ese hombre? Tu que has sido siempre tan dócil a mis mandatos. ¿Cómo es que así te resistes ahora?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Madre, es que.....</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>¿Que? habla.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Mandar quise al corazón, más el corazón se niega.</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>El corazón, el corazón, llusión, Poesía. Vamos, vamos <stage>(muy nerviosa)</stage>. Tú estas chiflada. Ya veremos como te espabilo. Ahora mismo ¡á casa!</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Se acerca decidido)</stage> Señora.</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>¿Que quería V. caballero?</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Rogaros, Señora, que no castigueis á María. Y que...... <stage>(vacila)</stage>.</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>Vamos, continuad.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Que mi intención es honrada. Que yo la amo con todo mi corazón que me casaré con ella.</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p><stage>(Con estupor)</stage> Casarse......... Y con qué medios cuenta V. caballero.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Con mi buena voluntad, Señora.</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p>No basta. La vida, Señor Poeta, es algo más real y más tangible que sus poesías y sus versos. En fin, V. me comprende. No quisiera molestarle. <stage>(Enrique se queda consternado)</stage>.</p>
+          </sp>
+          <sp who="#dona_teodora">
+            <speaker>Doña Teodora.</speaker>
+            <p><stage>(Se retiran madre é hija mientras D.a Teodora murmura)</stage> Yo no sé qué capricho de esta niña. Amar a ese pobre poeta, cuando tiene á su primo Katigbak, cumplido caballero, hermosa figura, y brillante porvenir, que se muere por ella.</p>
+          </sp>
+        </div>
+        <div type="scene" n="5">
+          <head>ESCENA 5.a</head>
+          <stage>Sale por el lado izquierdo Leonor, amiga de María Luisa y prima de Enrique.</stage>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Enrique, tu aquí.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Ya ves.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Como tienes esa cara: ¿Qué mal bicho te ha picado, se puede saber? ¿Vendrás en busca de María Luisa verdad?</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Si, Leonor. Acababa de hablar con ella.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Como se explica entonces.....</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Acabarás de explicártelo cuando te diga que María acaba hoy de revelarme ahora toda la grandeza de su corazón.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Pues ahora es cuando menos me explico.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Es que entonces llegó su madre...... y.....</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>¡Ah! Ya, y te ha despachado con cajas destempladas ¿no es así?</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Así es. ¡Si por mi solo fuera!</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Justo. Temes ahora que castigue a María. ¿Verdad?</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Cierto. Y es por allí donde me duele más. Que no pudiera yo ofrecerla toda la dicha de la tierra, que siempre hubiera de ocasionarla sinsabores y amarguras.</p>
+          </sp>
+          <pb n="11"/>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Es que sois unos soñadores sempiternos.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>¿Qué quieres que yo haga?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Que quieres que yo haga, que quieres que yo haga. Y me la preguntas tu a mi. ¿Y dices que amas? ¡Bah!</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Si, la amo, Leonor. Tu no sabrías imaginarte nunca la inmensidad de este cariño, de este amor que me aniquila, que paraliza todo en mí, que me consume con su llama devastadora que destruye para siempre la paz de mi alma, y suspende hasta los latidos de mi corazón,</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p><stage>(Aparte)</stage> ¡Oh que hermoso! Si yo pudiera ser amada de ese modo..... <stage>(A Enrique)</stage> Dices que amas. ¿Y sufres? Como es eso? ¿No es amor sinónimo de felicidad?</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Es cierto; pero.....</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>No hay pero que valga. Lo que hay, es que sois unos cobardes, unos visionarios.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>No digas eso. Yo sería capaz de arrastrarlo todo. Pero María.....</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>María hará lo mismo que tú si es que te ama.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Tienes razón. Pero su madre. Es otro amor que se interpone entre los dos. Y es tan legítimo como el mio ese amor..... Comprendo que María sufra con el choque inevitable de estos dos sentimientos. Y yo no quiero que ella sufra. Yo quiero, que sea feliz.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p><stage>(Con intención)</stage> Pues, dejala entonces, que otros amores tendrás.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Con dolor)</stage> Dejarla ¿Que has dicho. ¿Pudiste suponer que eso fuera posible en mi? Es que no sabes, que mi ser se funde en su ser; que no podría dejarla jamas? ¿Que sin ella no habría, dicha posible para mi, que el infierno mismo me sería grato aceptar por tenerla un momento junto á mi corazón?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p><stage>(Aparte)</stage> ¡Que lástima de amor! ¡Cuanto diera por inspirar un amor así! <stage>(A Enrique)</stage> En fin el diablo os comprenda a los poetas que lo que soy yo?..... <stage>(se acerca cariñosa)</stage> Si tienes el cielo junto a ti y no lo sabes asir..... Si te hundes en el infierno de la duda con fútiles razonamientos, que tú solo sabrás explicar.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Es verdad, es, verdad. ¿Cómo me comprenderás tu a mi si yo mismo no me sé comprender?<stage>(movimiento de desagrado en Leonor)</stage></p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p><stage>(Disimulando)</stage> Si es que amas de verdad, decídete. Sé feliz. Obra con decisión. Huella cuanto se oponga entre los dos. Yo, no vacilaría en vuestro lugar. ¿Qué importa, que sufra otro corazón? Mi dicha, mi felicidad, pondría por encima de la conveniencia de los demás. No, no llegaría jamás á la victoria el soldado que, no se atreva á matar, á destruir. La vida es una lucha, no lo olvides, Enrique</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Matar, destruir, si lo que quiero es amar, ser feliz,</p>
+          </sp>
+          <pb n="12"/>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>En fin, allá tú con tu indecisión. En tus manos está el vencer y el triunfar. Es que los poetas sois unos niños grandes de verdad. Sabeis soñar, nada más.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>No, Leonor, seguiré tus consejos, venceré.</p>
+          </sp>
+          <stage>(Vase á la izquierda con decisión).</stage>
+        </div>
+        <div type="scene" n="6">
+          <head>ESCENA 6.a</head>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Oh quien pudiera ser amada con ese amor tan lleno de delicadeza como el de</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Esa María Luisa ¿como pudo inspirar tan pura y acendrada pasión? Tan parada como es, tan mogigata y tan..... Vamos que estos hombres son una calamidad, incomprensibles de por si. María Luisa, esa niña tan fría y tan impasible al parecer, sin ese chic que dá la moderna educación, una mujer vulgar, más para vestir imágenes que para inspirar un volcánico amor, que ni siquiera se viste con elegancia, ni siquiera sabe bailar, mística como el que más que creería pecar por dar un beso de amor...... En fin que no atino como supo inspirar tan hondo y loco frenesí, que digo? tan estúpida ceguedad rayana á la idiotez..... Enrique, parece mentira que no sepa ver más que a su María, que no eche de ver que hay otras que pueden ser mejor, que acaso le sepan apreciar y comprender. ¡Pshe! Si llegó hasta la grosería de decirme en mis propias barbas que yo no lo sabría comprender. Dejemos a ese chiflado de poeta, que después de todo, no será más que un vano soñador. Yo ambiciono más, mucho más. Mi corazón y mi vanidad de mujer envidia ese amor tan puro, tan ideal.... pero... la vida es algo más que vana ilusión, es algo más tangible, algo más real. Sí. Yo triunfaré. Lo positivo, el dinero es el rey del mundo. Ese si que dá la felicidad y cuanto uno pueda desear. <stage>(Mirando al lado derecho de donde viene un forastero)</stage>. ¡Ah! Un forastero. Que distinguido. Viene hacia mi ¿qué querra?</p>
+          </sp>
+        </div>
+        <div type="scene" n="7">
+          <head>ESCENA 7.a</head>
+          <stage>Leonor y el Forastero.</stage>
+          <sp who="#forastero">
+            <speaker>Forastero.</speaker>
+            <p><stage>(Saluda respetuosamente)</stage> Señorita, V. perdonará. Soy forastero, vengo por la primera vez en la provincia, me he extraviado.... Tendrá V. la amabilidad. de indicarme donde vive D.a Teodora de Monreal?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>¡Ah! la madre de María Luisa.....</p>
+          </sp>
+          <sp who="#forastero">
+            <speaker>Forastero.</speaker>
+            <p>La misma es, Señorita.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p><stage>(Le dirige una mirada sugestiva)</stage> Allí es caballero, <stage>(señalando hacia la derecha)</stage> Siga V. esa vereda, tuerza V. a la derecha hacia el camino vecinal. Siga V. después a la carretera y al final verá una gran casona blanca con un frondoso jardin. Esa es.</p>
+          </sp>
+          <sp who="#forastero">
+            <speaker>Forastero.</speaker>
+            <p><stage>(Saluda cortesmente)</stage> Señorita......... Mil gracias por su amabilidad. Beso á V. los piés. Cesar Montojo, de la Central Azucarera de Negros, servidor de V. En la cabecera por algún tiempo y en Manila cuando guste, me tendrá V. siempre a sus órdenes. ¡Adiós! <stage>(Se va)</stage></p>
+          </sp>
+        </div>
+        <div type="scene" n="8">
+          <head>ESCENA 8.a</head>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p><stage>(Queda hablando consigo misma)</stage> ¡Que distinguido y que culto es! ¿Si será ese mi príncipe azul? <stage>(Medita)</stage> Y otra vez María entre los dos. <stage>(Cavila y sonríe)</stage> El también se hallaba interesado, conmovido lo eché de ver. Me miraba de un modo tan expresivo, tan....... Ojalá permita el destino que nos encontremos otra vez y entonces......, ya veremos. Haré el primer debut de lo que aprendí en las lecciones de esta nueva generación.</p>
+          </sp>
+        </div>
+        <div type="scene" n="9">
+          <head>ESCENA 9.a</head>
+          <stage>Leonor y María Luisa.</stage>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Llorando avanza hacia su amiga)</stage> Leonor, amiga mía, estoy desesperada. ¡Ay! no puedo más. Venía a ver..... si estaba todavía Enrique.... le vi conversando contigo y no me atreví á acercarme....... sentía vergüenza, temor..... que sé yo... Me escondí tras de aquel árbol. Quería hablarte, pedirte consejo.... pero vino aquel caballero y me escondí otra vez. Oye, Nanay esta enojadísima, dice que me va á desterrar de aquí. Quiere que yo olvide á Enrique, que rompa para siempre con él...., y tu sabes que eso no es posible, que sería mi muerte...... Yo estoy perpleja. Yo no sé que hacer.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>No sé que hacer, no decía Enrique, y eso que está loco perdido por ti. Lo mismo. Que no sabe que hacer. Para mí, que sois un par de bobos como no se puede pedir más.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Es que......</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Lo mismo que él, vendrás con la misma canción. Que tu madre se interpone. ¿No? Atiende. Que hizo Alemania con Bélgica cuando esta no la quería dejar pasar. Bombardear el obstáculo y pasar por encima de todo, derecho siempre á su objeto, á su finalidad.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Eso sería inaudito, sería cruel... Mi madre... ¡Pobre madre mía! <stage>(Llora amargamente)</stage>,</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>No sois más que dos niños. Lo digo yo. No sabeis más que llorar. <stage>(Aparte con desdén)</stage> Fruto de esa tonta y romántica educación en que os formasteis los dos.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Con ansiedad)</stage> ¿Qué te dijo Enrique?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Que te ama con frenesí, con locura. Que patatin que patatan y llora como un niño. lgual que tú.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Pobre Enrique! Por él.... por verle dichoso, daría mi vida..... mi eternidad.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Eso digo yo. Resolveos a obrar. Que si fuera yo..... Sin ir más lejos.... <stage>(Señala con el dedo el camino hacia el lado derecho)</stage> Mira. ¿Ves aquel caballero tan distinguido, tan Señor? Pues te digo que voy á conquistarle, que será mío, y como tú lo oyes, será.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Pero ¡qué loquilla eres, Leonor! Pues ya verás, ya verás. Me he decidido salir de este limpo y te digo que Aunque sin un amor tan ideal y romántico como el tuyo, tendré al menos un brillante porvenir.</p>
+          </sp>
+        </div>
+        <div type="scene" n="10">
+          <head>ESCENA 10.a</head>
+          <stage>Las mismas y los segadores en el fondo. Cogidas de la mano cantarán el duo al que harán coro los segadores.</stage>
+          <sp who="#leonor">
+            <speaker>Leonor</speaker>
+            <l>Ya verás, ya verás</l>
+            <l>Como salgo con la mía</l>
+            <l>Y con brillante porvenir</l>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa</speaker>
+            <p>Ya veré, ya veré Si dándole el alma mía Consigo hacerle feliz. "PRISIONERA DE AMOR"</p>
+          </sp>
+        </div>
+      </div>
+      <div type="act" n="2">
+        <head>ACTO SEGUNDO</head>
+        <stage>Las tres de la tarde. Salita modesta de una Casa Filipina, sencilla y artísticamente decorada. Hacia el fondo, al lado izquierdo una cuna, al lado derecho un piano y en el centro un maniquí y una máquina de coser.</stage>
+        <div type="scene" n="1">
+          <head>ESCENA 1.a</head>
+          <stage>María Luisa mece suavemente con el pié la cuna de su niño y canturrea con flébil voz un canto de cuna mientras cose afanoso una prenda. Duerme Nene en tu cuna de armiño Cual un ángel dichoso y feliz Nada temas que el dulce cariño De tu madre hoy vela por tí.</stage>
+        </div>
+        <div type="scene" n="2">
+          <head>ESCENA 2.a</head>
+          <stage>Enrique entra de puntillas, se acerca con cautela y la cubre los ojos con ambas manos. Ella forcejea algún rato sonriente, hasta confundirse los dos en ferviente abrazo.</stage>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Sí, ya te conozco. Si eres tú. Enrique, mi</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Pausa, se sienta al lado de su esposa y la quita la costura de entre las manos)</stage> ¡Pobre mía! Hasta cuando habré de verte siempre afanosas, siempre trabajando?</p>
+          </sp>
+          <pb n="15"/>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Pero si me divierto con esto durante tu ausencia. <stage>(Bromeande se acerca más a su esposo)</stage> Dí ¿no sería esto mejor que jugar al panguingue?</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Poniéndose algo serio)</stage> Que cosas tienes,</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María.</speaker>
+            <p>El panguingue. Jamás se me hubiera ocurrido creerte capaz de perder tu tiempo en semejante diversión.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Más sonriente)</stage> Vamos no te pongas así. <stage>(Le coge la barba)</stage> No te quiero tan seriote. Así sonriente, como cuando eramos novios. ¿Te acuerdas? ¡Ay! cuantas dulces amarguras y cuantos temores por perderter. Pero ahora ya no, no temo ya nada. Señor mío, que aquí están estos nenes para atraerte y llevarte siempre aquí si alguna vez te descarrías.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Muy solícito)</stage> María mi buena María, que dices de perderme? si eres tú todo en el mundo para mí. Y por eso, porque te quiero mucho, me pesa no ser...... más que lo que soy <stage>(se queda preocupado)</stage></p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Se levanta coge la mano de su marido y le conduce hacia la cuna)</stage> Ven. Mira como sonríe entre sueños <stage>(contemplando al niño)</stage> ¿Y te atreves á no sentirte feliz? En tus gloriosos, sueños de poeta, has visto algo que fuera más bello que esa Esa carita hermosa Esa frente de marfil Esa boquita de rosa. Y sonrisa tan gentil. ¡Ay que gracia! ¿ves como hago verse sin pensarlo? Acabaré por ser tan poeta como tu Enrique, me siento contigo tan feliz que la vida junto á tí es para mí el más bello poema, tu más perfecta creación.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Sonriendo agradecido besa la frente de su esposa)</stage> Es que eres mi ángel mi dulce</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María.</speaker>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>No. Soy tan solo una pobre mujer que te ama muchísimo. Eso sí.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Se sienta complacido muy junto a su esposa)</stage> Mi buena, mi santa mujer. Aquí más cerca de mí. Ven <stage>(la acaricia las mejillas)</stage> Si hasta ahora me parece un sueño, sueño de poeta como dices tú.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Que será, si lo quieres, un eterno poema de amor.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Y tú, vida mía, te sientes feliz.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Y me lo preguntas ¿tú? Como no serlo estando junto á tí, envuelta en el halo de la gloria de ser tu esposa, de vivir tu vida, de gozar de tu amor, de ser tu compañera hasta la eternidad?</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Es que de puro buena no te acuerdas..... Te olvidas que fuiste dichosa en la abundancia de tu hogar de donde te arrancó mi ciega é insensata pasión.<stage>(Se levantan y avanzan hablando)</stage></p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿A qué recordar cosas que traen tristeza y torturan el alma sin traer ningún bien? Después de todo, si soy feliz á tu lado de cualquier modo que esté. Ya vez, dices, que me sacrifico; pues bien, esos sacrificios son para mi la felicidad: que es grato el sacrificio si sabemos que con ello testificamos á los seres amados la grandeza de nuestro amor.</p>
+          </sp>
+          <pb n="16"/>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Es que, me dá pena verte trabajar........ Anoche, ya muy tarde estabas bordando aún, podrías enfermarte, y......</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Ya vez, es un trabajo que habría que terminar. La boda de las Velez se celebra dentro de esta semana, y la bordadora que está enferma no viene, y no hay más remedio que terminar.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Cuando veo tus sacrificios reconozco, aunque tarde, mi locura, mi insensatez.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Cubre la boca de su esposo)</stage> Calla, ¿Insensatez y locura es acaso el amarme, Señor mío?</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Es que por mí te indispusiste con tu madre, perdiste tus comodidades y tu bienestar, renunciaste a más brillante porvenir........ ¿Crees que ignoro que el Dr. Katigbal, te amaba, y que al verte casada conmigo, huyó despechado al extranjero? Y todo por mí, acaso hasta la herencia pudieras perder por mi causa. Y yo en cambio....</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Celosillo? ¿Eh? tú en cambio me diste el tesoro inagotable de tu cariño, me colmas de la dicha inconmensurable de poder llamarme madre de tus amados hijos..... Todo eso que satura mi alma de felicidad, todo esto me diste tú.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Ah, si no fuera por ellos, no toleraría jamás que trabajes lo que trabajas tú María.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Y por tí también y ¿porqué no? Ya ves. Tus honorarios no bastan por más que economicemos, y yo no quiero pedir nada á mama, ya sé que eso te molestaría á tí. Figúrate: la casa, los alimentos, los vestidos, las medicinas, el Doctor, tus compromisos con la sociedad... Ah y si vieras como rompe los zapatos nuestro Berting. Rosing es algo juiciosa más Maring es una máquina para romper calzones..... Pero son tan ricos, que con un solo beso me resarcen de todo y me hacen feliz. <stage>(Se sientan cerca del proscenio)</stage>.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>El Marzo próximo me graduaré de abogado. Yo espero que para entonces ya podrás descansar. ¡Pobre María!</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Qué he de ser yo pobre, alma de Dios? Un sacrificio hecho por vosotros es mi mayor placer. Las mujeres somos así, nos sacrificamos por gusto, por necesidad. Queremos probaros á los hombres que también somos fuertes, y nuestra fortaleza está en el amor. Vosotros le dais nombres distintos, y le llamais, compasión, simpatía, condescendencia, tolerancia, bondad, caridad, abnegación, sacrificio; y todo eso; es para nosotros una sola cosa. Amor, nada más que amor.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Rica mía, ¿que podría yo hacer para corresponderte? Y dime, ¿sigues dando esas lecciones de piano en la casa de los Roldán?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Si. No ves que eso nos ayudará más. Ya tengo seis lecciones fuera, ¿sabes? y con las doce que vienen a dar las lecciones en casa, espero no verme apurada el día de tu investidura.</p>
+          </sp>
+          <pb n="17"/>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Es que no hay necesidad de hacer gastos,</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María.</speaker>
+            <p>No hace falta hacer ninguna fiesta.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Vosotros los hombres qué sabéis de eso? Mira, un profesional necesita representación para que tengan confianza en él. Muchos de nuestros paisanos no juzgan más que la apariencia exterior. Si pudieras ir algún tiempo á perfeccionarte en el extranjero sería mejor, adquirirías más celebridad. Ya ves allí tantos que valen menos y porque han venido de América o de Europa se quedan con los mejores puestos. ¡Cosas de nuestros paisanos! Además, habrá que montar tu oficina, nesesitamos libros, mobiliario, algún capital de que puedas disponer para los primeros asuntos, gastos de escritorio, servidumbre, la mar..... pero todo eso se arreglará, déjame á mi obrar, y ya verás como nada te faltará.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>María Luisa, á tí te debo todo, todo lo que soy.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Pues, mira, ese es mi mayor orgullo, mi más legítima ambición,—que también tengo muy grandes ambiciones, no te creas tú.—El mayor orgullo de mi vida será el poder pensar cuando te vea honrado de todos: Esa cumbre del foro filipino, ese vate de gloria mundial, ese ídolo por quien quemáis el incienso de vuestra admiración, es mío, muy mío, solo mío, la mejor obra de mi vida y de mi alma. Ese sería mi más grande triunfo de Mujer.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Dulce mía ¡cuan feliz soy al oirte hablar así!</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Y crees que soy yo menos feliz que tú. Te engañas. Enrique. ¿Sabes? Las mujeres somos así como una especie de acumulador de amor, de caricias, de felicidad. Es para nosotras innato el irra en torno nuestro raudales de amor. Amamos por sed, por necesidad de amar. Si no empleamos el corazón en un puro y legítimo amor, lo derrochamos en amar un ser verdadero ó ficticio, real ó imaginario que endiosamos y á falta de más legitimo objetivo seríamos capaces de amar hasta el pecado y la abominación. Esta fuerza expansiva del amor de la mujer ha creado esos bellos tipos que sorprendieron al mundo por su belleza y por su idealidad, que se llaman á veces Teresa de Jesús y á veces Margarita Gantier. ¿Que sería yo sin ti? Un vólido perdido en el vacío, en la inmensidad de la inacción y de la nada. Eso, nada más.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Yo ya sabía que tienes un alma de poeta, pero no te creía una filófosa de tan altos vuelos, María.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Es que te veo triste, temo que no te sientas feliz. Y ¿qué no haría yo, tu pobre María, por verte sonreir y gozar?</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Con decisión ferviente)</stage> María, mi dulce bien, tú me impulsas á triunfar y triunfaré. Por tí, por nuestros hijos. Si, estoy seguro que venceré.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Entonces si que seré plenamente feliz. Tú procederás á nuestros hijos en esa senda de la gloria y del bien, y entonces yo, tu <pb n="18"/>pobre María, sería la más fervorosa creyente que deshojara al pié de sus idolos las rosas de su amor. ¡Como me anonadaría gustosa entonces por serviros de sólido pedestal!</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>¿Sabes que pienso? Que eres mil veces más poeta que yo. Yo creo mis versos con palabras y tú con almas y con corazones entretejes las estrofas de tu poema inmortal.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Si. Tus hijos y tú sois el poema supremo de mi vida; los únicos en que cifro mi gloria, mi inmortalidad.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Mi buena María, mi dulce María, Santa mía</p>
+          </sp>
+          <stage>(la atrae hacia si con amor) (después mira el reloj. ¿Ves picarona? Ya me hiciste olvidar la hora de mi clase. Adiós. Rica adiós. (Se besan)</stage>
+        </div>
+        <div type="scene" n="3">
+          <head>ESCENA 3.a</head>
+          <stage>Se asoma Leonor lujosísimamente vestida á tiempo de ver las demostraciones de afectos de los esposos.</stage>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Se puede <stage>(llama á puerta con el nudillo y la cabeza)</stage> ¡Ah! <stage>(reponiéndose)</stage> Buenas tardes María. Buenas Enrique. ¿Cómo estáis? ¡ya veo! Siempre enamorados, siempre novios. Hay para morirse de envidia el veros á los dos.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Tú siempre con tus bromas, siempre con tu buen humor, y ¿cómo están por casa?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Todos bien.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Y tu esposo?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Inalterable, chica; inalterable. Un verdadero gentleman inglés.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Y tus niños?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>¡Ah! los niños. Están en el Colegio, ¿sabes? como aquí en Filipinas no es fácil hallar buenas institutrices..... Al niño le puse de interno en «La Salle» y a las niñas en «Santa Escolástica». Por eso es que ya no me preocupan.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Pero siendo tan pequeños..... Estarían allí los pobres muy tristes sin tus caricias..... si al menos fueran profesoras filipinas, como nosotras; con los mismos modos de sentir; de simpatizar, no se sentirían tan huérfanas de amor, pero así......... entre personas totalmente extrañas..........</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Antiguallas tuyas, María. Educar á nuestros hijos entre nuestros paisanos. ¿Estás loca? Eso lo hace solo el vulgo. Como se vé que estas fuera de la sociedad, hija, y no sabes que son esos los colegios más aristócratas...</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>En fin, será vulgaridad, como tú dices. No discuto la bondad de esos colegios, pero en una atmósfera tan extraña serán nuestros hijos como flores exóticas en el ambiente de su propio país; acostumbrados á pensamientos y sentires extraños, serán extranjeros en su propia tierra; no sabrán, no podrán sentir aprecio á lo que desde pequeños no se les ha enseñado a amar y a respetar cuales son, la lengua, las costumbres, las tradiciones y los intereses de su propia Patria, si es que no aprendieron ya, sin darse cuenta de ello, á desamarla y despreciarla.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Que idealista eres, mujer. Es que tu te apuras por nada.</p>
+          </sp>
+          <pb n="19"/>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Es nada acaso el corazón y el alma de nuestros hijos, que son los que harán la Patria del porvenir?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>En fin, no espero poder convencerte. Pero no tengo más remedio que llevarles a un colegio que corresponde á nuestro rango. Además ¿cómo he de tenerlos en casa? como me arreglaré entonces con mis compromisos sociales, no sabes que serían un gran estorbo para mí?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Perdona, Leonor. No era mi ánimo discutir, Fué una cosa que de pronto se me ocurrió y que se me pudo escapar sin perderlo contener.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Descuida María. Pero Enrique, no ibas a salir? ya se vé que estas ardiendo por irte. No, no te detengas por mi hombre.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Que estaba violento)</stage> Es que iba a clase. Adiós, Leonor.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Enrique sí que parece que se propone huir siempre de mi.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Huirte? ¿Porque te habría de huir? ¡Qué cosas tienes, Leonor! ¿Verdad que no Enrique?</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>Esta Leonor es tan loca. Cualquier cosa se la puede ocurrir. Buenas tardes Leonor <stage>(Estrecha la mano de Leonor)</stage> Adiós, tú Nenita <stage>(Hace una caricia á la mejilla de su esposa)</stage>.</p>
+          </sp>
+        </div>
+        <div type="scene" n="4">
+          <head>ESCENA 4.a</head>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p><stage>(Se deja caer desalentada en una silla)</stage> ¡Feliz, tú, María!</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Cualquiera diría que no lo eres tu Leonor.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Es que yo te envidio.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Por qué?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Pocas esposas como tú. Si pareceis recién casados.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Y que hay de particular? para mi es lo más lógico Leonor. Yo amo ahora a Enrique más que ayer y mañana acaso más que hoy. Yo supongo que á el le pasará lo mismo que á mi. Eh ahí la clave de nuestra felicidad.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Razón de más para admiraros, mujer.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Pues no veo el porque. El amarse cada vez más los esposos es la cosa más natural. En el novio amamos la ilusión del amor, en el esposo su realización.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Ya vés si es grande la diferencia entre la ilusión y la realidad.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Es que no comprendo porque no ha de ser lo mismo, siempre que no haya habido de por medio un engaño. No sé porque se ha de amar menos al esposo que al novio cuando debía ser al revez. Mira, cuando novios; nos amábamos con locura, eso que eramos entonces, el uno extraño al otro; cuanto más no nos debíamos amar ahora; en que es todo común entre los dos, tanto las penas como las alegrías no solo del presente sino hasta del porvenir; y si todavía fuéramos tan insensatos y no fuera suficiente todo eso para amarnos mucho, allí están estos hijos nuestros que nos <pb n="20"/>enlazarán con fuerza tal que nadie, ni aún la muerte nos podría separar.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Envidió vuestra dicha. <stage>(Con volubilidad)</stage> otra cosa ¿te has visto yo con tu madre, María?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Algunas veces estuvimos á visitarla, tú comprenderás...... la delicadeza de Enrique nos impide verla con más frecuencia....... esa es la única pena de mi vida. Ella está hoy menos disgustada, ¿sabes? mas, cuando sus nietos la acarician, queda completamente desarmada. Rosita sobre todo ¡oh! Rosita la vuelve loca, como que es su propia imágen, hasta en lo juiciosa y medosita ¡ay! si la vieras. En cambio Alberting es su padre en todo; no así Mario que todos dicen que se me parece por lo cariñoso y tierno.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Es que vosotros habeis conseguido descubrir la piedra filosofal, lo imposible, la perpetuidad del amor en el matrimonio.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Ay! que loca es esta Leonor, cualquiera diría que tú no eres feliz.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>¡Pshe! ¿Filiz? Según. Si por felicidad se entiende satisfacer todos los caprichos, brillar en los más distinguidos salones, ser la reyna de todas las fiestas..... de creer lo que dicen los hombres y repiten los reporteres de los periódicos, creo que lo soy. Pero si por felicidad se entiende ser amada con idolatria como lo eres tú por tu esposo, no.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Bajando la vez)</stage> Pues que, ¿tienes quejas de tu esposo, Leonor?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Quejas no. Ya vés. El es un cumplido caballero, me satisface todos los gustos.... pero, absorvido por sus negocios no tiene tiempo, ¿sabes? además, la política, los amigos, las fiestas, los clubs..... las cacerías........ <stage>(suspira)</stage> Aunque á mí me pasa otro tanto. ¿Podrás creer que que á veces pasan semanas sin que no veamos ni siquiera en la hora de comer?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Por Dios Leonor yo no acertaría á vivir de esa manera, no acabaría nunca de acostumbrarme.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Pues, ya vés, á todo se acostumbra uno. A decirte con franqueza me sería difícil vivir de otro modo. Yo vivo feliz á mi manera, mi esposo, lo mismo. Vivimos completamente independientes el uno del otro; ni él creo que me echa de menos á mí, ni yo á él.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Y para que os habeis casado entonces?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Pues, para eso. Para brillar, para vivir.... que yo tampoco comprendo como se puede vivir la vida que llevas, tan arrinconada, tan sola, tan........ esclavizada. No se te vé en la sociedad, siempre escondida y trabajando en este ignorado rincón, pareces una «PRISIONERA DE AMOR.»</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Que Leonor esta, tan ocurrente siempre, tan graciosa?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p><stage>(Con transición)</stage> Oye, chica, ¿sabes la gran noticia?</p>
+          </sp>
+          <pb n="21"/>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Qué?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Katigbak ha llegado de América hace hoy justamente una semana. Han celebrado su llegada con una gran fiesta los del Bachelors Club. Pero que atrasada estas de noticias, mujer.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Ya ves, como no salgo, y apenas tengo tiempo ni de leer los periódicos, y cuando los leo, me limito á las cosas del hogar á la Vida Manileña de "La Vanguardia", algún que otro artículo de fondo. Las Noticias Breves y las de Sociedad, las dejo, no me interesan.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Menos cuando publican las poesías y declamaciones de su esposo eh? Vamos no mientas.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Sonrienda)</stage> Bueno. Sí.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Pues, si. Ha llegado Katigbak. ¡Ah! si tu la vieras, que arrogante figura, que distinción, que modales y sobre todo que guapo. Cambiadísimo, chica. Y no te digo de la gran fama que le precede como es tan estudioso y tan formal. Es el Dr. de todas las damas de moda, se lo quieren comer vivo, pero él, tan tristón y reservado como siempre. Se diría que lleva algún luto en el corazón. Pero ¿qué te pasa que tan encarnada. de pones? Ah.... Ya recuerdo. Fué unos de tus más fervidos admiradores. Nada. Ahora caigo en la cuenta al verle tan serio siempre. Es que seguirá estando enamorado de ti? Te envidio, tienes un poder de fascinación que tú misma lo ignoras. Justo... El otro día me he mareado preguntando mucho por tí y por Enrique.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Calla Leonor, no digas tonterías. Si te oyeran.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p><stage>(Con volubilidad)</stage> ¡Ah! Pues ya se me olvidaba que había venido para ensayar. Pero estos compañeros ¡cuanto tardan! <stage>(mira fuera)</stage> Ya, ya vienen.</p>
+          </sp>
+        </div>
+        <div type="scene" n="5">
+          <head>ESCENA 4.a</head>
+          <stage>Entra Juana, Adela, Marasigan y Ledesma.</stage>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>Buenas tardes tengan VV.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Buenas tardes. Pasen, tomen asiento, <stage>(los ofrecen sillas colocadas en la delantera de la sala)</stage>.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Pero ¡cuanto habeis tardado!</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Este Marasigan tiene la culpa.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Gracias. Después de habernos hecho esperar tanto.</p>
+          </sp>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p>No sé porque estais siempre de punta. Pareceis los dos partidos que se partieron por el eje; los nacionalistas y los colectivistas.</p>
+          </sp>
+          <sp who="#ledesma">
+            <speaker>Ledesma.</speaker>
+            <p>Eso es para despistarnos. Y gozar más al hacerse las pases.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Bueno, basta de charla. ¿Ensayemos? Acompañanos tú María.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Con mucho gusto, pero es que no me será posible ir.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>¿Y porque?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Sencillamente. Porque mi Nene es muy tierno aún, y sería una crueldad dejarle en manos extrañas.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>¡A ver María purísima! Pues si así razonaramos, todas las mujeres á ¿donde nos iríamos a parar?</p>
+          </sp>
+          <pb n="22"/>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p><stage>(Con sorna)</stage> Pues á casa, hija, á meternos do mamay ó de niñera.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Después de todo, para mí que María tiene razón. La mujer debe ser madre antes que nada.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Ya, ya. Aquí teneis a Marasigan convertido en capuchino, por si necesitan un predicador de moralidad.</p>
+          </sp>
+          <sp who="#ledesma">
+            <speaker>Ledesma.</speaker>
+            <p>Será algo así como aquel diablo que se metió á fraile ¿eh?</p>
+          </sp>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p>Es que Marasigan desde que es pensionado para America, ya echando la muela de juicio.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Si para morder alguna americana y traérnosla.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>No, que correría el riesgo de que le dejen en mangas de camisa.</p>
+          </sp>
+          <sp who="#ledesma">
+            <speaker>Ledesma.</speaker>
+            <p>Entonces sí, que estaría up-to-date.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>No, que todavía no nos ha llegado á los hombros la moda de ir desnudos, como las mujeres. <stage>(Con inteción)</stage>.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>¡Pshe! Oye. Cállate. No sé desde cuando te has convertido en misionero. Mira que si te empeñas corres el riesgo de sufrir un linchamiento.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Ja, ja, ni que tuviera la desgracia de vivir entre americanos.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Que ¿Ensayais?</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>¿Pero para que función se ha de estrenar ese canto?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Para los hambrientos de Rusia.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Y porqué irnos á Rusia estando hambriento todo el pueblo filipino?</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Vaya porque no sería chic.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>¡Ah! <stage>(Leonor y Adela cantan el duo. María les acompaña)</stage>.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Empiezo el preludio?</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>¡Sí!</p>
+            <stage>MÚSICA</stage>
+            <l>Lejos muy lejos de nuestra tierra amada</l>
+            <l>Hay niños que mueren de hambre y de sed</l>
+            <l>Son flores que caen en la alborada</l>
+            <l>Tras la noche negra de reñida lid!</l>
+            <l>Venid caballeros y piadosas damas,</l>
+            <l>De Rusia los niños oid el llorar</l>
+            <l>Flores que marchitas caen de las ramas.</l>
+            <l>Hoy vuestro socorro vienen á implorar.</l>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>Bien, muy bien.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Vais á conmover y hasta hacer llorar.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Llanto de cocodrilo será. Porque lo que es ahora nuestros hombres y nuestras mujeres no saben ya llorar, lo que saben si acaso es reir ó hacer rabiar.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Ya se vé por tí, para muestra basta un botón. Todo la tarde no hiciste más que hacernos rabiar.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Lo siento, pero no puedo llorar.</p>
+          </sp>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p>¿Y creeis que podríamos recoger mucho dinero? Porque sería una verguenza que fracasáramos. Lo de menos son los hambrientos.......</p>
+          </sp>
+          <sp who="#ledesma">
+            <speaker>Ledesma.</speaker>
+            <p>Con esta crisis yo dudo del éxito.</p>
+          </sp>
+          <pb n="23"/>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Siempre la crisis, hombre. Si no gastarán tanto las señoras en trajes y perifollos para estas funciones, podrían los maridos dar más un favor de los desafortunados. Créeme.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Y si no tiraran tanto los hombres en cabarets, vinos, juegos y mujeres, no habría crisis.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Eso, las mujeres, tú lo has dicho. Sois el origen de todas las calamidades que sufrimos los hombres.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p><stage>(Indignada)</stage> No lo dirás por mí.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Lo digo por quien se lo merezca. <stage>(Con intención)</stage>.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Bárbaro.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Gracias.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Bueno, ¿nos vamos ó no nos vamos? Adiós María. Recuerdos á su esposo y mis felicidades por su reciente triunfo en el pasado concurso.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Gracias.</p>
+          </sp>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p>Como que hoy en el niño de moda.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Como que se lo arrebatan todas las del Club.</p>
+          </sp>
+          <sp who="#ledesma">
+            <speaker>Ledesma.</speaker>
+            <p>Vamos, no seas murmuradoras. Vais á preocupar á María.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Oh no. ¡Que tonterías!</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Adiós María. Y ahora que recuerdo. ¿Has terminado mi traje de baile?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Si te lo envie esta mañana por la costurera.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>¡Ah! no te extrañes que no lo sepa. Como estuve toda la mañana de compras. Figúrate ¡uf! que fatiga. Iba en busca de lazos, abanico, medias y zapatos que combinen con el color del terno, ya sabes naranja, subido y...., nada. Imposible hablar. No sé como me habrá de arreglar ahora, habrá que teñir, que pintar, no sabes el mal humor que esto me produce. Como no es un color vulgar, hace resaltar más la blancura y es muy llamativo. Ah estos comerciantes de Manila no tienen gusto. No se puede hacer nada con ellos. En América, en París, allí si. Juana á Adela. <stage>(Aparte)</stage> Ya salió lo de América y de París. Más presumida de mujer. Adela á Juana. Lo dice para darse tono, como nunca hemos salido de aquí.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Por eso yo le dije á mi marido que me suicido hija, que me suicido, como no me lleve aunque sea solo á Tongking. Marasigan á Ledesma. Ya están murmurando aquellas dos, fíjate.</p>
+          </sp>
+          <sp who="#ledesma">
+            <speaker>Ledesma.</speaker>
+            <p>Déjales, hombre, déjales que se diviertan. Pues yo creo que te gustará el terno, los dibujos de plata hacen muy buen efecto en el fondo oscuro del traje.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>¿Y has puesto aquellas cascadas de perlas que te indiqué y aquellos golpes de abalorio según el último figurín?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Sí, Leonor. Juana á Adela. Nos aplasta, nos aplasta con tanta cascada y con tanto golpes.</p>
+          </sp>
+          <pb n="24"/>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p>Ardo por ver ese traje. Me haría otro igual si tuviera tiempo. Marasigan á Ledesma. Otra vez las dos mira.</p>
+          </sp>
+          <sp who="#ledesma">
+            <speaker>Ledesma.</speaker>
+            <p>Déjales que se diviertan, hombre.</p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>Prepárame algo nuevo para el próximo baile de Malacañang ¿oyes? Algo que llame la atención por su novedad, estoy cansada de ver vulgaridades. Es que estas nuestras paisanas no tienen estética, se visten sin gusto. Figúrate, algunas hasta se atreven á vestirse de baratillo y tienen después de la despachatez de codearse con nosotras las de High Life. ¡Uf! Bueno, adiós, María, recuerdos.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>Muy buenas tardes María.<stage>(Se van)</stage></p>
+          </sp>
+        </div>
+        <div type="scene" n="6">
+          <head>ESCENA 5.a</head>
+          <stage>María se sienta triste y pensativa recordando las noticias de los visitantes acerca de su esposo, entran los niños que vienen de la escuela y corren en los brazos de su madre.</stage>
+          <sp who="#maring">
+            <speaker>Maring.</speaker>
+            <p><stage>(Abrazando á su madre)</stage> ¡Mama querida!</p>
+          </sp>
+          <sp who="#berting">
+            <speaker>Berting.</speaker>
+            <p>¡Buenas tardes Mamita!</p>
+          </sp>
+          <sp who="#rosita">
+            <speaker>Rosita.</speaker>
+            <p>¿Cómo estás mama?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Hijos míos! <stage>(Les abraza)</stage>.</p>
+          </sp>
+          <sp who="#maring">
+            <speaker>Maring.</speaker>
+            <p>Mama. Yo ya sé cuantos son two plus two.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Si? ¿Cuántos son pues?</p>
+          </sp>
+          <sp who="#maring">
+            <speaker>Maring.</speaker>
+            <p>Two plus two equals seven.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>Ja, ja, ja. Ay que gracia.</p>
+          </sp>
+          <sp who="#maring">
+            <speaker>Maring.</speaker>
+            <p>Y ya me sé muchas letras y muchas cantos también.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <l>A ver á ver canta.</l>
+            <l>Maring á Berting y Rorita Cantad vosotros también eh?</l>
+            <l>María Lu sa</l>
+            <l>Sí cantad para que esté contenta mama.</l>
+            <stage>MUSICA</stage>
+            <l>Madre, madrecita amada.</l>
+            <l>Toma, toma mi corazón.</l>
+            <l>No me dejes que no hay nada.</l>
+            <l>Más hermoso que tu amor.</l>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Bien, hijitos mios, bien. Ahora un beso de mama á cada uno. ¡Ay que ricos! <stage>(Les besa)</stage> Y tú Rosita que me dices?</p>
+          </sp>
+          <sp who="#rosita">
+            <speaker>Rosita.</speaker>
+            <p>Yo ya se coser un poco, mama; y cuando lo sepa hacer muy bien, ya no tendrás que desvelarte tanto, yo te ayudaré en todo.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Y tú Berting.</p>
+          </sp>
+          <sp who="#berting">
+            <speaker>Berting.</speaker>
+            <p><stage>(Con arrogante formalidad)</stage> Yo, estudio mucho sabes? Seré abogado y poeta como papa y después seré Speaker ó Presidente.</p>
+          </sp>
+          <sp who="#rosita">
+            <speaker>Rosita.</speaker>
+            <p>¡Presumido!</p>
+          </sp>
+          <sp who="#berting">
+            <speaker>Berting.</speaker>
+            <p>¿Y porque no? Si me dijo mi maestra que querer en poder. Lo seré porque lo quiero.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Y después cuando seas todo eso que harás.</p>
+          </sp>
+          <sp who="#berting">
+            <speaker>Berting.</speaker>
+            <p>Pues. <stage>(Pensando)</stage> yo premiaré á todas las buenas mamas que quieren mucho á sus hijos como tú.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Pues qué? ¿Hay acaso mamas que no quieren á sus hijos?</p>
+          </sp>
+          <pb n="25"/>
+          <sp who="#berting">
+            <speaker>Berting.</speaker>
+            <p>Si mama, la vecina de enfrente que no quiere que la bese su hijo porque dice que le va á arrugar el traje y le deja siempre para ir á los bailes. Ay si vieras, mama, él se queda llorando, y la criada le pega después mucho, mucho ¡pobrecito!</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Berting. No murmures de nadie que no esta bien.</p>
+          </sp>
+          <sp who="#berting">
+            <speaker>Berting.</speaker>
+            <p>Pero si es la verdad, mama. Pues si. Habrá que castigar también á esas mamas malas, ¿verdad? Ya verás, ya verás. Pero sobre todo premiaré mucho, mucho, á todas las mamas buenas del mundo, á las que trabajan mucho, á las que aman mucho, á las que sufren mucho, á las que lloran mucho y á las que atienden mucho á sus nenes como tú.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Bueno hijos míos, para hacer todas esas cosas buenas habrá necesidad de que os hagas mayores y seais fuertes. A merendar, pues, y luego jugaremos á la pelota en el jardín. Tomad <stage>(saca la merienda y lo reparte entre los niños)</stage>.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p>Gracias, mamita, gracias.</p>
+          </sp>
+          <sp who="#maring">
+            <speaker>Maring.</speaker>
+            <p>Pues yo, mira te voy á dar el premio ahora mismo, antes que Berting.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Y que premio me vas á dar nene?</p>
+          </sp>
+          <sp who="#maring">
+            <speaker>Maring.</speaker>
+            <p>Yo, acércate <stage>(la abraza y la dá un beso)</stage> Eso, un beso muy rico, muy rico.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Ah, Pilling. <stage>(La acaricia con trasporte)</stage>, Ahora al jardín hasta que llegue papa y mientras duerme vuestro hermanito.</p>
+          </sp>
+          <sp who="#todos">
+            <speaker>Todos.</speaker>
+            <p><stage>(Palmoleando y saltando)</stage> Sí, si vamos.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Impone silencio para no despertar al pequeño)</stage> ¡Chist! Callad. Salid despacio. Berting, dá la mano á tu hermanita y tú Maring, dame la mano á mi. ¡Los niños presentan el brazo con cómica formalidad y se dirigen á la puerta).</p>
+          </sp>
+        </div>
+        <div type="scene" n="7">
+          <head>ESCENA 6.a</head>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p><stage>(Desde la puerta)</stage> ¿Se puede?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Adelante.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Buenas tardes María.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Buenas tardes, amigo mío. Qué milagro le atrae? Está V. tan desaparecido.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Los malditos negocios, María y la mil veces maldita política que le torean á uno y ya no hay medio de retroceder. María Luisa á sus hijos. ld al jardín, hijos míos, que ya irá mama. María Luisa á D. Cesar. ¿Se puede saber que buenos vientos le traen?</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p><stage>(Aparte, rascándose la oreja izquierda)</stage> ¿Como decirla? Pues ya vé V., cosas de mi cargo........</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Puede servirle en algo mi marido? Diga.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>No, son asuntos concernientes á la administración de los bienes de su mama, como hace algunos días...... como V. sabe....... andaba muy malita........</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Sí, sí, ¿y qué?</p>
+          </sp>
+          <pb n="26"/>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Pues me ha dicho que la dejaba sus bienes como á su heredera universal, porque la pobre señora.....</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Qué? diga ¿Esta muy mala mi madre?</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Lo estuvo..... Hace algunos días la pobre....</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Qué? D. Cesar ¿qué ha sido de mi madre?</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p><stage>(Dudando)</stage> Pues murió como un pajarillo, sin agonía, después de cumplir como buena cristiana........</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Madre! ¡pobre madre mía! <stage>(Llora amargamente)</stage> Y porque no me avisaron su enfermedad.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>No quiso que le avisaran, como estaba tan malo el tiempo y no quería que viajara V. con ese mar tan revuelto y con un nene tan pequeño.........</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Madre mía, siempre tan buena! Y murió tan sola, sin nuestros besos, sin nuestro amor. ¡Dios mío!</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Sí, murió bendiciéndola, María y bendiciendo á sus nietecitos por quienes deliraba.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Pobre madre!</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Y me rogó que...... la perdone V. y por sus rigores.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Yo perdonar? ¿Que habría yo de perdonar á mi madre tan buena, tan santa? ¡Tan sola en vida y tan sola en muerte! Si he sido yo la necesitada de perdón. Yo que la tuve tan lejos, tan separada de mis amores.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Cálmese por Dios.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Madre, ¡perdón! ¡Madre! ¡madre mía! ¡No quieras castigar mi ingratitud! ¡Si retuerce las manos desolada medio echada en el respaldo de la silla).</p>
+          </sp>
+        </div>
+        <div type="scene" n="8">
+          <head>ESCENA 7.a</head>
+          <stage>Entra Enrique quitándose el sombrero y dirigiéndose á María con los brazos abiertos sin reparar en D. Cesar.</stage>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>María, querida, María ¿qué tienes? Di.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Ay Enrique, Enrique mío! Mi madre, mi pobre madre...... á quien abandone por tí...... ha muerto sin mí. Sola, muy sola..... <stage>(Solloza)</stage> Dios mío...... Y yo.... tan lejos....... para cuidarla...... ¡para pedirla perdón!......</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Se sienta y la sostiene)</stage> ¡Pobre María! Llora...., llora, amada mía..... aquí..... sobre el corazón de tu Enrique.... sobre esta corazón que llora con el tuyo tan triste orfandad..... Cae lentamente el telón; mientras se oye desde lejos cantar al coro infantil.</p>
+            <stage>MÚSICA</stage>
+            <l>Madre, Madrecita amada</l>
+            <l>Toma, toma mi corazón</l>
+            <l>No me dejes que no hay nada</l>
+            <l>Más hermoso que tu amor.</l>
+            <pb n="27"/>
+            <l>"PRISIONERA DE AMOR"</l>
+          </sp>
+        </div>
+      </div>
+      <div type="act" n="3">
+        <head>ACTO TERCERO</head>
+        <stage>Un jardín profusamente adornado para un baile de caridad.</stage>
+        <div type="scene" n="1">
+          <head>ESCENA 1.a</head>
+          <stage>De lejos mucha algazara de música jazz que se deja oir aún antes de que se abra el telón. Sale Juan llevando algunos faroles, los suelta y se pone á cantar bailando jazz y Pedro se pone á arreglar el jardín poniendo faroles. Rayo no se el mana angel Que ta mira yo esta talde Por de fuera un alcangel Por dentro un diablo que alde Mana mujel el demonio El mana hombre el centellao El amol y el matrimonio El inpielno del condenao (Y después se pone á escuchar hacia dentro de la Escena)</stage>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>Joy, Anda vos pronto, engancha ya vos ese mana farol allí. De empesa ya el punsion.</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p><stage>(Escuchando hacia dentro)</stage> ¡Ah! Deja nga vos conmigo ta mira yo no más este mana mujel eh.</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>¡Joy! ¡Nakú! Rayo no se. De mira paraw este con el mana mujel ah. De queda no más mapanis ese saliva de vos.</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>¡Naku! ¡Mira vos el mujel de Nol Montojo! Guapang guapa! Ansina ya no más aquel reina del Carnaval. ¡Joy! ¡Pedro! Agora el mundo esta guillao; mira vos aquel mana casadas más pusturang pustura pa que el mana solteras.</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>¡Jay! ¿no sabe ba vos? Este el mana fruto del Santibulcio.</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>¡Joy! ¿cosa ba yo ta jabla? Debolsio hombre debolsio.</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>Oy sabihondo, pa este, no mas nga vos, miti conmigo.</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>Mira vos. Talli Ñol Melendres. Naku tasi pustura pa con el mana solteras....., y el mana pispita, mira vos, ta chispea tambien con ele.</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>Por el santibulcio ese, por el santibulcio. Ta pinsa ilos, quita y pone na mas el maridable, ¿sabe ba yo? por eso.</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>¡Ah! Seguro por eso ta pinsa ilos que aquel que tiene mas....... <stage>(Hace señal de salirle cuernos)</stage> es el demasiao categoría.</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>¿Cosa ba bos ta jabla?</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>Si mira bo, Ñol Chengoy tan impiñao para admiti con ele na sociedad del gran carabaw y Ñol Popiong na sociedad del gran venado.</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>Ja, ja, joy que loco ete cho. Puru katakata el que ta jabla.</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>¡Aba! No quiere vos cree. Mira vos. Agora el mana marido el que ta empeña de sel colnudo. Mira bo Ño! Melendres él mismo el que ta jabla que aquel Nora María Luisa ta poni cuelnos con ele.</p>
+          </sp>
+          <pb n="28"/>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>¡Joy salvage! Calla yo la boca, baca de samga yo con yo. No hay quien de pode echapana cara de Ñora María Luisa ese mana cosa cosa. Ese mujel el beldadeng beldade honrada. ¿Sabe ba vo?</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>¿Sabe pa ba bo que el marido?</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>Sabe ya yo el que ta pretendí ese arrastrao. Ta mamoriscao con Ñora Leonol sabe ba vo? Ta pinsa ilos que si de pode pidi el Santibulcio de podí casa con ilos.</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>¡Naku centellao! Pobre también el Ñol Montojo. ¡Aba! talli ele; mira yo, ta mira yo ba con ele, cara de pollo mojao el pacha.</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>¡Naku! justo ya nga ese bos katakata, aber si de oí pa ilos con nisos. Anda ya bo. ¡Oh! talli ya Pepay, de grita ya también ese rabanos.</p>
+          </sp>
+        </div>
+        <div type="scene" n="2">
+          <head>ESCENA 2.a</head>
+          <stage>Sale Pepay con un plumero y algunas cortinas en los brazos. Al verlos se pone en jarras y les grita.</stage>
+          <sp who="#pepay">
+            <speaker>Pepay.</speaker>
+            <p>¡Naku! Mira nga bo con ete mana condenao. Ta jabla ya yo que de queda último ese mana adolno, talla ya el mana visita. ¡Susmariosep!</p>
+          </sp>
+          <stage>(Se santigua).</stage>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p><stage>(Se acerca zunbon)</stage> ¡Joy Pepay! Porque ba bo ta santigua, ta pinsa ba bo demonio nisos.</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>Manong basta ya bo de jablada.</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>¡Joy Pepay! De empesa también el punsion á las ocho eh. Tiene pa nisos tiempo de debelti. El mayor palte de ilos de llega patalde.</p>
+          </sp>
+          <sp who="#pepay">
+            <speaker>Pepay.</speaker>
+            <p>Ansina nga, los ba na mas el que de debelti, nisos también.</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>Dale de impisa ya también el jarana.</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>Ah dija nga bo con nisos.</p>
+          </sp>
+          <stage>MÚSICA</stage>
+          <sp who="#pepay">
+            <speaker>Papay. (Se contonea al son de jazz)</speaker>
+            <l>Este Juancho es un travilla</l>
+            <l>Peol pa nga que un alcalde</l>
+            <l>Tajabla que el mi mejilla</l>
+            <l>Ta embadulnao de Albayalde</l>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>Ta jabla yo que vos cara Ta embaldulnao de albayalde Polque el Señol Don Guevara Ya regala con vo un balde</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>Calla ya nga vo Juanito,</p>
+            <l>No ma busca consolcio</l>
+            <l>Ta sila pa ete maldito</l>
+            <l>Di vini ya el santibuisio</l>
+          </sp>
+          <stage>(Sigue bailando jazz)</stage>
+        </div>
+        <div type="scene" n="3">
+          <head>ESCENA 3.a</head>
+          <stage>Sale María Luisa que ayuda en la decoración, como intima amiga de Leonor, que es la dueña de la casa.</stage>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¿Que haceis allí benditos de Dios dando vueltas como unos trompos? ¿No veis que ya vienen las visitas?</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>Naku ya chiri. Ya así rupilon con nisos.</p>
+          </sp>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p>Si, ñora, de acaba ya nisos pronto.</p>
+          </sp>
+          <sp who="#pepay">
+            <speaker>Pepay.</speaker>
+            <p>Ese Juancho ñora el capural eh!</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Bueno, bueno despachas pronto que van llegando las visitas. <stage>(Da los últimos toques)</stage>.</p>
+          </sp>
+          <pb n="29"/>
+          <sp who="#juan">
+            <speaker>Juan.</speaker>
+            <p><stage>(A sus compañeros)</stage> Ta mira ba vosos con el cara de Ñora María Luisa, ni más ni menos que aquel Vilgen de la Soledad allá na San Roque.</p>
+          </sp>
+          <sp who="#pedro">
+            <speaker>Pedro.</speaker>
+            <p>Natural. Con aquel Judas de su marido cosa de jase el pobre.</p>
+          </sp>
+          <sp who="#pepay">
+            <speaker>Pepay.</speaker>
+            <p>Por eso nga, ¡naku! no mas yo de casa nunca de mi vida. VV, mana hombres más malo pa que el «lipang kalabaw.»</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Hala! ¡pronto! pongan esos faroles. Iros después dentro para poner las flores en el comedor.</p>
+          </sp>
+        </div>
+        <div type="scene" n="4">
+          <head>ESCENA 4.a</head>
+          <stage>Van los muchachos cada uno por su lado y María Luisa se deja caer desalentada en uno de los bancos del jardín que está al lado del proscenio. Recoge antes unas flores marchitas que yacían en el suelo y las contempla tristemente. Así. Así como estan las flores, así esta mi corazón. ¡Pobres flores! Hace poco tan fragantes, tan galanas y ahora tan sin aroma y sin color. Como os pisotearon sin piedad aquellos mismos que aspiraron vuestro perfume y admiraron vuestra belleza. Quién dijera que á mi y á vosotras, mis queridas hermanas, reserva el destino suerte tan cruel.</stage>
+        </div>
+        <div type="scene" n="5">
+          <head>ESCENA 5.a</head>
+          <stage>Sale D. Cesar.</stage>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>María Luisa, ¿hasta ahora sin vestirse? pero está V. palida, trémula. ¿Qué le pasa? ¿Se siente mal?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Disimulando)</stage> ¡Oh nada! el cansancio. Yo creo que sería mejor que me retire, no me siente bien: Además si me vine no fué para la fiesta. Leonor me pidió que dirigiera la decoración. Si vengo con mis niños. Están arriba. Voy por ellos, para retirarnos. Ya está todo arreglado. Con su permiso D. Cesar.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p><stage>(Coge la mano de María Luisa para detenerla)</stage> No María Luisa deje V., Mandaré. por ellos, pero está V. fría como el hielo, voy á llamar ¡Pepay!</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>No, no llame V. No es más que fatiga, el ajetreo de todo el día, es que no estoy muy bien.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p><stage>(Se sienta con María Luisa)</stage> Ya se vé. Lo que yo la decía a Leonor V. está mal amiga mía. Va V. desmejorando de algún tiempo á esta parte. Desde hace dos años en que murió su santa madre que en gloria esté no se la ha visto sonreir. No parece sino que la riqueza lo ha hecho á V. mal, como á aquel pescador del cuento a quien ya no se le oyó cantar desde que encontró un tesoro.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Lleva la mano a la frente y se la ve vacilar)</stage> ¡Ay!</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p><stage>(Sostiene a María Luisa)</stage> María Luisa Dios mío. <stage>(La abanica)</stage> ¡María! Pero ¿que tendrá esta criatura? Voy á llamar á</p>
+          </sp>
+          <sp who="#dr_katigbak">
+            <speaker>Katigbak.</speaker>
+            <p>¡Doctor! <stage>(Todo azorado)</stage>.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Reponiéndose)</stage> No, no es nada, un marco, muchas veces me pasa esto, pero luego se me vá.</p>
+          </sp>
+          <pb n="30"/>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Es preciso que V. se cure, María, es preciso vivir para esos niños. ¿Qué será de ellos cuando V. llegue á faltar?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Si no fuera por ellos. <stage>(Contiene difícilmente el llanto)</stage>.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>María V. sufre. Séame franca. No confía V. en mí? Su madre me rogó que velará por V. Fué su última palabra antes de morir.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Ay madre! <stage>(Solloza convulsivamente)</stage>.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>María. Escuche, no se deje abatir así. ¿Es por su esposo? A la verdad que dicen cosas de él, pero yo no las creo. Es algo distraido. ¿Es verdad que no se retira á su casa hace ya muchos meses? Son cosas de los hombres no hay que darle tanta importancia. La culpa se la tiene esta maldita sociedad de hoy, tan disipada y tan loca. Mire V. que si pensará en eso tendría que reñir la mar de de veces á Leonor...... Pero ¡Pshe! Así es la vida. Hay que tomarla como es, no como nosotros la queremos.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Si no recrimino á nadie. Si yo no culpo á mi esposo. Si él es así, no se fija en lo que hace, que si supiera el daño que me infiere con su conducta no lo haría. Son cosas de artistas que son niños grandes como decía mamá. Si soy yo la tonta, que no puedo, que no consigo olvidar. Que sueño todavía ¡loca de mi! en aquellos días de venturanza que se han ido para volver. Si yo soy quien al choque rudo de tan cruel despertar, me resisto á creer que lo que me rodea fuese realidad y con los ojos abiertos muy abiertos escruto el porvenir...., y espero aún ¡infeliz, de mi!</p>
+          </sp>
+          <stage>(Solloza nerviosamente).</stage>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar. (La coge ambas manos confortándola)</speaker>
+            <p>Pobre niña, si su madre viviera. En fin, ha hecho muy bien en morirse, la buena señora. Así no verá tanta calamidad.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Madre mía! Si ella me viera ahora. Ahora si que me perdonaría con todo su corazón.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Vamos María, cálmese.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Mi madre, ¡pobre madre! La deje por ese amor..... y hoy..... viene el castigo..... la maldición sobre mi.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>No, María, no se torture de ese modo. El volverá. Los hombres son así, niños grandes que juegan a la pelota con los corazones en la vida.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Volverá....... cuando mi corazón ó el suyo se hayan roto de tanto sufrir. Volverá, cuando el amor torturado por tantos desdenes haya volado para no tornar....</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>No sea V. pesimista, mujer. Acuérdese V. de aquello de «que amor no ha vuelto?»</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Sí, eso dijo el poeta, y poeta había de ser.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Pues que ¿no cree V, ya en la vuelta del amor?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>No amigo mío. El amor se vá para no volver quedará si acaso algo, más ese algo, ya no es el amor, es tan solo el deber. <stage>(Transición)</stage> pero donde estarán mis hijos? Voy por ellos con su permiso. Despídame de Leonor.</p>
+          </sp>
+          <pb n="31"/>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Es que decididamente no se quiere V. quedar?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>No, probablemente vendrá él y no quisiera verme violenta. V. comprende........... Adiós.</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>No, yo voy á acompañarla y de paso avisaré al Dr. Katigbal para que la vea á V.</p>
+          </sp>
+        </div>
+        <div type="scene" n="6">
+          <head>ESCENA 6.a</head>
+          <stage>Se asoman cabezas curiosas de mujer, que reprimen una risa maliciosa. Salen Adela y Juana.</stage>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p>¿Pero tú has visto? quién había de decir que María el modelo de la mujer virtuosa, y D. Cesar el prototipo de la formalidad y de la honradez. Si parece que estoy soñando...... Luego tenía razón el cuento que se propala..... Parece mentira.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Ya vés, el ídolo de los martirios caído del pedestal.</p>
+          </sp>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p>Yo que la compadecía creyendo que era buena de verdad.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Ya vés lo que valen esas hipócritas mogigatas. Se creen ser mejores que nosotras, y consus caritas de santas de retablo y su conducta al parecer intachable afean constantemente nuestras pequeñas debilidades...... Ya vés, ya vés. Lo que es esa..... Cuando era compañera mía en el «Instituto de Mujeres», esa siempre se ganaba el premio de virtud por sus arrumacos é hipocrecías. Por eso salí muy pronto de allí. ¿Que había yo de adelantar en un Colegio en donde se premia la virtud?.</p>
+          </sp>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p>Que cosas tienes mujer.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Te digo yo que á mi nadie me angaña. A tí, sí, porque eres muy crédula pero á mí....... Para ser up-to-date hay que dudar de todo. Piensa mal y acertarás. Por eso siempre pienso mal. Ya vés, ya vés.</p>
+          </sp>
+        </div>
+        <div type="scene" n="7">
+          <head>ESCENA 7.a</head>
+          <stage>Marasigan y Ledesma salen de entre los arbustos para sorprender á las dos charlatanas.</stage>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Que habíamos de ver sino dos lindas cotorritas que se complacen en picotear á una pobre paloma que no se puede defender?</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p><stage>(Indignada)</stage> Mira Marasigan. Ya pasó de moda eso de la andante caballería. No vengas, pues, en defensa de damiselas más ó menos averiadas; que no haces buena figura de Quijote.</p>
+          </sp>
+          <sp who="#ledesma">
+            <speaker>Ledesma.</speaker>
+            <p>No te sulfures que son humoradas de este.</p>
+          </sp>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p>Es que nosotras hemos visto.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>¿Que habeis visto? Que hablaban María Luisa y D. Cesar. Pues es la cosa más natural del mundo. Desde cuando es de escandalizar el ver hablar á un hombre y una mujer máxime si son íntimos amigos.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Y tan íntimos...... Como que él la tenía cogida de las manos mientras la hablaba.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Pero si nosotros oímos la conversación. Intrigados como vosotras, nos escondimos en ese rosal y escuchamos.</p>
+          </sp>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p>Y luego, vais á decir que las curiosas somos las mujeres.</p>
+          </sp>
+          <pb n="32"/>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Pues, si, señoras, que para mí, más que objeto de crítica lo es de admiración esa mujer; que sufre su martirio sin quejarse y tiene el valor de vivir á pesar de la infamia con que han intentado y continúan intentando afrentarla.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Nada, decididamente has tomado sobre tí el papel de caballero defensor de esa señora. No te arriendo la ganancia.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Es tan solo por poner las cosas en su lugar. Es que sé tantas cosas más....... Se por ejemplo que su esposo acaba de enagenar una gran parte de su hacienda de Naujan gastando el dinero con bailarinas y cocottas...... que pierde mucho dinero en el uego...., que bebe; que es un perdido..... que algún día dara con sus huesos en la cárcel que por cierto bien merecido lo tendrá....., que vamos...... más vale callar. Dejemos á un lado, la vida de los otros. Hemos venido para divertirnos y no para criticar.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Pero eso no justifica su actitud.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Pero que actitud, mujer de Dios. ¿No te hemos dicho que oimos la conversación? Ella estaba triste. D. Cesar la consolaba..... nada más.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Nada más.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Bueno si no quieres creerme aquí vienen ellos. preguntáselo.</p>
+          </sp>
+        </div>
+        <div type="scene" n="8">
+          <head>ESCENA 8.a</head>
+          <stage>D. Cesar, María Luisa y los niños aparecen por el lado derecho y los otros salen disimulando por el izquierdo.</stage>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>Allí pueden jugar los niños en tanto que</p>
+            <l>esperan la llegada del coche. Adiós,</l>
+            <l>María, que se alivie. Voy á atender á</l>
+            <l>las visitas.</l>
+            <l>Salen D. Cesar, los niños corretean con la pelota hasta</l>
+            <l>perderse por el lado izquierdo. María Luisa se queda sola y</l>
+            <l>con tristeza se pone á cantar.</l>
+            <l>Huyeron del alma mis dulces amores</l>
+            <l>Cual blancas palomas de vuelo fugaz</l>
+            <l>Que hienden el aire dejando temblores</l>
+            <l>De dulces arrullos de amor y ansiedad</l>
+            <l>El alma solloza con honda amargura</l>
+            <l>Al ver para siempre su dichar expirar,</l>
+            <l>Cual ave que llora entre la espesura</l>
+            <l>Su nidada rota por cruel gavilán</l>
+            <l>Hoy llenan mi vida sombras de pavura</l>
+            <l>Horrores de muerte desdichas sin fin</l>
+            <l>Solo mis hijitos me dan su ternura</l>
+            <l>Por ellos tan solo quisiera, vivir.</l>
+            <l>Se queda ensimismada sin darse cuenta de la llega del Dr.</l>
+            <l>Katigbak que sale por el lado por donde salió D. Cesar.</l>
+          </sp>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p>¿Qué tienes María? Acaba de avisarme Don Cesar que te sentías mal.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Sorprendida se lleva la mano en el corazón)</stage> Nada Victor, si no padezco de nada, sino que ese D. Cesar es tan bueno.......</p>
+          </sp>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p>Se sienta al lado de María en el banco y la coge el pulso) María, tú no estás bien. Este pulso irregular y acelerado, esos fallos. ¿Qué has tenido estos días? ¿Porqué no me has mandado llamar si estabas enferma? Me dijeron que te ibas á retirar hoy.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Sí, esperábamos el coche que nos iba à conducir.</p>
+          </sp>
+          <pb n="33"/>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p>Es que tú no puedes ir sola así. María, te voy acompañar. Mira, estás temblorosa, agitada.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>No Victor, no, déjame ir. Fué un marco que ya pasó. Me suele suceder con fuecuencia, pero después, como si no hubiera pasado nada. Voy........</p>
+          </sp>
+          <sp who="#victor">
+            <speaker>Víctor.</speaker>
+            <p>No, tú no estás bien. Tu salud requiere cuidados. Pero dí ¿qué te ha hecho yo? ¿Porque huyes de mi? Comprendo...... Tú sabes que te amaba con delirio, y que si salí de Filipinas, fué para no verte casada con otro que no fuera yo. Y por eso..... Temes por ventura, que yo te pudiera ofender, que fuera capaz de abusar de tu situación, que sea en fin tan perverso que al ver tu abandono y tu desgracia quiera provecharme de tu debilidad? Cuan poco me conoces, María, y cuan poco supiste apreciar la delicadeza y la magnitud de mi amor. ¡Ah! si supieras lo que no sabes y que es preciso que lo sepas de una vez. Si supieras el indecible sufrimiento que me produce tu desvío y tu poca confianza en mí. Si supieras que hoy más que nunca te amo con desesperado amor que se agiganta en mí á medida que voy conociendo y admirando más de cerca tu hermoso y abnegado corazón de mujer digna por todos conceptos de ser dichosa y feliz. Si supieras que como á una Virgencita adorada te hice un altar en mi corazón, y que al verte tan mártir y tan buena sentí mil veces deseos de morir ó de matar..... Oh és que no sabes María, tu no sabes que yo habría callado hasta morir; que habrías ignorado para siempre este sentimiento que hubiera muerto en muda inmolación si no te hubiera visto to así tan desdichada, tan vilipendiada, tan infeliz. Olvida el pasado María, pide el divorcio....., y cuando quieras, casémonos los dos. Mi brazo te sostendrá á tus hijos y a ti. Salgamos si quieres de aquí, vayamos á otros mundos donde nos sea posible vivir vida dichosa y feliz.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Llorosa)</stage> Gracias, Victor. Cuan bueno eres y cuanto tendré que agradecerte la nobleza de tu corazón, y por eso me atrevo á rogarte, si es que me amas, como dices, que no pienses ya en mi. Abrete otro camino más florido, sé feliz. Olvídame <stage>(Se propone á salir)</stage>.</p>
+          </sp>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p>Un momento María Luisa, escúchame. Deja que te diga lo que me grita el corazón y después...... después, dispon como quieras de mí.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>¡Oh! Calla por Dios.</p>
+          </sp>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p>Es preciso, escucha: El corazón me dice: Que ya que conoces la magnitud de mi amor, no pronuncies aún mi sentencia final. Que tu corazón hoy marchito se puede aún reverdecer, que puede aún sonreirnos días de felicidad..... que... perdona mi franqueza. Que no te es indiferente mi duelo y mi aflicción, que algún día me pondrás amar.... que acaso me ames ya.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Vacilando desvía de Victor la mirada, se incorpora para salir y Victor la coge la mano en actitud suplicante)</stage> <stage>(Aparte)</stage> Qué dice, ¡Dios mío! que puedo amarle, que le amo ya. Un corazón, corazón ¡calla! Hoy si <pb n="34"/>que ya no me perderás. <stage>(Se levanta decidida)</stage> No, Victor, no. Vivamos de la realidad que los sueños, sueños son. Vete. lu alma grande te trazara la ruta de tu deber ó de tu felicidad. Y si alguna vez piensas en mí, ruega porque jamás me olvide. «Que cuando el amor nos abandona aún nos queda el Deber.» Adiós.</p>
+          </sp>
+          <stage>(Se aleja en busca de sus hijos. Victor se quedó como anodado. De pronto se arma gran algazara al otro lado. Dentro, sin ser visto en la escena.)</stage>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>¡Miserables! ¡Infame! ¡Toma!<stage>(Se oye un rudo golpe.)</stage></p>
+          </sp>
+          <sp who="#leonor">
+            <speaker>Leonor.</speaker>
+            <p>¡Perdón! ¡Socorro!</p>
+            <l>Voces de mujeres. Separarles que se matan.</l>
+            <l>Voces de mujeres.</l>
+            <l>Marasigan ¡Durol bien merecido lo ficene.</l>
+          </sp>
+          <sp who="#ledesma">
+            <speaker>Ledesma.</speaker>
+            <p>Así ¡que no haya piedad!</p>
+          </sp>
+          <sp who="#don_cesar">
+            <speaker>D. Cesar.</speaker>
+            <p>¡Malvado! ahora los pagas todos juntos. Salen á la escena grupos alborotados de invitados comentando en voz baja algunos, y en voz alta otros. Otro grupo trae á Enrique con una herida en la cabeza y le colocan en el banco de donde se levantó María Luisa. Esta sale azorada con sus niños en la mano y al ver a Enrique vacila primero y después se precipita llorosa a su socorro. Los niños quedan á un lado amedrentados.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(De lejos)</stage> ¡Enrique! ¡Pobre Enrique! ¡Dios mio! Tu justicia. <stage>(Se acerca)</stage> ¡Vive aún! Socorro, Doctor. ¡Oh! Victor, ven.</p>
+          </sp>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p><stage>(Se acerca con repulsión)</stage> ¿Qué deseas María?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Suplicante)</stage> Victor...... cúrale....... sálvale.</p>
+            <l>Es mi esposo. Es el padre de mis hijos.</l>
+            <l>Por Dios, por lo que más ames en la vida.</l>
+          </sp>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p><stage>(Aparte á María)</stage> Por tí, María, por tí. Solo por tí. Que no hiciera yo por verte feliz.</p>
+          </sp>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p><stage>(Ordenando)</stage> Agua, hielo, pronto. Traiga mi maletín. Está en mi auto. Aprisa <stage>(Se remanga los brazos y se inclina á observar al herido)</stage> María coje en sus brazos la cabeza ensangrentada de su esposo.</p>
+          </sp>
+          <stage>(Los otros comentan el hecho)</stage>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>¡Ese sí que fué un garrotazo muy bien dado!</p>
+          </sp>
+          <sp who="#ledesma">
+            <speaker>Ledesma.</speaker>
+            <p>Pobre Enrique. Si no hubiera sido tan majadero.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Tras de cornudo apaleado. Ya vez lo tunantes tes que son los hombres. Lo que él dirá, cuestión de adelantarse. Fiate de esos hombres de bien. Si te digo piensa mal y acertarás.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Pero que andas diciendo por allí mujer. Sí fué Leonor quien ha sido sorprendida con Enrique, infraganti por el pobre marido, por el bueno de D. Cesar.</p>
+          </sp>
+          <sp who="#adela">
+            <speaker>Adela.</speaker>
+            <p>¡Que escándalo! Ser sorprendida en plena fiesta.</p>
+          </sp>
+          <sp who="#ledesma">
+            <speaker>Ledesma.</speaker>
+            <p>Y con el esposo de su mejor amiga.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Si te digo que no se puede pensar nada bueno de nadie.</p>
+          </sp>
+          <sp who="#marasigan">
+            <speaker>Marasigan.</speaker>
+            <p>Ya decía yo que esa lagarta de Leonor no tiene ni pizca de verguenza. Lo que son estas mujeres de nuevo cuño.</p>
+          </sp>
+          <sp who="#juana">
+            <speaker>Juana.</speaker>
+            <p>Lo que te digo: no se puede fiar de nadie.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>¿En donde estoy? ¡Leonor!<stage>(Abre los brazos en ademán de abrazar.)</stage></p>
+          </sp>
+          <pb n="35"/>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Indignada se aleja)</stage> ¡Dios mío dadme valor! <stage>(Vuelve)</stage> No, Enrique. Soy yo.....</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Volviendo en sí y abriendo desmesuradamente los ojos se incorpora)</stage> ¿De quién es esa voz? <stage>(Se restrega los ojos! Ah, ¡María! Como ha sido que estás aquí. (Abatido) ¡Pobre María! ¿A qué vienes? ¿A juzgarme? ¿á condenarme tal vez? No. Mira, ya estás vengada.</stage></p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Acercándose poco á poco)</stage> Cálmate Enrique.</p>
+            <l>No, no vengo a gozarme en tu dolor.</l>
+            <l>Te compadezco.</l>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Animándose)</stage> Compasión eso, eso es lo único que merezco de tu corazón de ángel, que yo sin piedad destrocé?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>No pienses en eso ahora. Toma <stage>(le dá de tomar un vaso de agua con medicina, que le dió Victor)</stage>.</p>
+          </sp>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p>Es preciso llevarle de aquí. Buscad un coche. Hay complicación.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Entre convulsiones)</stage> María, comprendo que no quieras perdonarme.....</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p>Doctor, Doctor.</p>
+          </sp>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p><stage>(Pone una bolsa de hielo en la cabeza y remagándose el brazo se prepara á hacer una zangría)</stage>.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p>¿No me perdonarás? ¡Me muero! <stage>(Alzando los brazos como si se ahogara)</stage> No me dejes María, no me dejes por piedad.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Se arrodilla llorando)</stage> Si Enrique. Yo te perdono con todo mi corazón. No temas, no he de dejarte. No.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Entre espasmos sin verla)</stage> Angel de bondad, ¿dónde estás? No te vayas. Ven. <stage>(Abre los brazos que se agitan convulsivamente)</stage>.</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Acercándose con piedad)</stage> Si soy yo. Tu</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María.</speaker>
+            <p>Aquí estoy. <stage>(Cogiéndole y besándole con cariño)</stage>.</p>
+          </sp>
+          <sp who="#enrique">
+            <speaker>Enrique.</speaker>
+            <p><stage>(Tambaleando cae de bruces)</stage> ¡María, Perdón!</p>
+          </sp>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p><stage>(Aparte contemplando al enfermo)</stage>. Podría dejarte morir. Se inicia un ataque cerebral y con la embriaguez que tiene..... Así la pobre María dejará de sufrir y quien sabe si con su muerte se abre para mí la puerta de la felicidad?</p>
+          </sp>
+          <sp who="#maria_luisa">
+            <speaker>María Luisa.</speaker>
+            <p><stage>(Arrastrándose de rodillas á los piés de Victor)</stage> ¡Victor! ¡por Dios! ino le dejes morir! ¡cúrale! ¡sálvale! ¡por lo que más ames! ¡por mis hijos! ¡por mi!</p>
+          </sp>
+          <sp who="#victor">
+            <speaker>Victor.</speaker>
+            <p><stage>(Con amarga decisión)</stage> Si, María. Aún me acuerdo de tus palabras: «Cuando el amor nos deje aún nos queda el deber.» No seré menos que tú, no. Sí, le curaré por mi deber y por tí, pobre mártir, por tí, santa mujer, que aún besas las cadenas que te oprimieron sin piedad..... por tí dulce y bella «PRISIONERA DE AMOR. <stage>(Ausculta al herido mientras solloza María á los pies del moribundo)</stage> Los niños se acercantímidamente llorando á los pies del moribundo. Se oye desde dentro los compases de una música triste y trágica mientras se cierra lentamente el telón.</p>
+          </sp>
+          <stage>FIN</stage>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>
