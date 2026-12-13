@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Créditos y referencias · Marcador TEI-DraCor</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b3141c'/><text x='16' y='22' font-family='Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'>TEI</text></svg>">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="https://linhd.uned.es/" target="_blank" rel="noopener"><img src="/static/img/linhd-logo.png" alt="LINHD · UNED · Laboratorio de innovación en humanidades digitales"></a>
+    <a class="app-name" href="/" style="color:inherit;text-decoration:none"><b>Marcador TEI · DraCor</b><span>Etiquetado de obras de teatro en XML-TEI con herramientas abiertas</span></a>
+    <nav><a href="/#/">Obras</a><a href="/creditos" class="on">Créditos y referencias</a></nav>
+  </header>
+
+  <main class="credits">
+    <h1>Créditos y referencias</h1>
+    <p class="lede">Esta aplicación se ha construido íntegramente con software libre y estándares abiertos, para que el marcado de teatro en TEI pueda hacerse sin depender de servicios comerciales de inteligencia artificial: todo se ejecuta en el ordenador de quien la usa.</p>
+
+    <h2>Laboratorio de Innovación en Humanidades Digitales (LINHD)</h2>
+    <p>Desarrollada en el marco del <a href="https://linhd.uned.es/" target="_blank" rel="noopener">LINHD · Laboratorio de Innovación en Humanidades Digitales</a> de la Universidad Nacional de Educación a Distancia (UNED, Madrid), y del proyecto DigiPhiLit sobre literatura hispanofilipina. El logotipo del LINHD se usa con fines de identificación institucional.</p>
+    <p class="ref">Álvarez, Andrea, Cristina Jiménez y Rocío Ortuño Casanova. <i>Teatro filipino en español: corpus, marcado TEI-DraCor y evaluación de métodos automáticos.</i> Repositorio GitHub, 2026. <a href="https://github.com/DigiPhiLit/teatro-filipino" target="_blank" rel="noopener">github.com/DigiPhiLit/teatro-filipino</a>. (Experimento anterior cuyas conclusiones —reglas frente a modelo de lenguaje— orientan el diseño de esta aplicación.)</p>
+
+    <h2>Proyecto DraCor y estándares</h2>
+    <dl>
+      <dt><a href="https://dracor.org" target="_blank" rel="noopener">DraCor · Drama Corpora Project</a></dt>
+      <dd>Infraestructura abierta de «corpus programables» de teatro. La aplicación genera TEI conforme a sus <a href="https://dracor.org/doc/odd" target="_blank" rel="noopener">pautas de codificación (ODD)</a> y valida contra su esquema Relax NG y sus reglas Schematron, compilados desde el repositorio oficial <a href="https://github.com/dracor-org/dracor-schema" target="_blank" rel="noopener">dracor-org/dracor-schema</a> (licencia CC BY 4.0).</dd>
+      <dt><a href="https://tei-c.org/guidelines/p5/" target="_blank" rel="noopener">TEI P5</a></dt>
+      <dd>Text Encoding Initiative Consortium. <i>TEI P5: Guidelines for Electronic Text Encoding and Interchange</i> (versión 4.12.0, la que declara el ODD de DraCor). Las hojas de estilo <a href="https://github.com/TEIC/Stylesheets" target="_blank" rel="noopener">TEIC/Stylesheets</a> se usaron para compilar el ODD.</dd>
+    </dl>
+    <p class="ref">Fischer, Frank, Ingo Börner, Mathias Göbel, Angelika Hechtl, Christopher Kittel, Carsten Milling y Peer Trilcke. «Programmable Corpora: Introducing DraCor, an Infrastructure for the Research on European Drama». En <i>Proceedings of DH2019: «Complexities»</i>, Utrecht University, 2019. <a href="https://doi.org/10.5281/zenodo.4284002" target="_blank" rel="noopener">doi:10.5281/zenodo.4284002</a>.</p>
+
+    <h2>Bibliotecas y fuentes de los textos</h2>
+    <p>Las obras de prueba proceden de las colecciones digitalizadas de estas instituciones, a las que agradecemos la digitalización y la difusión en abierto del patrimonio teatral filipino en español:</p>
+    <dl>
+      <dt><a href="https://www.cervantesvirtual.com/" target="_blank" rel="noopener">Biblioteca Virtual Miguel de Cervantes</a></dt>
+      <dd>Fundación Biblioteca Virtual Miguel de Cervantes · Universidad de Alicante. Fuente de <i>El cablegrama fatal</i> (Severino Reyes, Manila, 1916) y de <i>Flor del Carmelo. Poema dramático en cuatro jornadas, verso y prosa</i> (Jesús Balmori).</dd>
+      <dt><a href="https://web.nlp.gov.ph/" target="_blank" rel="noopener">Biblioteca Nacional de Filipinas</a></dt>
+      <dd>National Library of the Philippines, Manila, y su <a href="https://nlpdl.nlp.gov.ph/" target="_blank" rel="noopener">biblioteca digital</a>.</dd>
+      <dt><a href="https://www.nla.gov.au/" target="_blank" rel="noopener">Biblioteca Nacional de Australia</a></dt>
+      <dd>National Library of Australia, Canberra (<a href="https://catalogue.nla.gov.au/" target="_blank" rel="noopener">catálogo</a> y <a href="https://trove.nla.gov.au/" target="_blank" rel="noopener">Trove</a>), que conserva impresos de teatro filipino en español como los de Rosa Sevilla de Alvero.</dd>
+    </dl>
+    <p class="small muted">Cada fichero TEI debe declarar su fuente digital concreta (URL del documento) en <code>sourceDesc/bibl[@type='digitalSource']</code>: la pestaña «Metadatos» incluye estas bibliotecas como valores predefinidos.</p>
+
+    <h2>Software utilizado</h2>
+    <dl>
+      <dt><a href="https://github.com/tesseract-ocr/tesseract" target="_blank" rel="noopener">Tesseract OCR</a></dt><dd>Reconocimiento óptico de caracteres (Apache 2.0), con los modelos <code>spa</code>, <code>tgl</code>, <code>lat</code>… Acceso desde Python con <a href="https://github.com/madmaze/pytesseract" target="_blank" rel="noopener">pytesseract</a> (Apache 2.0).</dd>
+      <dt><a href="https://pymupdf.readthedocs.io/" target="_blank" rel="noopener">PyMuPDF</a></dt><dd>Lectura de PDF, capa de texto con geometría y tipografía, y renderizado de páginas (Artifex, AGPL-3.0).</dd>
+      <dt><a href="https://lxml.de/" target="_blank" rel="noopener">lxml</a></dt><dd>Construcción del XML-TEI y compilación del Schematron con el esqueleto ISO de referencia (BSD-3; esqueleto ISO Schematron de Rick Jelliffe, MIT).</dd>
+      <dt><a href="https://www.saxonica.com/saxon-c/" target="_blank" rel="noopener">SaxonC-HE</a></dt><dd>Procesador XSLT 3.0 / XPath 3.1 para ejecutar las reglas Schematron de DraCor (Saxonica, MPL 2.0).</dd>
+      <dt><a href="https://relaxng.org/jclark/jing.html" target="_blank" rel="noopener">Jing</a></dt><dd>Validador Relax NG (Thai Open Source Software Center, BSD-3), sobre <a href="https://openjdk.org/" target="_blank" rel="noopener">OpenJDK</a>; si no hay Java, la aplicación puede instalar <a href="https://adoptium.net/" target="_blank" rel="noopener">Eclipse Temurin</a> (Adoptium, GPLv2 con Classpath Exception) en su propia carpeta.</dd>
+      <dt><a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener">FastAPI</a> · <a href="https://www.uvicorn.org/" target="_blank" rel="noopener">Uvicorn</a></dt><dd>Servidor web local (MIT · BSD-3). Interfaz en HTML, CSS y JavaScript sin dependencias externas.</dd>
+      <dt><a href="https://python-pillow.org/" target="_blank" rel="noopener">Pillow</a> · <a href="https://requests.readthedocs.io/" target="_blank" rel="noopener">Requests</a></dt><dd>Tratamiento de imágenes (MIT-CMU) y comunicación con el servidor de modelos (Apache 2.0).</dd>
+      <dt><a href="https://ollama.com/" target="_blank" rel="noopener">Ollama</a></dt><dd>Servidor local de modelos de lenguaje de pesos abiertos (MIT). Alternativas compatibles: <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a>, LM Studio, vLLM.</dd>
+    </dl>
+
+    <h2>Modelos de lenguaje abiertos (opcionales)</h2>
+    <p>La aplicación funciona sin IA. Si se activa la revisión, el modelo se ejecuta en local y solo propone etiquetas en JSON; el XML siempre lo construye el programa. Modelo recomendado por defecto: <b>Gemma 4</b> de Google DeepMind (<code>gemma4:26b</code>, mezcla de expertos con 4 000 millones de parámetros activos; <code>gemma4:e4b</code> para equipos modestos), distribuido con licencia Apache 2.0. Puede usarse cualquier otro modelo de pesos abiertos que sirva Ollama (Qwen, Mistral, Llama…), respetando su licencia.</p>
+
+    <h2>Cómo citar esta aplicación</h2>
+    <p class="ref">LINHD-UNED. <i>Marcador TEI-DraCor: etiquetado de obras de teatro en XML-TEI con herramientas abiertas</i>, versión 1.0.3, 2026.</p>
+  </main>
+
+  <footer><span>Marcador TEI-DraCor · <a href="https://linhd.uned.es/" target="_blank" rel="noopener">LINHD-UNED</a></span><span><a href="/">Volver a la aplicación</a></span></footer>
+</body>
+</html>
