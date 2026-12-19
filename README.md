@@ -16,7 +16,7 @@ Desarrollada en el [LINHD · Laboratorio de Innovación en Humanidades Digitales
 2. [Instalación](#2-instalación)
 3. [Uso](#3-uso)
 4. [Cómo se ha hecho](#4-cómo-se-ha-hecho)
-5. [Resultados con las obras de prueba](#5-resultados-con-las-obras-de-prueba)
+5. [Resultados con las obras de prueba](#5-resultados-con-las-obras-de-prueba) · [Evaluación](#51-evaluación-cuantitativa-frente-al-estándar-de-referencia) · [Tiempos y equipo](#52-tiempos-de-proceso-modelos-y-equipo)
 6. [Limitaciones y trabajo futuro](#6-limitaciones-y-trabajo-futuro)
 7. [Estructura del código](#7-estructura-del-código)
 8. [Licencias, créditos y referencias](#8-licencias-créditos-y-referencias)
@@ -306,6 +306,86 @@ Las tres obras representan los casos que la aplicación debía resolver:
 
 Qué queda para la revisión humana (lo marcan los filtros de dudas y la tabla de personajes): variantes que conviene fusionar («En ordenanza»/«El Ordenanza», «Son Gonzaga»/«Sor Gonzaga», diminutivos como «Berting»/«Alberting»), acotaciones sin paréntesis dentro de un parlamento, un parlamento en prosa que sigue a un poema dentro del mismo `<sp>`, y algún hablante cuyo nombre el OCR ha deformado. Son exactamente los casos para los que está pensada la revisión con IA en modo híbrido.
 
+### 5.1 Evaluación cuantitativa frente al estándar de referencia
+
+**Las reglas obtuvieron un F1 de personajes superior en las siete obras que se procesaron también con IA.** Con el modelo local `qwen2.5:3b`, la revisión conservó la exhaustividad media de cada grupo, pero añadió numerosos falsos positivos. Para estas obras recomendamos comenzar con las reglas y revisar manualmente el reparto y las líneas dudosas.
+
+Evaluamos **15 obras en 22 ejecuciones**, sin corrección manual. Comparamos seis obras de la Biblioteca Virtual Miguel de Cervantes y *Judas Macabeo* con sus ediciones en [DraCor](https://dracor.org) (corpus `span` y `cal`). Para las ocho obras filipinas, procesadas solo con reglas, utilizamos el [marcado manual del experimento anterior](https://github.com/DigiPhiLit/teatro-filipino/tree/main/data/tei_gold_standard).
+
+#### Qué se mide
+
+- **Personajes.** Emparejamos los nombres normalizados de los elementos `<person>` por igualdad o inclusión de una cadena en otra, sin reutilizar el mismo nombre generado. La precisión indica qué proporción de los nombres generados encuentra correspondencia. La exhaustividad indica qué proporción de los nombres de referencia se recupera. F1 es la media armónica de ambas.
+- **Similitud textual.** El índice de Jaccard divide el número de palabras distintas comunes a ambas versiones entre el total de palabras distintas de su unión. Se toma todo el texto contenido en los elementos `<sp>` del cuerpo de la obra. La medida ignora orden, frecuencia y atribución a hablantes. Un valor alto puede coexistir con errores de segmentación.
+- **Estructura.** Comparamos los recuentos de parlamentos, actos y escenas. La coincidencia de los totales por sí sola no garantiza que coincidan sus límites.
+
+#### Comparación sobre las mismas obras
+
+Cada par de filas presenta las medias de un mismo grupo. La revisión completa abarcó las cuatro primeras obras de la tabla individual y la híbrida se aplicó a los tramos dudosos de las tres siguientes. Los dos modos de IA se probaron en grupos distintos.
+
+| Configuración | Obras | Precisión | Exhaustividad | F1 de personajes | Jaccard |
+|---|---:|---:|---:|---:|---:|
+| Solo reglas | 4 | 0,75 | 0,82 | 0,79 | 0,80 |
+| Reglas + IA completa | 4 | 0,36 | 0,82 | 0,48 | 0,79 |
+| Solo reglas | 3 | 0,60 | 0,96 | 0,73 | 0,97 |
+| Reglas + IA híbrida | 3 | 0,15 | 0,96 | 0,26 | 0,96 |
+
+#### Resultados por obra
+
+Cada celda indica **F1 de personajes / Jaccard**. El guion señala que la configuración no se probó.
+
+| Obra | Solo reglas | Reglas + IA completa | Reglas + IA híbrida |
+|---|---:|---:|---:|
+| Teresa (Clarín) | 0,84 / 0,97 | 0,37 / 0,97 | — |
+| Asclepigenia (Valera) | 0,86 / 0,96 | 0,75 / 0,96 | — |
+| La venganza de Atahualpa (Valera) | 0,92 / 0,95 | 0,52 / 0,94 | — |
+| Judas Macabeo (Calderón) | 0,52 / 0,30 | 0,28 / 0,32 | — |
+| Casandra (Galdós) | 0,75 / 0,98 | — | 0,29 / 0,97 |
+| Mancha que limpia (Echegaray) | 0,59 / 0,96 | — | 0,16 / 0,95 |
+| A fuerza de arrastrarse (Echegaray) | 0,83 / 0,97 | — | 0,33 / 0,96 |
+| Alma Filipina | 0,36 / 0,69 | — | — |
+| Brumas y voces | 0,41 / 0,64 | — | — |
+| El Consejo de los Dioses (Rizal) | 0,27 / 0,26 | — | — |
+| Filipinas: Auto histórico satírico | 0,73 / 0,73 | — | — |
+| Filipinizad a los filipinos | 0,40 / 0,23 | — | — |
+| Fortalezas | 0,67 / 0,47 | — | — |
+| José, el carpintero | 0,57 / 0,45 | — | — |
+| Solo entre las sombras | 0,77 / 0,55 | — | — |
+
+En *Mancha que limpia*, el reparto pasó de 19 entradas con reglas a 94 tras la revisión híbrida. El modelo fragmentó parlamentos largos e interpretó las primeras palabras de algunos fragmentos como nombres de hablantes. En *Judas Macabeo*, la similitud textual mejoró ligeramente (de 0,30 a 0,32) mientras el F1 de personajes cayó de 0,52 a 0,28.
+
+El formato de entrada también influyó. En *El Consejo de los Dioses*, las reglas no reconocieron encabezados como `=ACTO UNICO=` y clasificaron gran parte del texto como preliminares. En *Filipinizad a los filipinos* la capa de texto era deficiente. *Judas Macabeo* y *José, el carpintero* requirieron OCR por carecer de capa de texto. Conviene comprobar la transcripción y el inicio del cuerpo de la obra antes de revisar los personajes.
+
+### 5.2 Tiempos de proceso, modelos y equipo
+
+Las pruebas se realizaron en un portátil con Windows 11 de 64 bits, Intel Core Ultra 7 255H (16 núcleos, 2,0 GHz de base), 64 GB de RAM a 5600 MT/s, gráfica integrada Intel Arc 140T y 1,82 TB de almacenamiento. Ollama ejecutó `qwen2.5:3b` íntegramente en CPU. Se eligió este modelo pequeño para evaluar el uso local sin GPU dedicada.
+
+Medimos el tiempo desde la carga del archivo hasta el fin del análisis, excluidas la generación y la validación del TEI. Entre paréntesis figuran las páginas con OCR cuando se desglosaron y, en las columnas de IA, los tramos de 40 líneas enviados al modelo.
+
+| Obra | Páginas | Solo reglas | Reglas + IA completa | Reglas + IA híbrida |
+|---|---:|---:|---:|---:|
+| Teresa (Clarín) | 35 | 6 s | 3 h 44 min (24)¹ | — |
+| Asclepigenia (Valera) | 29 | 4 s | 2 h 58 min (17)¹ | — |
+| La venganza de Atahualpa (Valera) | 67 | 10 s | 3 h 31 min (42)¹ | — |
+| Judas Macabeo (Calderón) | 40 | 1 min 3 s² | 1 h 57 min (85) | — |
+| Casandra (Galdós) | 94 | 1 min 10 s² | — | 55 min (31 de 62) |
+| Mancha que limpia (Echegaray) | 113 | 1 min 12 s² | — | 60 min (35 de 71)³ |
+| A fuerza de arrastrarse (Echegaray) | 130 | 18 s | — | 1 h 20 min (48 de 77) |
+| Alma Filipina | 32 (4) | 3 min 20 s⁴ | — | — |
+| Brumas y voces | 53 | 3 min 38 s⁴ | — | — |
+| El Consejo de los Dioses (Rizal) | 8 | 27 s⁴ | — | — |
+| Filipinas: Auto histórico satírico | 30 (4) | 1 min 42 s⁴ | — | — |
+| Filipinizad a los filipinos | 62 (4) | 3 min 8 s⁴ | — | — |
+| Fortalezas | 60 | 3 min 9 s⁴ | — | — |
+| José, el carpintero | 46 (46) | 5 min 56 s⁴ | — | — |
+| Solo entre las sombras | 130 | 3 min 50 s⁴ | — | — |
+
+- ¹ Estas tres pruebas compartieron Ollama con otras siete ejecuciones. La única medición de IA completa sin interferencias fue la de *Judas Macabeo*.
+- ² Las tres ejecuciones con reglas se lanzaron en paralelo.
+- ³ La revisión híbrida coincidió unos nueve minutos con el lote filipino.
+- ⁴ Las ocho obras filipinas se procesaron simultáneamente y compartieron CPU con la revisión de *Mancha que limpia*.
+
+Con capa de texto, las reglas tardaron alrededor de 0,1–0,2 s por página en pruebas como *Asclepigenia* y *A fuerza de arrastrarse*. La revisión con IA en CPU requirió unos 80–110 s por tramo en las pruebas sin competencia intensa. La carga simultánea y las necesidades de OCR limitan la comparación de tiempos entre obras.
+
 ---
 
 ## 6. Limitaciones y trabajo futuro
@@ -313,7 +393,8 @@ Qué queda para la revisión humana (lo marcan los filtros de dudas y la tabla d
 - Las reglas están pensadas para impresos teatrales en español de los siglos XIX–XX. Es probable que las obras en otras lenguas o tradiciones tipográficas funcionen peor sin IA (por eso se ofrece la opción).
 - No se corrige el OCR para no introducir errores de normalización; se puede editar el texto por página o usar el OCR con modelo de visión.
 - No se marcan aún `xml:lang` de pasajes en otras lenguas (y en las obras filipinas harían falta, por ejemplo, para marcar los cantos en tagalo de *Prisionera de amor*), ni `@part` de versos partidos (no hay una mayoría de parlamentos en verso en las obras que manejamos), ni relaciones entre personajes (`listRelation`). Son extensiones naturales: detección de lengua por parlamento y, con IA, relaciones a partir de `roleDesc`.
-- Falta una evaluación cuantitativa contra los estándares de referencia del experimento anterior y con distintos modelos abiertos.
+- La evaluación del apartado 5.1 se limita a un modelo pequeño y a salidas sin revisión humana. Queda por probar modelos mayores y medir el efecto de restringir la selección de hablantes al reparto conocido.
+- El F1 de personajes evalúa el inventario de nombres. Queda pendiente evaluar la atribución de cada parlamento (`@who`) y las etiquetas línea a línea.
 - La validación Relax NG necesita Java; sin él, se ejecutan el Schematron y las comprobaciones propias.
 
 ---
