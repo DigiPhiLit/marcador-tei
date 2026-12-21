@@ -133,3 +133,18 @@ def test_extraccion_txt(tmp_path):
     f.write_text(OBRA_EN_LINEA, encoding="utf-8")
     pages = extract(f)
     assert pages and pages[0].lines[0].text == "LA PRUEBA"
+
+
+def test_java_extraccion_segura(tmp_path):
+    import zipfile
+    from app.pipeline.java import _safe_extract
+    ok = tmp_path / "jre.zip"
+    with zipfile.ZipFile(ok, "w") as z:
+        z.writestr("jdk-21-jre/bin/java.exe", "x")
+    _safe_extract(ok, tmp_path / "out")
+    assert (tmp_path / "out" / "jdk-21-jre" / "bin" / "java.exe").exists()
+    bad = tmp_path / "malo.zip"
+    with zipfile.ZipFile(bad, "w") as z:
+        z.writestr("../fuera.txt", "x")
+    with pytest.raises(RuntimeError):
+        _safe_extract(bad, tmp_path / "out2")
