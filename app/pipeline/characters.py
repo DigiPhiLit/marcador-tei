@@ -110,7 +110,7 @@ def extract_ordinals(name: str) -> tuple[str, list[int]]:
 def expand_display(name: str) -> str:
     """Desarrolla abreviaturas para un nombre legible: «D.a Teodora» → «Doña Teodora»."""
     s = re.sub(r"\bD\s*\.\s*[aªA]\b\.?|\bDª|\bD\.ª", "Doña", name)
-    s = re.sub(r"\bD\s*\.\s*(?=[A-ZÁÉÍÓÚ])", "Don ", s)
+    s = re.sub(r"\bD\s*[.,]\s*(?=[A-ZÁÉÍÓÚ])", "Don ", s)
     s = re.sub(r"\bGral\.?", "General", s, flags=re.I)
     s = re.sub(r"\s+", " ", s).strip()
     if name.isupper():
@@ -348,6 +348,10 @@ def split_cast_entry(text: str) -> tuple[str, str]:
     También separa «NOMBRE, su criado» o «NOMBRE.— descripción»."""
     t = text.strip().rstrip(".").strip()
     t = re.sub(r"\s*\(\d+\)", "", t).strip()      # llamadas de nota: «Un viejo General (1)»
+    # Línea de puntos hasta la edad o el actor: «AMELIA.............. ., 28 años»
+    m = re.match(r"^(.*?[^\s.])\s*(?:\.\s*){3,}[\s.,;:]*(.*)$", t)
+    if m:
+        return m.group(1).strip(" ,.;:-—"), m.group(2).strip(" .,;")
     m = re.match(r"^(.*?)\s*\((.+?)\)?\s*\.?$", t)
     if m and m.group(1):
         return m.group(1).strip(" ,.;:-—"), m.group(2).strip(" .")
@@ -359,8 +363,53 @@ def split_cast_entry(text: str) -> tuple[str, str]:
     return t, ""
 
 
+def _ocr_ordinal_variants(form: str, ords: list[int]) -> list[str]:
+    """«AMIGO 19» / «MOZO 12» → «AMIGO 1º» / «MOZO 1º»; «AMIGO 1 2» → «AMIGO 1º»."""
+    out = []
+    base, _ = extract_ordinals(form)
+    if len(ords) == 1 and ords[0] >= 10 and ords[0] % 10 in (2, 9, 0):
+        out.append(f"{base} {ords[0] // 10}º")
+    if len(ords) == 2 and ords[1] in (2, 9, 0) and not re.search(r"(?i)\by\b|,", form):
+        out.append(f"{base} {ords[0]}º")
+    return out
+
+
+def _compact(name: str) -> str:
+    toks, o = tokens(name)
+    return "".join(t for t in toks if t not in TITLES) + "".join(map(str, o))
+
+
+def _gender_pair(a: str, b: str) -> bool:
+    if a + "A" == b or b + "A" == a:
+        return True
+    return len(a) == len(b) and a[:-1] == b[:-1] and {a[-1], b[-1]} == {"A", "O"}
+
+
+def _ocr_near(form: str, chars: list, speaker_forms: dict, cnt: int, cutoff: float = 0.75, minlen: int = 4):
+    """Personaje frecuente del que *form* parece una errata de OCR."""
+    import difflib
+    fc = _compact(form)
+    if len(fc) < minlen:
+        return None
+    best_c, best_r = None, 0.0
+    for c in chars:
+        n = sum(speaker_forms.get(a, 0) for a in c.aliases)
+        if n < max(5, 3 * cnt):
+            continue
+        for a in [c.name] + c.aliases:
+            ac = _compact(a)
+            if len(ac) < minlen:
+                continue
+            if _gender_pair(fc, ac):
+                continue      # JUAN / JUANA, CRIADO / CRIADA: personajes distintos
+            r = difflib.SequenceMatcher(None, fc, ac).ratio()
+            if r > best_r:
+                best_c, best_r = c, r
+    return best_c if best_r >= cutoff else None
+
+
 def resolve_speakers(cast: list[Character], speaker_forms: dict[str, int],
-                     threshold: float = 0.72) -> tuple[list[Character], dict[str, list[str]]]:
+                     threshold: float = 0.72, weak: Optional[set] = None) -> tuple[list[Character], dict[str, list[str]]]:
     """Empareja cada forma de hablante con un personaje del reparto o crea uno
     nuevo. Devuelve (personajes, mapa forma → [ids])."""
     chars = list(cast)
@@ -376,11 +425,24 @@ def resolve_speakers(cast: list[Character], speaker_forms: dict[str, int],
         sc.sort(key=lambda x: -x[0])
         return sc[0][1], sc[0][0]
 
+    # «MOZO 12», «MOZO 22», «MOZO 32»: el OCR lee «º» como «2» (o «9»)
+    ocr_ord: dict[str, str] = {}
+    groups: dict[str, list] = {}
+    for form in speaker_forms:
+        b0, o0 = extract_ordinals(form)
+        if len(o0) == 1 and o0[0] >= 10:
+            groups.setdefault(norm_key(b0), []).append((form, o0[0], b0))
+    for g in groups.values():
+        ends = {n % 10 for _, n, _ in g}
+        if len(g) >= 2 and len(ends) == 1 and ends <= {2, 9, 0} and len({n // 10 for _, n, _ in g}) == len(g):
+            for form, n, b0 in g:
+                ocr_ord[form] = f"{b0} {n // 10}º"
+
     # Primero las formas más frecuentes (fijan alias para las variantes)
     for form, cnt in sorted(speaker_forms.items(), key=lambda x: -x[1]):
         base, ords = extract_ordinals(form)
         # Hablante colectivo con varios ordinales: «CABALLEROS 1º y 2º»
-        if len(ords) > 1:
+        if len(ords) > 1 and len(set(ords)) == len(ords) and re.search(r"(?i)\by\b|\be\b|,|&", base):
             stem = re.sub(r"\by\b|\be\b|,", " ", base, flags=re.I).strip()
             ids = []
             for o in ords:
@@ -394,15 +456,44 @@ def resolve_speakers(cast: list[Character], speaker_forms: dict[str, int],
                 mapping[form] = ids
                 continue
         c, s = best(form)
+        if (c is None or s < threshold) and ords:
+            # Ordinal deformado por el OCR: «AMIGO 19», «MOZO 12» (1º), «AMIGO 1 2» (1º)
+            for alt in _ocr_ordinal_variants(form, ords):
+                c2, s2 = best(alt)
+                if c2 is not None and s2 >= threshold:
+                    c, s = c2, s2
+                    break
         if c is not None and s >= threshold:
             if form not in c.aliases:
                 c.aliases.append(form)
             c.speeches += cnt
             mapping[form] = [c.id]
             continue
+        # Hablante colectivo «BLANCA y PLÁCIDO», «ROSY, LULU y MARY»
+        parts = [p for p in re.split(r"\s*,\s*|\s+(?:y|e|Y|E)\s+", base) if p.strip()]
+        if len(parts) >= 2:
+            ids = []
+            for p in parts:
+                c2, s2 = best(p)
+                if c2 is None or s2 < threshold:
+                    break
+                ids.append(c2.id)
+            if len(ids) == len(parts) and len(set(ids)) == len(ids):
+                mapping[form] = ids
+                continue
+        # Variante rara deformada por el OCR de un personaje frecuente: «KARY» → MARY
+        is_weak = form in (weak or ())
+        if is_weak or cnt <= 2 or cnt * 5 <= max((sum(speaker_forms.get(a, 0) for a in c.aliases) for c in chars), default=0):
+            near = _ocr_near(form, chars, speaker_forms, cnt, 0.5 if is_weak else 0.7, 3 if is_weak else 4)
+            if near is not None:
+                if form not in near.aliases:
+                    near.aliases.append(form)
+                mapping[form] = [near.id]
+                continue
         # Nuevo personaje (no figura en el reparto)
-        name = smart_title(expand_display(re.sub(r"[.:]+$", "", form).strip()))
-        nid = make_id(form, taken=taken)
+        shown = ocr_ord.get(form, form)
+        name = smart_title(expand_display(re.sub(r"[.:]+$", "", shown).strip()))
+        nid = make_id(shown, taken=taken)
         sex, why = guess_sex(form)
         nc = Character(nid, name, sex, why, is_group(form), [form], speeches=cnt)
         chars.append(nc)

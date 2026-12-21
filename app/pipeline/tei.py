@@ -340,6 +340,12 @@ def build_tei(lines: list[dict], characters: list[dict], speaker_map: dict[str, 
     # (p. ej. un título corrido) se tratan como acotación para no perder texto.
     fl = L[:first_body]
     rest = L[first_body:]
+    cast_labels = {"reparto_titulo", "reparto_grupo", "reparto", "actor"}
+    late_cast = [l for l in rest if l["label"] in cast_labels]
+    if late_cast:      # reparto partido por el encabezado del acto (PDF impresos desde la web)
+        last = max((i for i, l in enumerate(fl) if l["label"] in cast_labels), default=len(fl) - 1)
+        fl = fl[:last + 1] + late_cast + fl[last + 1:]
+        rest = [l for l in rest if l["label"] not in cast_labels]
     # Paratexto al final de la obra (críticas, notas, colofón) → <back>
     last_body = max((i for i, l in enumerate(rest) if l["label"] != "paratexto"), default=-1)
     back_lines = rest[last_body + 1:]
@@ -402,8 +408,29 @@ def build_tei(lines: list[dict], characters: list[dict], speaker_map: dict[str, 
                 elif x["label"] == "reparto_grupo":
                     group = E(cl, "castGroup")
                     E(group, "head", t)
+                elif x["label"] == "actor" and x.get("actor_after"):
+                    last = cl.findall(".//" + _q("castItem"))
+                    if last and last[-1].find(_q("actor")) is None:
+                        last[-1].append(etree.Element(_q("actor")))
+                        last[-1][-1].text = t.rstrip(".")
+                        if len(last[-1]) > 1 and not last[-1][-2].tail:
+                            last[-1][-2].tail = " "
+                    else:
+                        pending_actor = t
                 elif x["label"] == "actor":
                     pending_actor = t
+                elif x.get("cast_desc"):
+                    last = cl.findall(".//" + _q("castItem"))
+                    if last:
+                        rd = last[-1].find(_q("roleDesc"))
+                        if rd is None:
+                            role = last[-1].find(_q("role"))
+                            rd = etree.Element(_q("roleDesc"))
+                            role.addnext(rd)
+                            role.tail = " "
+                            rd.text = t.rstrip(".")
+                        else:
+                            rd.text = (rd.text or "") + ", " + t.rstrip(".")
                 else:
                     tgt = group if group is not None else cl
                     ci = E(tgt, "castItem")
@@ -418,6 +445,16 @@ def build_tei(lines: list[dict], characters: list[dict], speaker_map: dict[str, 
                         E(ci, "actor", pending_actor)
                         pending_actor = None
                 i += 1
+            # castList sin personajes (solo un encabezado) no es válido: pasa a párrafo
+            if cl.find(".//" + _q("castItem")) is None and cl.find(_q("castGroup")) is None:
+                heads = [h.text or "" for h in cl.findall(_q("head"))]
+                front.remove(cl)
+                cast_done = False
+                if heads:
+                    dv = E(front, "div", type="front")
+                    for h in heads:
+                        E(dv, "p", h)
+                continue
             # castGroup sin castItem no es válido: se convierten en castItem
             for g in cl.findall(_q("castGroup")):
                 if g.find(_q("castItem")) is None:

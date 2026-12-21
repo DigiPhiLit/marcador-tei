@@ -92,6 +92,24 @@ def text_quality(text: str) -> float:
     return round(max(0.0, min(1.0, s)), 3)
 
 
+_TOKEN_OK = re.compile(r"^[¡¿(«\"“'—–-]*(?:[A-ZÁÉÍÓÚÜÑ]?[a-záéíóúüñ]+|[A-ZÁÉÍÓÚÜÑ]{2,}|[aeoyuAEOYU]|\d{1,4})"
+                       r"(?:-[a-záéíóúüñ]+)?[.,;:!?»\"”')…—–-]*$")
+
+
+def word_plausibility(text: str) -> float:
+    """Proporción de palabras bien formadas (sin mezclas de mayúsculas, dígitos o
+    símbolos dentro de la palabra, con alguna vocal): distingue una capa de OCR
+    antigua y defectuosa («Te eeperabaaoB. R03Y») de un texto limpio."""
+    toks = text.split()
+    if not toks:
+        return 0.0
+    ok = 0
+    for w in toks:
+        if _TOKEN_OK.match(w) and (re.search(r"[aeiouyáéíóúü\d]", w, re.I)) and not re.search(r"(.)\1\1", w):
+            ok += 1
+    return ok / len(toks)
+
+
 # ---------------------------------------------------------------- PDF
 
 def _pdf_text_lines(page, pno: int) -> list[Line]:
@@ -240,9 +258,52 @@ def extract(
             elif has_layer:
                 pg.note = f"capa de texto descartada (calidad {q:.2f})"
         pages.append(pg)
+    if not force_ocr and ocr_engine == "tesseract" and not pages_subset:
+        _recheck_text_layer(src, pages, ocr_lang, dpi, progress)
     if progress:
         progress(total, total, "Extracción terminada")
     return pages
+
+
+def _recheck_text_layer(src: Path, pages: list[Page], lang: str, dpi: int, progress=None,
+                        margin: float = 0.05):
+    """Muchas capas de texto de las bibliotecas digitales son OCR antiguos que
+    pasan el control de calidad pero tienen muchas palabras deformadas. Se
+    hace OCR de tres páginas de muestra; si Tesseract da un texto claramente
+    más limpio, se repite el OCR de toda la obra y en cada página se conserva
+    la versión más limpia."""
+    layer = [p for p in pages if p.method == "text" and len(p.lines) >= 8]
+    if len(layer) < 3:
+        return
+    mid = sorted(layer, key=lambda p: -sum(len(l.text) for l in p.lines))[:max(3, len(layer) // 3)]
+    sample = sorted(mid, key=lambda p: p.n)
+    sample = [sample[0], sample[len(sample) // 2], sample[-1]]
+    gains = []
+    cache = {}
+    for p in sample:
+        try:
+            o = _ocr_page(render_page_image(src, p.n, dpi=dpi), p.n, "tesseract", lang, None)
+        except Exception:
+            return
+        cache[p.n] = o
+        a = word_plausibility(" ".join(l.text for l in p.lines))
+        b = word_plausibility(" ".join(l.text for l in o.lines))
+        gains.append(b - a)
+    if statistics.mean(gains) < margin:
+        return
+    for k, p in enumerate(pages):
+        if p.method != "text":
+            continue
+        if progress:
+            progress(k, len(pages), f"OCR de comprobación: página {p.n}")
+        try:
+            o = cache.get(p.n) or _ocr_page(render_page_image(src, p.n, dpi=dpi), p.n, "tesseract", lang, None)
+        except Exception:
+            continue
+        if word_plausibility(" ".join(l.text for l in o.lines)) > word_plausibility(" ".join(l.text for l in p.lines)):
+            o.has_text_layer = True
+            o.note = "capa de texto sustituida por OCR (más palabras bien formadas)"
+            pages[k] = o
 
 
 def _ocr_page(img: Image.Image, pno: int, engine: str, lang: str, vlm: Optional[dict]) -> Page:

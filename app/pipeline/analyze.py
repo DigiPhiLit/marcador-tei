@@ -12,11 +12,12 @@ esquema; nunca escribe XML.
 """
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter
 from typing import Callable, Optional
 
-from .characters import (Character, build_cast, resolve_speakers, make_id, smart_title,
+from .characters import (extract_ordinals, Character, build_cast, resolve_speakers, make_id, smart_title,
                          expand_display, guess_sex, is_group, strip_accents)
 from .classify import LABELS, classify
 from .llm import LLMClient, LLMError
@@ -25,6 +26,56 @@ LLM_LABELS = [k for k in LABELS if k not in ("titulo", "subtitulo", "autor")]
 
 
 # ------------------------------------------------------------------ personajes
+
+def sanitize_speakers(lines: list[dict]):
+    """Un hablante tiene que tener letras: una línea marcada como hablante que
+    solo contiene números, fechas o símbolos («19/12/26, 1:29», «-41-») vuelve a
+    ser ruido; si tiene texto pero el nombre no tiene letras, pasa a parlamento."""
+    from .classify import has_letters
+    for l in lines:
+        if l["label"] != "personaje":
+            continue
+        spk = (l.get("spk") or l["text"]).strip()
+        if has_letters(spk):
+            continue
+        l.pop("spk", None)
+        l.pop("split", None)
+        if not has_letters(l["text"], 3):
+            l["label"], l["conf"], l["noise"] = "ruido", 0.95, True
+        else:
+            l["label"], l["conf"] = "texto", 0.5
+
+
+def _tidy_cast(chars: list) -> list:
+    """Reparto deformado por el OCR: un personaje del reparto que nunca habla y se
+    parece mucho a un hablante que no está en el reparto («CAKMEN» / CARMEN) es
+    el mismo; y una entrada sin parlamentos que no parece un nombre (restos de
+    OCR, notas del impresor) no se convierte en personaje."""
+    import difflib
+    from .characters import _compact
+    from .extract import word_plausibility
+    out = list(chars)
+    for c0 in [c for c in out if c.in_cast and c.speeches == 0]:
+        f0 = _compact(c0.name)
+        if len(f0) < 4:
+            continue
+        cands = [(difflib.SequenceMatcher(None, f0, _compact(c.name)).ratio(), c) for c in out
+                 if c.speeches > 0 and not c.in_cast and len(_compact(c.name)) >= 4]
+        if cands:
+            r, c1 = max(cands, key=lambda x: x[0])
+            if r >= 0.75:
+                c1.in_cast, c1.cast_label = True, c0.cast_label
+                c1.role_desc = c1.role_desc or c0.role_desc
+                c1.actor = c1.actor or c0.actor
+                out.remove(c0)
+    keep = []
+    for c in out:
+        if c.in_cast and c.speeches == 0 and (word_plausibility(c.name) < 0.6 or
+                                              re.search(r"[<>»«\\|{}\[\]#*^~0-9]", c.name)):
+            continue
+        keep.append(c)
+    return keep
+
 
 def build_characters(lines: list[dict], previous: Optional[list[dict]] = None,
                      prev_map: Optional[dict] = None) -> tuple[list[dict], dict]:
@@ -39,13 +90,20 @@ def build_characters(lines: list[dict], previous: Optional[list[dict]] = None,
         if l["label"] == "reparto_grupo":
             group_head = l["text"].strip()
         elif l["label"] == "actor":
-            pending_actor = l["text"].strip()
+            if l.get("actor_after") and entries and not entries[-1]["actor"]:
+                entries[-1]["actor"] = l["text"].strip().rstrip(".")   # «BLANCA. / SRA. GUERRERO.»
+            else:
+                pending_actor = l["text"].strip()
+        elif l["label"] == "reparto" and l.get("cast_desc"):
+            if entries:
+                entries[-1]["text"] += ", " + l["text"].strip()      # «36 años» en otra columna
         elif l["label"] == "reparto":
             entries.append({"text": l["text"], "group_head": group_head, "actor": pending_actor})
             pending_actor = ""
         elif l["label"] in ("acto", "escena"):
             group_head = ""
     cast = build_cast(entries)
+    sanitize_speakers(lines)
     raw_forms = Counter()
     for l in lines:
         if l["label"] == "personaje":
@@ -53,6 +111,9 @@ def build_characters(lines: list[dict], previous: Optional[list[dict]] = None,
     clean = Counter()
     for f, c in raw_forms.items():
         clean[re.sub(r"[.:]+$", "", f).strip()] += c
+    strong = {re.sub(r"[.:]+$", "", (l.get("spk") or l["text"]).strip()).strip()
+              for l in lines if l["label"] == "personaje" and not l.get("pos")}
+    weak = set(clean) - strong
 
     # Decisiones previas del usuario: alias fijados a mano
     fixed: dict[str, list[str]] = {}
@@ -65,7 +126,7 @@ def build_characters(lines: list[dict], previous: Optional[list[dict]] = None,
             if f not in fixed and all(i in prev_by_id for i in ids):
                 fixed[f] = ids
 
-    chars, mapping = resolve_speakers(cast, {f: c for f, c in clean.items() if f not in fixed})
+    chars, mapping = resolve_speakers(cast, {f: c for f, c in clean.items() if f not in fixed}, weak=weak)
     by_id = {c.id: c for c in chars}
     # Reincorporar personajes previos (conservando ediciones)
     for pc in previous or []:
@@ -95,6 +156,11 @@ def build_characters(lines: list[dict], previous: Optional[list[dict]] = None,
             if i in by_id:
                 by_id[i].speeches += clean.get(f, 0)
 
+    if not previous:
+        chars = _tidy_cast(chars)
+        by_id = {c.id: c for c in chars}
+        mapping = {f: [i for i in ids if i in by_id] for f, ids in mapping.items()}
+
     # Nombre corto para persName: la forma de hablante más frecuente si es más
     # breve que la del reparto (DraCor recomienda etiquetas cortas en la red).
     if not previous:
@@ -105,7 +171,8 @@ def build_characters(lines: list[dict], previous: Optional[list[dict]] = None,
                 best = max(c.aliases, key=lambda a: clean.get(a, 0))
                 cand = smart_title(expand_display(best))
                 abbreviated = re.search(r"(?<![A-Za-zÁÉÍÓÚáéíóúñÑ])[A-Za-zÁÉÍÓÚÑ]\.", cand)
-                if not abbreviated and len(cand) <= len(c.name) and clean.get(best, 0) >= 2:
+                same_ord = extract_ordinals(best)[1] == extract_ordinals(c.name)[1]
+                if not abbreviated and same_ord and len(cand) <= len(c.name) and clean.get(best, 0) >= 2:
                     c.name = cand
             new_id = make_id(c.name, taken=taken)
             if new_id != c.id:
@@ -144,7 +211,7 @@ Para CADA línea numerada devuelve UNA etiqueta de esta lista:
 - texto: continuación de un parlamento en prosa.
 - verso: continuación de un parlamento en verso (líneas cortas, con mayúscula inicial, canciones).
 - ruido: números de página, encabezados repetidos, pies de foto, basura del OCR.
-Si la etiqueta es «personaje», indica en «hablante» exactamente el nombre tal como aparece en la línea (sin el parlamento).
+Si la etiqueta es «personaje», elige en «hablante» el personaje de la lista de personajes conocidos que habla en esa línea. Una línea solo es «personaje» si EMPIEZA por el nombre de quien habla; si el nombre aparece en medio del texto (alguien lo menciona o lo llama), la línea es «texto» o «verso». Un número, una fecha o una dirección nunca son un personaje.
 Las líneas marcadas como CONTEXTO solo sirven de contexto: no las etiquetes.
 Te damos una propuesta automática de etiqueta para cada línea: corrígela solo si está mal.
 Responde únicamente con JSON."""
@@ -182,6 +249,40 @@ def _chunks(lines: list[dict], size: int, mode: str) -> list[tuple[int, int]]:
     return spans
 
 
+def _speaker_prefix(text: str, chosen: str, by_name: dict) -> Optional[tuple[str, Optional[int]]]:
+    """El nombre de hablante es solo el comienzo de la línea, nunca la línea entera.
+    Devuelve (forma, corte) si la línea empieza por un nombre con letras que casa con
+    el personaje elegido (o con alguno conocido, si no se eligió ninguno)."""
+    from .classify import honorific_speaker, inline_candidates, has_letters, ownline_candidate, _strip_dash
+    from .characters import match_score
+    t = text.strip()
+    cands = []
+    hs = honorific_speaker(t)
+    if hs:
+        cands.append(hs)
+    cands += [(s, j) for s, j in inline_candidates(t)]
+    own = _strip_dash(t).rstrip(".:").strip()
+    if len(own) <= 40 and len(own.split()) <= 5:
+        cands.append((own, None))
+    targets = []
+    if chosen and chosen in by_name:
+        c = by_name[chosen]
+        targets = [c["name"]] + list(c.get("aliases") or [])
+    elif by_name:
+        for c in by_name.values():
+            targets += [c["name"]] + list(c.get("aliases") or [])
+    for s, j in cands:
+        if not has_letters(s):
+            continue
+        if not targets:
+            if j is not None or ownline_candidate(t):
+                return s, j
+            continue
+        if max(match_score(s, x) for x in targets) >= 0.72:
+            return s, j
+    return None
+
+
 def llm_review(lines: list[dict], cfg: dict, characters: list[dict], mode: str = "hibrido",
                progress: Optional[Callable[[int, int, str], None]] = None,
                chunk: int = 40) -> dict:
@@ -192,7 +293,12 @@ def llm_review(lines: list[dict], cfg: dict, characters: list[dict], mode: str =
                        "¿Está Ollama en marcha? (ollama serve)")
     client.require_model()
     cfg["model_used"] = client.model
-    cast_txt = ", ".join(sorted({c["name"] for c in characters})[:80]) or "(desconocido)"
+    names = sorted({c["name"] for c in characters if c.get("name")})[:120]
+    cast_txt = ", ".join(names) or "(desconocido)"
+    schema = json.loads(json.dumps(SCHEMA))
+    if names:       # el modelo elige el hablante de una lista cerrada
+        schema["properties"]["lineas"]["items"]["properties"]["hablante"] = {"type": "string", "enum": names + [""]}
+    by_name = {c["name"]: c for c in characters if c.get("name")}
     spans = _chunks(lines, chunk, mode)
     changed = 0
     errors = 0
@@ -210,7 +316,7 @@ def llm_review(lines: list[dict], cfg: dict, characters: list[dict], mode: str =
                 f"\n\nDevuelve un objeto JSON con la clave «lineas»: una entrada por cada línea numerada ({s}–{e - 1}).")
         try:
             data = client.chat_json([{"role": "system", "content": SYSTEM_PROMPT},
-                                     {"role": "user", "content": user}], SCHEMA)
+                                     {"role": "user", "content": user}], schema)
         except Exception:
             errors += 1
             continue
@@ -224,25 +330,28 @@ def llm_review(lines: list[dict], cfg: dict, characters: list[dict], mode: str =
             l = lines[n]
             if l.get("source") == "usuario":
                 continue
+            if l["label"] == "ruido" and (l.get("noise") or l["conf"] >= 0.85):
+                continue        # el ruido de la etapa de limpieza no se cambia
             lab = item.get("etiqueta")
             if lab not in LABELS or lab == l["label"]:
                 if lab == "personaje" and item.get("hablante") and not l.get("spk"):
                     l["spk"] = item["hablante"]
                 continue
+            if lab == "personaje":
+                found = _speaker_prefix(l["text"], (item.get("hablante") or "").strip(), by_name)
+                if not found:
+                    continue    # el comienzo de la línea no es un nombre de personaje: se ignora
+                spk, j = found
+                l["label"], l["source"], l["conf"] = lab, "ia", 0.75
+                l["spk"] = spk
+                l["split"] = j if j is not None and j < len(l["text"].rstrip()) else None
+                changed += 1
+                continue
             l["label"] = lab
             l["source"] = "ia"
             l["conf"] = 0.75
-            if lab == "personaje":
-                spk = (item.get("hablante") or "").strip()
-                if spk and l["text"].startswith(spk):
-                    l["spk"] = spk
-                    rest = l["text"][len(spk):]
-                    m = re.match(r"^\s*[.:]?\s*[—–-]?\s*", rest)
-                    j = len(spk) + (m.end() if m else 0)
-                    l["split"] = j if j < len(l["text"]) else None
-                else:
-                    l["spk"] = l["text"].strip()
-                    l.pop("split", None)
+            if False:
+                pass
             else:
                 l.pop("spk", None)
                 l.pop("split", None)
