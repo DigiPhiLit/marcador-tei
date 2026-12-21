@@ -6,7 +6,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const h = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 
-const APP_VERSION = "1.0.3";
+const APP_VERSION = "1.2.0";
 const S = { sys: null, p: null, tab: "estructura", sel: new Set(), cur: null, filters: { label: "", doubt: false, q: "" }, pendingLines: new Map(), dirtyPages: false, teiEditing: false };
 
 const KEYS = { h: "personaje", t: "texto", v: "verso", a: "acotacion", e: "escena", c: "acto", r: "ruido", p: "paratexto", l: "reparto", g: "reparto_grupo", d: "reparto_titulo", k: "actor" };
@@ -87,7 +87,7 @@ async function renderHome() {
   app.innerHTML = `
   <section class="hero">
     <div>
-      <h1>Del PDF al TEI de DraCor</h1>
+      <h1>Etiquetador automático en XML-TEI según el esquema de DraCor</h1>
       <p class="lede">Sube una obra de teatro —impresa, mecanografiada, con o sin capa de texto— y obtén una edición en XML-TEI conforme al esquema de DraCor, lista para revisar. Todo el proceso se ejecuta en este ordenador con software libre y, si se desea, con un modelo de lenguaje de pesos abiertos servido en local.</p>
       <ol class="steps-mini">
         <li><b>Texto.</b> Se lee la capa de texto del PDF; las páginas sin texto o con texto defectuoso pasan por OCR (Tesseract).</li>
@@ -679,7 +679,7 @@ function viewMeta(v) {
   </div>
   <div class="card"><h2>Autoría</h2><div id="authors"></div><button type="button" class="sm" id="add-au">Añadir autor/a</button></div>
   <div class="card"><h2>Fuente digital</h2>
-    <div class="grid2"><div class="field"><label class="f">Biblioteca o repositorio</label><select id="preset"><option value="">Elegir…</option>${(sys.sources || []).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select></div>${inp("digital_source_name", "Nombre de la fuente digital")}</div>
+    <div class="grid2"><div class="field"><label class="f">Biblioteca o repositorio</label><select id="preset"><option value="">Elegir…</option>${(sys.sources || []).map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("")}<option value="__otros">Otros (escribir nombre y URL)</option></select></div>${inp("digital_source_name", "Nombre de la fuente digital")}</div>
     <div class="grid2">${inp("digital_source_url", "URL del documento", "https://…", "url")}
       <div class="field"><label class="f">Licencia de la fuente digital</label><input type="text" data-m="digital_source_licence" list="lics" value="${esc(m.digital_source_licence || "")}" placeholder="Dominio público / CC BY 4.0 / texto libre"><datalist id="lics">${(sys.licences || []).map((l) => `<option value="${l}">`).join("")}<option value="Dominio público"></datalist></div></div>
   </div>
@@ -706,6 +706,13 @@ function viewMeta(v) {
   drawAuthors();
   $("#add-au").onclick = () => { au.push({}); drawAuthors(); };
   $("#preset").onchange = (e) => {
+    if (e.target.value === "__otros") {
+      const nm = $('[data-m="digital_source_name"]'), u = $('[data-m="digital_source_url"]');
+      if ((sys.sources || []).some(x => x.name === nm.value.trim())) nm.value = "";
+      if ((sys.sources || []).some(x => x.url === u.value.trim())) u.value = "";
+      nm.focus();
+      return;
+    }
     const s = (sys.sources || []).find((x) => x.id === e.target.value);
     if (!s) return;
     $('[data-m="digital_source_name"]').value = s.name;

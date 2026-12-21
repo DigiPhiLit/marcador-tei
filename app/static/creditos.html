@@ -18,6 +18,20 @@
     <h1>Créditos y referencias</h1>
     <p class="lede">Esta aplicación se ha construido íntegramente con software libre y estándares abiertos, para que el marcado de teatro en TEI pueda hacerse sin depender de servicios comerciales de inteligencia artificial: todo se ejecuta en el ordenador de quien la usa.</p>
 
+    <h2>Equipo y proyectos</h2>
+    <p><b>Rocío Ortuño Casanova</b> y <b>Emilio Vivó Capdevila</b>.</p>
+    <p>Desarrollada en el marco del proyecto <b>GRESEL-UNED</b>, del <a href="https://linhd.uned.es/" target="_blank" rel="noopener">LINHD</a> y del proyecto DigiPhiLit sobre literatura hispanofilipina.</p>
+
+    <h2>Creada con Claude</h2>
+    <p>El código de la aplicación se ha escrito con asistencia de <b>Claude</b>, el modelo de lenguaje de Anthropic, en conversación con el equipo, que formuló las reglas filológicas, revisó los resultados y decidió qué incorporar:</p>
+    <ul>
+      <li><b>Versiones 1.0 a 1.0.3</b> (24–26 de noviembre de 2026): creadas con Claude (Anthropic).</li>
+      <li><b>Versión 1.0.4</b> (13 de diciembre de 2026): regla de acotaciones por sangría y cuerpo de letra y ampliación de fuentes, con asistencia de Codex (OpenAI).</li>
+      <li><b>Versión 1.1.0</b> (19 de diciembre de 2026): mejora de las reglas a partir de catorce obras con marcado manual de referencia, creada con <b>Claude Opus 5.5</b> (Anthropic).</li>
+      <li><b>Versión 1.2.0</b> (20 de diciembre de 2026): limpieza previa del ruido, reparto como referencia de los hablantes, hablantes con tratamiento, reparto partido entre páginas y restricciones del modelo, creada con <b>Claude Opus 5.5</b> (Anthropic).</li>
+    </ul>
+    <p class="small muted">La aplicación en sí no usa Claude ni ningún otro servicio comercial: todo se ejecuta en el ordenador de quien la usa.</p>
+
     <h2>Laboratorio de Innovación en Humanidades Digitales (LINHD)</h2>
     <p>Desarrollada en el marco del <a href="https://linhd.uned.es/" target="_blank" rel="noopener">LINHD · Laboratorio de Innovación en Humanidades Digitales</a> de la Universidad Nacional de Educación a Distancia (UNED, Madrid), y del proyecto DigiPhiLit sobre literatura hispanofilipina. El logotipo del LINHD se usa con fines de identificación institucional.</p>
     <p class="ref">Álvarez, Andrea, Cristina Jiménez y Rocío Ortuño Casanova. <i>Teatro filipino en español: corpus, marcado TEI-DraCor y evaluación de métodos automáticos.</i> Repositorio GitHub, 2026. <a href="https://github.com/DigiPhiLit/teatro-filipino" target="_blank" rel="noopener">github.com/DigiPhiLit/teatro-filipino</a>. (Experimento anterior cuyas conclusiones —reglas frente a modelo de lenguaje— orientan el diseño de esta aplicación.)</p>
@@ -35,7 +49,9 @@
     <p>Las obras de prueba proceden de las colecciones digitalizadas de estas instituciones, a las que agradecemos la digitalización y la difusión en abierto del patrimonio teatral filipino en español:</p>
     <dl>
       <dt><a href="https://www.cervantesvirtual.com/" target="_blank" rel="noopener">Biblioteca Virtual Miguel de Cervantes</a></dt>
-      <dd>Fundación Biblioteca Virtual Miguel de Cervantes · Universidad de Alicante. Fuente de <i>El cablegrama fatal</i> (Severino Reyes, Manila, 1916) y de <i>Flor del Carmelo. Poema dramático en cuatro jornadas, verso y prosa</i> (Jesús Balmori).</dd>
+      <dd>Fundación Biblioteca Virtual Miguel de Cervantes · Universidad de Alicante. Fuente de <i>El cablegrama fatal</i> (Severino Reyes, Manila, 1916) y de <i>Flor del Carmelo. Poema dramático en cuatro jornadas, verso y prosa</i> (Jesús Balmori), y de las obras de la evaluación de la versión 1.1.0.</dd>
+      <dt><a href="https://dracor.org" target="_blank" rel="noopener">DraCor</a> y <a href="https://github.com/DigiPhiLit/teatro-filipino" target="_blank" rel="noopener">teatro-filipino</a></dt>
+      <dd>Estándares de referencia marcados a mano (corpus español y CalDraCor de DraCor; <code>data/tei_gold_standard</code> del experimento anterior) con los que se evaluaron y mejoraron las reglas.</dd>
       <dt><a href="https://web.nlp.gov.ph/" target="_blank" rel="noopener">Biblioteca Nacional de Filipinas</a></dt>
       <dd>National Library of the Philippines, Manila, y su <a href="https://nlpdl.nlp.gov.ph/" target="_blank" rel="noopener">biblioteca digital</a>.</dd>
       <dt><a href="https://www.nla.gov.au/" target="_blank" rel="noopener">Biblioteca Nacional de Australia</a></dt>
@@ -59,7 +75,7 @@
     <p>La aplicación funciona sin IA. Si se activa la revisión, el modelo se ejecuta en local y solo propone etiquetas en JSON; el XML siempre lo construye el programa. Modelo recomendado por defecto: <b>Gemma 4</b> de Google DeepMind (<code>gemma4:26b</code>, mezcla de expertos con 4 000 millones de parámetros activos; <code>gemma4:e4b</code> para equipos modestos), distribuido con licencia Apache 2.0. Puede usarse cualquier otro modelo de pesos abiertos que sirva Ollama (Qwen, Mistral, Llama…), respetando su licencia.</p>
 
     <h2>Cómo citar esta aplicación</h2>
-    <p class="ref">LINHD-UNED. <i>Marcador TEI-DraCor: etiquetado de obras de teatro en XML-TEI con herramientas abiertas</i>, versión 1.0.3, 2026.</p>
+    <p class="ref">Ortuño Casanova, Rocío, y Emilio Vivó Capdevila. <i>Marcador TEI-DraCor: etiquetador automático en XML-TEI según el esquema de DraCor</i>, versión 1.2.0. LINHD · GRESEL-UNED, 2026.</p>
   </main>
 
   <footer><span>Marcador TEI-DraCor · <a href="https://linhd.uned.es/" target="_blank" rel="noopener">LINHD-UNED</a></span><span><a href="/">Volver a la aplicación</a></span></footer>
