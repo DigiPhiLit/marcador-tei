@@ -2,6 +2,10 @@
 
 # Marcador TEI-DraCor
 
+[![DOI de todas las versiones](https://zenodo.org/badge/DOI/10.5281/zenodo.25161524.svg)](https://doi.org/10.5281/zenodo.25161524) · **[Probar el marcador en Hugging Face](https://huggingface.co/spaces/rocio-ortuno/marcador-tei)**
+
+La demo aplica las reglas en el navegador a una escena de ejemplo o a un texto de hasta 30 000 caracteres (pegado o TXT en UTF-8). Permite descargar un borrador XML-TEI. Para procesar PDF con OCR, revisar con IA o validar contra los esquemas de DraCor, instala la aplicación completa.
+
 *Versión 1.2.0 · 20 de diciembre de 2026*
 
 **Etiquetador automático en XML-TEI según el esquema de [DraCor](https://dracor.org/doc/odd).** Aplicación local para etiquetar obras de teatro a partir de PDF (con o sin capa de texto), imágenes o texto plano. Funciona sin servicios comerciales de inteligencia artificial: todo se ejecuta en el propio ordenador, con software libre y, solo si se quiere, con un modelo de lenguaje de pesos abiertos servido en local (por defecto, Gemma 4 a través de Ollama).
