@@ -24,7 +24,7 @@ from .pipeline.classify import LABELS, TEI_OF, classify
 from .pipeline.llm import LLMClient, pick_model, is_vision
 from .pipeline.tei import DEFAULT_META, GENRES, LICENCES, build_tei
 
-VERSION = "1.0.4"
+VERSION = "1.2.0"
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
 
