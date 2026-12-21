@@ -4,3 +4,6 @@ __pycache__/
 datos/
 salida_tei/
 .pytest_cache/
+# copias de seguridad locales y archivos de evaluación
+respaldo-*/
+app/static/_eval_tmp/

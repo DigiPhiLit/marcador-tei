@@ -2,9 +2,11 @@
 
 # Marcador TEI-DraCor
 
-**Aplicación local para etiquetar obras de teatro en XML-TEI conforme al esquema de [DraCor](https://dracor.org/doc/odd)**, a partir de PDF (con o sin capa de texto), imágenes o texto plano. Funciona sin servicios comerciales de inteligencia artificial: todo se ejecuta en el propio ordenador, con software libre y, solo si se quiere, con un modelo de lenguaje de pesos abiertos servido en local (por defecto, Gemma 4 a través de Ollama).
+*Versión 1.2.0 · 20 de diciembre de 2026*
 
-Desarrollada en el [LINHD · Laboratorio de Innovación en Humanidades Digitales](https://linhd.uned.es/) de la UNED, por Rocío Ortuño Casanova como continuación del experimento [DigiPhiLit/teatro-filipino](https://github.com/DigiPhiLit/teatro-filipino), ahora con interfaz.
+**Etiquetador automático en XML-TEI según el esquema de [DraCor](https://dracor.org/doc/odd).** Aplicación local para etiquetar obras de teatro a partir de PDF (con o sin capa de texto), imágenes o texto plano. Funciona sin servicios comerciales de inteligencia artificial: todo se ejecuta en el propio ordenador, con software libre y, solo si se quiere, con un modelo de lenguaje de pesos abiertos servido en local (por defecto, Gemma 4 a través de Ollama).
+
+Desarrollada por Rocío Ortuño Casanova y Emilio Vivó Capdevila en el proyecto GRESEL-UNED y el [LINHD · Laboratorio de Innovación en Humanidades Digitales](https://linhd.uned.es/) de la UNED, como continuación del experimento [DigiPhiLit/teatro-filipino](https://github.com/DigiPhiLit/teatro-filipino), ahora con interfaz.
 
 ![Pantalla de inicio](docs/capturas/01-inicio.png)
 
@@ -14,9 +16,9 @@ Desarrollada en el [LINHD · Laboratorio de Innovación en Humanidades Digitales
 
 1. [Qué hace](#1-qué-hace)
 2. [Instalación](#2-instalación)
-3. [Uso](#3-uso)
+3. [Uso](#3-uso) · [3.8 Calidad del texto de partida](#38-calidad-del-texto-de-partida)
 4. [Cómo se ha hecho](#4-cómo-se-ha-hecho)
-5. [Resultados con las obras de prueba](#5-resultados-con-las-obras-de-prueba) · [Evaluación](#51-evaluación-cuantitativa-frente-al-estándar-de-referencia) · [Tiempos y equipo](#52-tiempos-de-proceso-modelos-y-equipo)
+5. [Resultados con las obras de prueba](#5-resultados-con-las-obras-de-prueba) · [5.1 Evaluación](#51-evaluación-frente-al-estándar-de-referencia) · [5.2 Tiempos y equipo](#52-tiempos-de-proceso-modelos-y-equipo) · [5.3 Versión 1.1.0](#53-versión-110-reglas-mejoradas-con-las-obras-evaluadas) · [5.4 Versión 1.2.0](#54-versión-120-evaluación-con-nueve-obras-nuevas)
 6. [Limitaciones y trabajo futuro](#6-limitaciones-y-trabajo-futuro)
 7. [Estructura del código](#7-estructura-del-código)
 8. [Licencias, créditos y referencias](#8-licencias-créditos-y-referencias)
@@ -173,6 +175,18 @@ python scripts/procesar.py obra.pdf --modo hibrido --modelo gemma4:26b \
 
 Genera, por obra, el TEI y un `.marcador.json` que se puede importar en la interfaz para revisarla. La API REST del servidor está documentada en `http://127.0.0.1:8000/api/docs`.
 
+### 3.8 Calidad del texto de partida
+
+La aplicación marca lo que recibe: todo texto ajeno a la obra que llega al análisis puede convertirse en estructura falsa. En la evaluación (§ 5.4), gran parte de los errores restantes se debió a la transcripción de partida, no al etiquetado. Para obtener buenos resultados:
+
+- **Quite los índices.** Un índice al principio o al final del libro se lee como una serie de actos y escenas vacíos.
+- **Evite los restos de páginas web.** Los PDF obtenidos imprimiendo el visor de una biblioteca digital traen menús, rutas, fechas y direcciones. La aplicación filtra muchos, pero no todos.
+- **Prefiera un OCR revisado.** Los nombres deformados crean personajes falsos y los caracteres sueltos rompen parlamentos. Si la capa de texto es mala, repita el OCR desde *Páginas* o use el modelo de visión.
+- **Asigne bien la función de cada página.** Marque como *Excluir* las portadas, anuncios e índices, y como *Preliminares* o *Apéndices* lo que no es la obra.
+- **Indique la forma de la obra** si la conoce: forzar prosa o verso evita confusiones en páginas con líneas cortas.
+
+Si parte de un libro electrónico, conviértalo a PDF sin la página de índice.
+
 ---
 
 ## 4. Cómo se ha hecho
@@ -247,7 +261,7 @@ Se marcan como **ruido**: números de página; encabezados y pies corridos (text
 
 - **Servidores**: Ollama (API nativa `/api/chat`, con `format` = esquema JSON y `think: false` para los modelos con razonamiento) o cualquier servidor local compatible con OpenAI (`/v1/chat/completions` con `response_format: json_schema`).
 - **Tarea**: el texto se divide en tramos de 40 líneas numeradas con 4 de contexto. Para cada línea, el modelo ve el texto, **la propuesta de las reglas** y la lista de personajes conocidos, y devuelve `{"lineas":[{"n", "etiqueta", "hablante"}]}`. Las etiquetas están restringidas a un `enum`; las respuestas fuera de rango se descartan. Dar la propuesta de las reglas mejora mucho a los modelos pequeños (corrigen en lugar de inventar).
-- **Modos**: *híbrido* (solo los tramos con alguna línea de confianza < 0,7: rápido) y *completo*. Las líneas corregidas a mano nunca se envían a cambiar.
+- **Modos**: *híbrido* (solo los tramos con alguna línea de confianza < 0,7; más rápido que el completo, pero en obras largas casi todos los tramos tienen alguna, véase § 5.4) y *completo*. Las líneas corregidas a mano nunca se envían a cambiar.
 - **Personajes**: consulta aparte para el sexo y el carácter colectivo de los personajes `UNKNOWN`.
 - **Trazabilidad**: las líneas cambiadas por la IA se marcan como tales en la interfaz, y el `revisionDesc` del TEI indica el método y el modelo usados.
 - **Modelo por defecto**: `gemma4:26b` (Apache 2.0), de la misma familia que el modelo del experimento anterior, ahora ejecutado en local; `gemma4:e4b` para equipos con poca memoria y para OCR con visión.
@@ -284,7 +298,7 @@ FastAPI sirve una página única escrita en HTML, CSS y JavaScript sin bibliotec
 
 ### 4.11 Pruebas
 
-`tests/test_pipeline.py` cubre ordinales e ids, emparejamiento de hablantes (incluidos los casos de OCR de las obras de prueba), sexo, encabezados, verso y acotaciones internas, extracción de TXT y la validez completa (jing + Schematron) de dos obras sintéticas, una con hablante en línea y otra con hablante en línea propia. La revisión con IA se probó de punta a punta con un servidor que imita la API de Ollama (esquema JSON, tramos, aplicación de cambios, sexo de personajes).
+`tests/test_reglas_120.py` cubre la limpieza previa, los hablantes con tratamiento, los personajes sin letras, el reparto partido y las restricciones del modelo (con un servidor simulado). `tests/test_reglas_110.py` cubre las reglas añadidas en la versión 1.1.0 (encabezados con adornos, ruido de páginas web impresas, hablantes con guion, réplicas de una palabra, relación de personajes en escena, reparto con líneas de puntos y edades, hablantes colectivos, ordinales deformados y capas de texto defectuosas). `tests/test_pipeline.py` cubre ordinales e ids, emparejamiento de hablantes (incluidos los casos de OCR de las obras de prueba), sexo, encabezados, verso y acotaciones internas, extracción de TXT y la validez completa (jing + Schematron) de dos obras sintéticas, una con hablante en línea y otra con hablante en línea propia. La revisión con IA se probó de punta a punta con un servidor que imita la API de Ollama (esquema JSON, tramos, aplicación de cambios, sexo de personajes).
 
 ---
 
@@ -306,96 +320,164 @@ Las tres obras representan los casos que la aplicación debía resolver:
 
 Qué queda para la revisión humana (lo marcan los filtros de dudas y la tabla de personajes): variantes que conviene fusionar («En ordenanza»/«El Ordenanza», «Son Gonzaga»/«Sor Gonzaga», diminutivos como «Berting»/«Alberting»), acotaciones sin paréntesis dentro de un parlamento, un parlamento en prosa que sigue a un poema dentro del mismo `<sp>`, y algún hablante cuyo nombre el OCR ha deformado. Son exactamente los casos para los que está pensada la revisión con IA en modo híbrido.
 
-### 5.1 Evaluación cuantitativa frente al estándar de referencia
+### 5.1 Evaluación frente al estándar de referencia
 
-**Las reglas obtuvieron un F1 de personajes superior en las siete obras que se procesaron también con IA.** Con el modelo local `qwen2.5:3b`, la revisión conservó la exhaustividad media de cada grupo, pero añadió numerosos falsos positivos. Para estas obras recomendamos comenzar con las reglas y revisar manualmente el reparto y las líneas dudosas.
+Se comparó el TEI producido sin intervención humana con un marcado manual de referencia en **14 obras**: seis del corpus español de [DraCor](https://dracor.org) (*Teresa*, *Asclepigenia*, *La venganza de Atahualpa*, *Casandra*, *Mancha que limpia* y *A fuerza de arrastrarse*, a partir de los PDF de la Biblioteca Virtual Miguel de Cervantes) y ocho obras filipinas con el *gold standard* del [experimento anterior](https://github.com/DigiPhiLit/teatro-filipino/tree/main/data/tei_gold_standard). Se probaron tres configuraciones con la versión 1.0.3: solo reglas (las 14 obras), reglas + IA completa (3 obras) y reglas + IA híbrida (otras 3), con `qwen2.5:3b`. *Judas Macabeo* (Calderón), que se procesó también, queda fuera de la evaluación.
 
-Evaluamos **15 obras en 22 ejecuciones**, sin corrección manual. Comparamos seis obras de la Biblioteca Virtual Miguel de Cervantes y *Judas Macabeo* con sus ediciones en [DraCor](https://dracor.org) (corpus `span` y `cal`). Para las ocho obras filipinas, procesadas solo con reglas, utilizamos el [marcado manual del experimento anterior](https://github.com/DigiPhiLit/teatro-filipino/tree/main/data/tei_gold_standard).
+Medidas por instancia: **personajes** (nombres normalizados emparejados por igualdad o inclusión → precisión, exhaustividad y F1) y **similitud de texto** (índice de Jaccard sobre el vocabulario de los `<sp>`, que refleja la transcripción y que los parlamentos se reconozcan como tales). No miden aún la atribución de cada parlamento (`@who`) ni el acierto línea a línea.
 
-#### Qué se mide
+**Revisión con IA frente a solo reglas, sobre las mismas obras** (medias; IA completa en *Teresa*, *Asclepigenia* y *La venganza de Atahualpa*; IA híbrida en *Casandra*, *Mancha que limpia* y *A fuerza de arrastrarse*):
 
-- **Personajes.** Emparejamos los nombres normalizados de los elementos `<person>` por igualdad o inclusión de una cadena en otra, sin reutilizar el mismo nombre generado. La precisión indica qué proporción de los nombres generados encuentra correspondencia. La exhaustividad indica qué proporción de los nombres de referencia se recupera. F1 es la media armónica de ambas.
-- **Similitud textual.** El índice de Jaccard divide el número de palabras distintas comunes a ambas versiones entre el total de palabras distintas de su unión. Se toma todo el texto contenido en los elementos `<sp>` del cuerpo de la obra. La medida ignora orden, frecuencia y atribución a hablantes. Un valor alto puede coexistir con errores de segmentación.
-- **Estructura.** Comparamos los recuentos de parlamentos, actos y escenas. La coincidencia de los totales por sí sola no garantiza que coincidan sus límites.
-
-#### Comparación sobre las mismas obras
-
-Cada par de filas presenta las medias de un mismo grupo. La revisión completa abarcó las cuatro primeras obras de la tabla individual y la híbrida se aplicó a los tramos dudosos de las tres siguientes. Los dos modos de IA se probaron en grupos distintos.
-
-| Configuración | Obras | Precisión | Exhaustividad | F1 de personajes | Jaccard |
+| Configuración | Obras | Precisión | Exhaustividad | F1 | Similitud de texto |
 |---|---:|---:|---:|---:|---:|
-| Solo reglas | 4 | 0,75 | 0,82 | 0,79 | 0,80 |
-| Reglas + IA completa | 4 | 0,36 | 0,82 | 0,48 | 0,79 |
+| Solo reglas | 3 | 0,84 | 0,92 | 0,87 | 0,96 |
+| Reglas + IA completa | 3 | 0,42 | 0,92 | 0,55 | 0,95 |
 | Solo reglas | 3 | 0,60 | 0,96 | 0,73 | 0,97 |
 | Reglas + IA híbrida | 3 | 0,15 | 0,96 | 0,26 | 0,96 |
 
-#### Resultados por obra
+La revisión con IA no mejoró ninguna medida: la exhaustividad es idéntica y la similitud de texto apenas cambia, pero la precisión cae a la mitad (IA completa) o a una cuarta parte (híbrida), porque el modelo convierte fragmentos de diálogo en hablantes nuevos (*Mancha que limpia*: 19 personajes con reglas, 94 con revisión híbrida; el estándar tiene 8).
 
-Cada celda indica **F1 de personajes / Jaccard**. El guion señala que la configuración no se probó.
-
-| Obra | Solo reglas | Reglas + IA completa | Reglas + IA híbrida |
-|---|---:|---:|---:|
-| Teresa (Clarín) | 0,84 / 0,97 | 0,37 / 0,97 | — |
-| Asclepigenia (Valera) | 0,86 / 0,96 | 0,75 / 0,96 | — |
-| La venganza de Atahualpa (Valera) | 0,92 / 0,95 | 0,52 / 0,94 | — |
-| Judas Macabeo (Calderón) | 0,52 / 0,30 | 0,28 / 0,32 | — |
-| Casandra (Galdós) | 0,75 / 0,98 | — | 0,29 / 0,97 |
-| Mancha que limpia (Echegaray) | 0,59 / 0,96 | — | 0,16 / 0,95 |
-| A fuerza de arrastrarse (Echegaray) | 0,83 / 0,97 | — | 0,33 / 0,96 |
-| Alma Filipina | 0,36 / 0,69 | — | — |
-| Brumas y voces | 0,41 / 0,64 | — | — |
-| El Consejo de los Dioses (Rizal) | 0,27 / 0,26 | — | — |
-| Filipinas: Auto histórico satírico | 0,73 / 0,73 | — | — |
-| Filipinizad a los filipinos | 0,40 / 0,23 | — | — |
-| Fortalezas | 0,67 / 0,47 | — | — |
-| José, el carpintero | 0,57 / 0,45 | — | — |
-| Solo entre las sombras | 0,77 / 0,55 | — | — |
-
-En *Mancha que limpia*, el reparto pasó de 19 entradas con reglas a 94 tras la revisión híbrida. El modelo fragmentó parlamentos largos e interpretó las primeras palabras de algunos fragmentos como nombres de hablantes. En *Judas Macabeo*, la similitud textual mejoró ligeramente (de 0,30 a 0,32) mientras el F1 de personajes cayó de 0,52 a 0,28.
-
-El formato de entrada también influyó. En *El Consejo de los Dioses*, las reglas no reconocieron encabezados como `=ACTO UNICO=` y clasificaron gran parte del texto como preliminares. En *Filipinizad a los filipinos* la capa de texto era deficiente. *Judas Macabeo* y *José, el carpintero* requirieron OCR por carecer de capa de texto. Conviene comprobar la transcripción y el inicio del cuerpo de la obra antes de revisar los personajes.
+Con solo reglas (versión 1.0.3), la calidad dependía sobre todo de la fuente: similitud de texto de 0,95 a 0,98 con los PDF de la BVMC y de 0,23 a 0,73 en las obras filipinas. Los resultados por obra, y su mejora con la versión 1.1.0, están en el apartado 5.3.
 
 ### 5.2 Tiempos de proceso, modelos y equipo
 
-Las pruebas se realizaron en un portátil con Windows 11 de 64 bits, Intel Core Ultra 7 255H (16 núcleos, 2,0 GHz de base), 64 GB de RAM a 5600 MT/s, gráfica integrada Intel Arc 140T y 1,82 TB de almacenamiento. Ollama ejecutó `qwen2.5:3b` íntegramente en CPU. Se eligió este modelo pequeño para evaluar el uso local sin GPU dedicada.
+**Equipo**: portátil con Windows 11 (64 bits), Intel Core Ultra 7 255H (16 núcleos, 2,0 GHz), 64 GB de RAM a 5600 MT/s, gráfica integrada Intel Arc 140T (comparte la RAM; sin GPU dedicada). Ollama ejecutó el modelo **solo en la CPU** (`size_vram = 0`): no tiene soporte nativo para las gráficas integradas de Intel y su acceso mediante Vulkan es todavía experimental. Los tiempos son, por tanto, el caso más desfavorable.
 
-Medimos el tiempo desde la carga del archivo hasta el fin del análisis, excluidas la generación y la validación del TEI. Entre paréntesis figuran las páginas con OCR cuando se desglosaron y, en las columnas de IA, los tramos de 40 líneas enviados al modelo.
+**Programas**: Marcador TEI-DraCor 1.0.3; Tesseract (`spa`); Jing con Eclipse Temurin JRE 21; SaxonC-HE; esquema DraCor `a813454`; Ollama 0.40.22; modelo `qwen2.5:3b` (3,1 B parámetros, Q4_K_M, 1,9 GB, contexto de 16 384 tókenes; *Qwen Research License*, de uso no comercial). Se eligió este modelo pequeño, y no el predeterminado (`gemma4:26b`), para medir el caso más exigente: un modelo que cabe en cualquier portátil y funciona sin GPU.
 
-| Obra | Páginas | Solo reglas | Reglas + IA completa | Reglas + IA híbrida |
+**Tiempo desde la carga del PDF hasta el análisis terminado** (entre paréntesis, tramos de 40 líneas revisados por el modelo):
+
+| Obra | Páginas | Solo reglas | IA completa | IA híbrida |
 |---|---:|---:|---:|---:|
-| Teresa (Clarín) | 35 | 6 s | 3 h 44 min (24)¹ | — |
-| Asclepigenia (Valera) | 29 | 4 s | 2 h 58 min (17)¹ | — |
-| La venganza de Atahualpa (Valera) | 67 | 10 s | 3 h 31 min (42)¹ | — |
-| Judas Macabeo (Calderón) | 40 | 1 min 3 s² | 1 h 57 min (85) | — |
-| Casandra (Galdós) | 94 | 1 min 10 s² | — | 55 min (31 de 62) |
-| Mancha que limpia (Echegaray) | 113 | 1 min 12 s² | — | 60 min (35 de 71)³ |
-| A fuerza de arrastrarse (Echegaray) | 130 | 18 s | — | 1 h 20 min (48 de 77) |
-| Alma Filipina | 32 (4) | 3 min 20 s⁴ | — | — |
-| Brumas y voces | 53 | 3 min 38 s⁴ | — | — |
-| El Consejo de los Dioses (Rizal) | 8 | 27 s⁴ | — | — |
-| Filipinas: Auto histórico satírico | 30 (4) | 1 min 42 s⁴ | — | — |
-| Filipinizad a los filipinos | 62 (4) | 3 min 8 s⁴ | — | — |
-| Fortalezas | 60 | 3 min 9 s⁴ | — | — |
-| José, el carpintero | 46 (46) | 5 min 56 s⁴ | — | — |
-| Solo entre las sombras | 130 | 3 min 50 s⁴ | — | — |
+| *Asclepigenia* | 29 | 4 s | 2 h 58 min (17)¹ | — |
+| *Teresa* | 35 | 6 s | 3 h 44 min (24)¹ | — |
+| *La venganza de Atahualpa* | 67 | 10 s | 3 h 31 min (42)¹ | — |
+| *Casandra* | 94 | 1 min 10 s² | — | 55 min (31 de 62) |
+| *Mancha que limpia* | 113 | 1 min 12 s² | — | 60 min (35 de 71) |
+| *A fuerza de arrastrarse* | 130 | 18 s | — | 1 h 20 min (48 de 77) |
+| Ocho obras filipinas³ | 8–130 | 27 s – 5 min 56 s | — | — |
 
-- ¹ Estas tres pruebas compartieron Ollama con otras siete ejecuciones. La única medición de IA completa sin interferencias fue la de *Judas Macabeo*.
-- ² Las tres ejecuciones con reglas se lanzaron en paralelo.
-- ³ La revisión híbrida coincidió unos nueve minutos con el lote filipino.
-- ⁴ Las ocho obras filipinas se procesaron simultáneamente y compartieron CPU con la revisión de *Mancha que limpia*.
+¹ Coincidieron en el mismo servidor de modelos con otras ejecuciones de IA completa: el tiempo está inflado. ² Varias obras procesadas a la vez. ³ Procesadas a la vez; el máximo corresponde a *José, el carpintero*, con OCR en sus 46 páginas.
 
-Con capa de texto, las reglas tardaron alrededor de 0,1–0,2 s por página en pruebas como *Asclepigenia* y *A fuerza de arrastrarse*. La revisión con IA en CPU requirió unos 80–110 s por tramo en las pruebas sin competencia intensa. La carga simultánea y las necesidades de OCR limitan la comparación de tiempos entre obras.
+Las reglas tardan entre 0,1 y 0,2 s por página con capa de texto; el OCR eleva el coste a varios segundos por página. El modelo tarda unos 100–110 s por tramo (medido en las ejecuciones híbridas, sin otras simultáneas), unos 2,5 s por línea: la IA completa de una obra de 60–85 tramos supondría de 1,5 a 2,5 horas, y la híbrida revisa aproximadamente la mitad de los tramos.
+
+### 5.3 Versión 1.1.0: reglas mejoradas con las obras evaluadas
+
+Los errores de la evaluación anterior se analizaron obra por obra y se corrigieron en las reglas (ver [Revisión 1.1.0](#revisión-110)). La tabla compara la versión anterior y la nueva con las mismas medidas, solo con reglas y en el mismo entorno de pruebas (la versión 1.0.4 reproduce allí los resultados de la 1.0.3 en Windows):
+
+| Obra | F1 personajes 1.0.4 → 1.1.0 | Similitud de texto 1.0.4 → 1.1.0 | Personajes (estándar) |
+|---|---:|---:|---:|
+| *Teresa* | 0,84 → 0,84 | 0,97 → 0,98 | 10 → 10 (9) |
+| *Asclepigenia* | 0,86 → 0,92 | 0,96 → 0,97 | 7 → 6 (7) |
+| *La venganza de Atahualpa* | 0,92 → 0,92 | 0,95 → 0,95 | 14 → 14 (12) |
+| *Casandra* | 0,75 → 0,94 | 0,97 → 0,98 | 24 → 16 (16) |
+| *Mancha que limpia* | 0,59 → 0,94 | 0,96 → 0,97 | 19 → 9 (8) |
+| *A fuerza de arrastrarse* | 0,83 → 0,97 | 0,97 → 0,97 | 20 → 15 (16) |
+| *Alma filipina* | 0,36 → 0,67 | 0,69 → 0,69 | 26 → 11 (7) |
+| *Brumas y voces* | 0,41 → 0,40 | 0,64 → 0,63 | 18 → 19 (21) |
+| *El consejo de los dioses* | 0,27 → 0,70 | 0,26 → 0,91 | 2 → 7 (13) |
+| *Filipinas: auto histórico satírico* | 0,73 → 0,75 | 0,73 → 0,67 | 7 → 4 (4) |
+| *Filipinizad a los filipinos* | 0,38 → 0,62 | 0,23 → 0,23 | 32 → 19 (10) |
+| *Fortalezas* | 0,67 → 0,96 | 0,47 → 0,71 | 25 → 13 (14) |
+| *José, el carpintero* | 0,57 → 0,61 | 0,46 → 0,46 | 9 → 8 (5) |
+| *Solo entre las sombras* | 0,77 → 1,00 | 0,55 → 0,50 | 8 → 5 (5) |
+| **Media (14 obras)** | **0,64 → 0,80** | **0,70 → 0,76** | |
+
+La precisión de personajes pasa de 0,60 a 0,80 de media y la exhaustividad de 0,83 a 0,84; las seis obras de la BVMC llegan a un F1 de 0,92. Todos los TEI siguen validando con el Relax NG y el Schematron de DraCor, y las tres obras de prueba del apartado 5 mantienen sus resultados (con menos líneas dudosas en *El cablegrama fatal* y *Flor del Carmelo*). **Estas cifras no son una evaluación independiente**: las reglas se ajustaron mirando estas mismas obras, así que miden la corrección de los errores observados, no el rendimiento con obras nuevas. Para eso hará falta un conjunto de obras distinto.
+
+### 5.4 Versión 1.2.0: evaluación con nueve obras nuevas
+
+Esta es la primera evaluación independiente: ninguna de las nueve obras se usó para escribir o ajustar las reglas. Cuatro proceden de la BVMC en PDF (*Juan José* de Dicenta, *Electra* de Galdós, *Casa con dos puertas mala es de guardar* y *El sitio de Breda* de Calderón) y cinco son libros electrónicos de epublibre convertidos a PDF (*La conferencia de Algeciras* y *Los pergaminos* de Muñoz Seca; *Águila de blasón*, *Divinas palabras* y *Romance de lobos* de Valle-Inclán). Los estándares son los TEI de DraCor (corpus español y corpus de Calderón).
+
+Cada obra se procesó con la aplicación instalada, mediante su API y sin corregir nada a mano, con reglas y en modo híbrido (`qwen2.5:3b`, tramos de 40 líneas). Las versiones 1.0.4 y 1.1.0 se ejecutaron con el mismo código en un entorno de pruebas, que con la 1.2.0 produjo TEI idénticos a los de la aplicación. Además de las medidas de § 5.1, se calcularon, tras alinear palabra por palabra el texto de los parlamentos:
+
+- **Cobertura**: parte de las palabras habladas del estándar que caen dentro de un `<sp>` del TEI generado.
+- **Atribución**: parte de las palabras habladas del estándar que caen en el `<sp>` del personaje correcto.
+- **Acotaciones**: F1 de las palabras marcadas como `<stage>` en ambos TEI.
+- **Actos y escenas**: F1 de las fronteras de las divisiones (dónde empieza cada `<div>`); las escenas, solo en las siete obras cuyo estándar tiene escenas con título.
+
+| Medida (media de 9 obras) | 1.0.4 reglas | 1.1.0 reglas | 1.2.0 reglas | 1.2.0 híbrido |
+|---|---:|---:|---:|---:|
+| F1 de personajes | 0,81 | 0,81 | **0,83** | 0,83 |
+| Precisión / exhaustividad | 0,80 / 0,83 | 0,84 / 0,80 | 0,86 / 0,82 | 0,91 / 0,77 |
+| Similitud léxica | 0,89 | 0,89 | 0,89 | 0,89 |
+| Cobertura | 0,979 | 0,980 | **0,982** | 0,975 |
+| Atribución | 0,963 | 0,961 | **0,967** | 0,950 |
+| F1 de acotaciones | 0,84 | 0,86 | **0,89** | 0,89 |
+| F1 de actos | 0,80 | 0,84 | **0,84** | 0,70 |
+| F1 de escenas con título (7 obras) | 0,61 | 0,61 | **0,61** | 0,58 |
+| TEI válidos (RNG y Schematron) | 7 de 9 | 9 de 9 | 9 de 9 | 9 de 9 |
+
+| Obra | Personajes reglas / híbrido | Atribución reglas / híbrido | Acotaciones reglas / híbrido | Tiempo híbrido |
+|---|---:|---:|---:|---:|
+| *Juan José* | 0,88 / 0,80 | 0,99 / 0,98 | 0,96 / 0,96 | 23 min |
+| *Electra* | 0,93 / 0,75 | 0,98 / 0,97 | 0,97 / 0,96 | 47 min |
+| *Casa con dos puertas* | 0,90 / 0,95 | 0,97 / 0,97 | 0,69 / 0,76 | 9 min |
+| *El sitio de Breda* | 0,90 / 0,94 | 0,97 / 0,97 | 0,87 / 0,85 | 13 min |
+| *La conferencia de Algeciras* | 0,90 / 1,00 | 0,95 / 0,93 | 0,90 / 0,88 | 13 min |
+| *Los pergaminos* | 1,00 / 1,00 | 0,96 / 0,94 | 0,82 / 0,81 | 80 min |
+| *Águila de blasón* | 0,79 / 0,81 | 0,97 / 0,92 | 0,92 / 0,89 | 135 min |
+| *Divinas palabras* | 0,49 / 0,53 | 0,96 / 0,93 | 0,97 / 0,96 | 110 min |
+| *Romance de lobos* | 0,72 / 0,67 | 0,95 / 0,94 | 0,95 / 0,94 | 122 min |
+
+Con reglas, cada obra tarda entre 8 y 22 segundos; el modo híbrido tardó 9 h 13 min en total, solo con el procesador (equipo de § 5.2). El modo híbrido ya no inventa personajes (precisión 0,91), pero deja fuera personajes que las reglas encuentran, atribuye algo peor y convierte algunas líneas en encabezados de acto. **Con reglas, la versión 1.2.0 es la mejor opción o empata en todas las medidas.**
+
+Gran parte de los errores restantes procede de la transcripción de partida (§ 3.8): el índice de los libros electrónicos pasó al PDF y duplicó actos y escenas en *Águila de blasón* y *Romance de lobos*; rutas del menú de la biblioteca digital se colaron como acotaciones; y DraCor divide en escenas sin título, según entradas y salidas, las obras de Calderón y *Los pergaminos*. Sin las obras con índice o con actos divididos en cuadros, las reglas aciertan todos los actos (F1 1,00 en cinco obras). Los errores propios de las reglas se recogen en § 6.
 
 ---
 
 ## 6. Limitaciones y trabajo futuro
 
-- Las reglas están pensadas para impresos teatrales en español de los siglos XIX–XX. Es probable que las obras en otras lenguas o tradiciones tipográficas funcionen peor sin IA (por eso se ofrece la opción).
-- No se corrige el OCR para no introducir errores de normalización; se puede editar el texto por página o usar el OCR con modelo de visión.
-- No se marcan aún `xml:lang` de pasajes en otras lenguas (y en las obras filipinas harían falta, por ejemplo, para marcar los cantos en tagalo de *Prisionera de amor*), ni `@part` de versos partidos (no hay una mayoría de parlamentos en verso en las obras que manejamos), ni relaciones entre personajes (`listRelation`). Son extensiones naturales: detección de lengua por parlamento y, con IA, relaciones a partir de `roleDesc`.
-- La evaluación del apartado 5.1 se limita a un modelo pequeño y a salidas sin revisión humana. Queda por probar modelos mayores y medir el efecto de restringir la selección de hablantes al reparto conocido.
-- El F1 de personajes evalúa el inventario de nombres. Queda pendiente evaluar la atribución de cada parlamento (`@who`) y las etiquetas línea a línea.
+### Limitaciones de la versión 1.2.0
+
+- Las reglas están pensadas para impresos teatrales en español de los siglos XIX–XX. Las obras en otras lenguas o tradiciones tipográficas pueden funcionar peor.
+- No se corrige el OCR, para no introducir errores de normalización; se puede editar el texto por página o usar el OCR con modelo de visión.
+- Un índice se lee como actos y escenas, y un acto dividido en cuadros se convierte en varios actos.
+- Un paréntesis abierto dentro de un verso se toma por una acotación que puede extenderse varios versos (*Casa con dos puertas*: F1 de acotaciones 0,69).
+- Las acotaciones sin paréntesis solo se reconocen si van en caja estrecha y cuerpo menor, y las de una sola línea necesitan una fórmula escénica.
+- En el reparto, una descripción separada por un punto («Marqués. Muy rico.») o que continúa en la línea siguiente se toma por otro personaje.
+- Los personajes episódicos que no están en el reparto y hablan una sola vez se pierden (exhaustividad de 0,50–0,71 en Valle-Inclán).
+- El modo híbrido es lento solo con procesador (de 9 a 135 minutos por obra) y no mejora a las reglas.
+- No se marcan aún `xml:lang` de pasajes en otras lenguas, `@part` de versos partidos ni relaciones entre personajes (`listRelation`).
 - La validación Relax NG necesita Java; sin él, se ejecutan el Schematron y las comprobaciones propias.
+
+### Trabajo futuro (versión 1.3.0)
+
+Como las nueve obras de § 5.4 servirán para desarrollar la versión 1.3.0, su evaluación necesitará un conjunto nuevo de obras con marcado de referencia.
+
+**Estructura y ruido**
+
+1. Detectar índices: tres o más encabezados seguidos sin texto entre ellos no abren actos ni escenas.
+2. Jerarquía de divisiones: con un acto abierto, «Cuadro» o «Escena» quedan por debajo; el orden de niveles se deduce de la obra.
+3. Ruido repetido: las líneas que se repiten en muchas páginas (cabeceras, menús, rutas web) se marcan como ruido.
+4. Leer EPUB directamente, sin pasar por PDF.
+5. Extraer título y autoría de la portada o de los metadatos del fichero.
+6. Reducir antes del OCR las páginas escaneadas a muy alta resolución en lugar de rechazarlas.
+
+**Acotaciones**
+
+7. Un paréntesis solo abre una acotación si va a principio de línea y se cierra pronto o empieza como acotación; en «([Aparte.] texto)» la acotación es solo «[Aparte.]».
+8. Reconocer tramos en cursiva dentro de la línea y expresiones escénicas en línea aparte o al final del verso («Vase», «Vanse», «Salen», «Aparte», «Dentro», «Mutis por el foro»).
+9. Gerundios al principio del parlamento («Saliendo.»): acotación solo con una señal más (paréntesis o corchetes, línea propia o tipografía distinta).
+10. Acotaciones de una sola línea en caja estrecha y cuerpo menor, sin exigir palabra clave.
+
+**Personajes y reparto**
+
+11. Separar descripciones tras un punto o en el paso de mayúsculas a minúsculas, y unir a la descripción la línea que la continúa.
+12. Aceptar un hablante que interviene una sola vez si su forma es inequívoca (línea propia, mayúsculas, seguida de parlamento).
+13. Opción, desactivada por defecto, de proponer escenas sin título en las entradas y salidas de personajes.
+
+**Modo híbrido**
+
+14. Enviar al modelo solo las líneas dudosas con algo de contexto y comparar tramos de 40, de 10 y líneas sueltas en tiempo y calidad.
+15. Impedir que el modelo cree o quite actos y escenas, elimine personajes del reparto o fusione parlamentos.
+16. Documentar y medir la aceleración con gráficas integradas (Vulkan en Ollama).
+
+**Evaluación y alcance**
+
+17. Publicar en el repositorio el *script* de evaluación con todas las medidas de § 5.4.
+18. Evaluar con modelos abiertos mayores y con otras tradiciones teatrales.
+19. Marcar `xml:lang`, `@part` y `listRelation`.
 
 ---
 
@@ -437,12 +519,16 @@ marcador-tei/
 
 ### Créditos
 
+- **Equipo**: Rocío Ortuño Casanova y Emilio Vivó Capdevila.
+- **Proyecto GRESEL-UNED**.
 - **LINHD · Laboratorio de Innovación en Humanidades Digitales**, UNED — <https://linhd.uned.es/>
+- **Creada con Claude** (Anthropic): versiones 1.0–1.0.3 (24–26 de noviembre de 2026), versión 1.1.0 (19 de diciembre de 2026) y versión 1.2.0 (20 de diciembre de 2026), estas dos creadas con **Claude Opus 5.5**. La versión 1.0.4 (13 de diciembre de 2026) se hizo con asistencia de Codex (OpenAI). La aplicación no usa Claude ni ningún servicio comercial al ejecutarse.
 - **DraCor · Drama Corpora Project** — <https://dracor.org> · pautas: <https://dracor.org/doc/odd> · esquema: <https://github.com/dracor-org/dracor-schema>
-- **Biblioteca Virtual Miguel de Cervantes** — <https://www.cervantesvirtual.com/> (fuente de *El cablegrama fatal* y *Flor del Carmelo*)
+- **Biblioteca Virtual Miguel de Cervantes** — <https://www.cervantesvirtual.com/> (fuente de *El cablegrama fatal*, *Flor del Carmelo* y de las obras de la evaluación)
+- **Estándares de referencia**: corpus español de DraCor y `data/tei_gold_standard` de [teatro-filipino](https://github.com/DigiPhiLit/teatro-filipino)
 - **Biblioteca Nacional de Filipinas** (National Library of the Philippines) — <https://web.nlp.gov.ph/>
 - **Biblioteca Nacional de Australia** (National Library of Australia) — <https://www.nla.gov.au/>
-- **Software**: Tesseract OCR, pytesseract, PyMuPDF, lxml (con el esqueleto ISO Schematron), SaxonC-HE, Jing, OpenJDK, FastAPI, Uvicorn, Pillow, Requests, Ollama, TEI Stylesheets; modelo Gemma 4 (Google DeepMind, Apache 2.0).
+- **Software**: Tesseract OCR, pytesseract, PyMuPDF, lxml (con el esqueleto ISO Schematron), SaxonC-HE, Jing, OpenJDK, FastAPI, Uvicorn, Pillow, Requests, Ollama, TEI Stylesheets; modelos Gemma 4 (Google DeepMind, Apache 2.0) y Qwen 2.5 3B (Alibaba Cloud, Qwen Research License) en la evaluación.
 
 ### Referencias
 
@@ -451,7 +537,32 @@ marcador-tei/
 - TEI Consortium. *TEI P5: Guidelines for Electronic Text Encoding and Interchange*, versión 4.12.0. <https://tei-c.org/guidelines/p5/>
 - Smith, Ray. «An Overview of the Tesseract OCR Engine». *Ninth International Conference on Document Analysis and Recognition (ICDAR 2007)*, 2007.
 
-**Cómo citar**: Ortuño Casanova, Rocío. *Marcador TEI-DraCor: etiquetado de obras de teatro en XML-TEI con herramientas abiertas*, versión 1.0, 2026.
+**Cómo citar**: Ortuño Casanova, Rocío, y Emilio Vivó Capdevila. *Marcador TEI-DraCor: etiquetador automático en XML-TEI según el esquema de DraCor*, versión 1.2.0. LINHD · GRESEL-UNED, 2026.
+
+## Revisión 1.2.0
+
+Cambios a partir de la revisión de los resultados de la versión 1.1.0 (20 de diciembre de 2026):
+
+- **Limpieza previa (etapa 0)**: antes de analizar la estructura, toda línea que sea solo un número de página («41», «-41-», «[41]», «Pág. 41»), una dirección web, un identificador del visor de la biblioteca, una fecha u hora de impresión o «n/total» se marca como ruido protegido; los fragmentos web pegados a una línea de texto («Retírate… Escena II (ff4f1496-…html)») se eliminan y el resto se analiza. El ruido se marca, no se borra: sigue visible en *Estructura* y se puede recuperar.
+- **El reparto manda**: si la obra tiene un reparto fiable, sus personajes se reconocen como hablantes desde la primera aparición, también los grupos («CRIADO» con «Criados, que no hablan») y los colectivos («TODOS», «UNA VOZ EN LO ALTO»). Un hablante que no está en el reparto solo se admite si se repite (dos veces en línea propia o tres seguido del parlamento), para no perder personajes que el reparto impreso omite («Forastero», «El Señor Jesucristo»); una forma aislada que no casa con el reparto no se convierte en personaje.
+- **Hablante con tratamiento al principio de línea**: «D. RAFAEL. ¡Niña!», «D. RAFAEL, ¡Qué tontas!», «D. RAFAEL.. Tanto…», «DOÑA CONCEPCIÓN.- Que entre», «Don Rafael: Ya voy» se reconocen aunque aparezcan una sola vez y aunque el parlamento vaya pegado, si el nombre está en mayúsculas o en el reparto. Solo al principio de línea: una mención o un vocativo en medio del parlamento nunca es un hablante, y tampoco lo es una línea en la que el nombre sigue en minúscula («DOÑA CONCEPCIÓN, asomada a la galería…», que es acotación).
+- **Ningún personaje sin letras**: un número, una fecha o un símbolo nunca es un personaje, lo proponga la regla o el modelo.
+- **Reparto partido entre páginas**: en los PDF impresos desde el visor de la BVMC, parte de la tabla PERSONAJES / ACTORES aparece tras el encabezado del primer acto (*Mancha que limpia*, *Casandra*). Se reconoce y se devuelve al `castList`, con la alternancia personaje / actor calculada sobre la tabla completa.
+- **IA (híbrida y completa)**: el modelo elige el hablante de una lista cerrada con los personajes conocidos; una línea solo pasa a ser de hablante si empieza por un nombre que casa con el elegido, y el nombre es ese comienzo, nunca la línea entera (así se evitan los personajes formados por fragmentos de diálogo); el modelo no puede cambiar las líneas marcadas como ruido.
+- **Metadatos**: la fuente digital tiene la opción «Otros» para escribir a mano el nombre y la URL.
+
+## Revisión 1.1.0
+
+Mejoras del análisis por reglas a partir de los errores observados en las 14 obras de la evaluación (§ 5.1 y 5.3):
+
+- **Encabezados**: se aceptan adornos y puntuación («=ACTO UNICO=», «ACTO I,», «ESCENA. TERCERA») y ordinales deformados por el OCR («EFUNDO ACTO», «ESCENA FIBAL»); se descartan falsos encabezados («(Aparte)», «Acto seguido»). Si antes del primer encabezado reconocido ya hay diálogo claro, el cuerpo empieza en el primer hablante.
+- **Páginas web impresas** (PDF obtenidos imprimiendo el visor HTML de una biblioteca): se ignoran las direcciones, fechas de impresión, «1/21», «Accesibilidad» y la línea de título del navegador.
+- **Reparto**: líneas de puntos hasta la edad («AMELIA........, 28 años») y edades en otra columna pasan a `roleDesc`; personaje y actor alternos («BLANCA. / SRA. GUERRERO.») o en dos columnas se asocian (`castItem/actor`); un encabezado sin personajes ya no produce un `castList` vacío; las entradas sin parlamentos que son restos de OCR no se convierten en personajes, y una entrada deformada que se parece a un hablante se une a él.
+- **Hablantes**: se reconocen «NOMBRE.-», «NOMBRE. -» y «DON MIGUEL, - Texto»; «Sí», «No», «Bueno»… no son hablantes; la relación de personajes en escena tras «Escena III» («DOÑA CONCEPCIÓN y DON JUSTO.») es acotación; los hablantes colectivos («BLANCA y PLÁCIDO») se resuelven en varios `@who`; los ordinales leídos mal por el OCR («AMIGO 19», «MOZO 22» por 1º y 2º) se corrigen; las variantes deformadas de un hablante frecuente («ANDHSS», «KARY») se unen a él (sin unir JUAN y JUANA); los nombres al margen que el PDF guarda en otra columna se reordenan por altura.
+- **OCR**: en las obras con hablante en línea propia se aprende la posición habitual de los hablantes para reconocer los nombres que el OCR ha deformado; las líneas mecanografiadas con letras espaciadas («l a s h i j a s») ya no se toman por basura; si la capa de texto de un PDF es un OCR antiguo con muchas palabras deformadas, la aplicación hace OCR de tres páginas de muestra y, si el resultado es claramente más limpio, repite el OCR de toda la obra y conserva en cada página la versión más limpia (esto alarga unos minutos la extracción de esas obras).
+- **Interfaz**: el título de la portada pasa a ser «Etiquetador automático en XML-TEI según el esquema de DraCor»; los créditos incluyen al equipo, el proyecto GRESEL-UNED y la declaración de creación con Claude.
+
+Las reglas nuevas se aplican al analizar obras. En un proyecto ya corregido a mano, guardar antes una copia del `.marcador.json`.
 
 ## Revisión 1.0.4
 
@@ -463,5 +574,7 @@ Las nuevas reglas se aplican al analizar obras. En un proyecto ya corregido, gua
 
 ## Declaración de uso de IA
 
-Las modificaciones de las reglas de reconocimiento de acotaciones y las ampliaciones de la documentación de la versión 1.0.4 se realizaron con asistencia de Codex de OpenAI, identificado en la sesión como basado en GPT-6. El mismo modelo se ha utilizado para realizar un primer borrador de este READ.ME
+La aplicación se creó con **Claude** (Anthropic) en conversación con el equipo, que formuló las reglas filológicas, revisó los resultados y decidió qué incorporar: versiones 1.0 a 1.0.3 (24–26 de noviembre de 2026) y versiones 1.1.0 y 1.2.0, creadas con **Claude Opus 5.5** el 19 y el 20 de diciembre de 2026, incluida la evaluación de los apartados 5.1 a 5.4 (obtención de los estándares de referencia, ejecución de la aplicación sin corregir sus resultados y cálculo de las medidas).
+
+Las modificaciones de las reglas de reconocimiento de acotaciones y las ampliaciones de la documentación de la versión 1.0.4 se realizaron con asistencia de Codex de OpenAI, identificado en la sesión como basado en GPT-6. El mismo modelo se ha utilizado para realizar un primer borrador de este README
 
