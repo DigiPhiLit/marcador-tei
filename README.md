@@ -289,12 +289,12 @@ Se marcan como **ruido**: números de página; encabezados y pies corridos (text
 
 - **Esquema**: compilado desde el ODD oficial ([dracor-org/dracor-schema](https://github.com/dracor-org/dracor-schema), commit `a813454`, 19-11-2026) con la versión de TEI P5 que declara (4.12.0). Como no había `ant`, se reprodujo el *build* llamando directamente con Saxon a las XSLT de las TEI Stylesheets (`odd2odd.xsl` → `odd2relax.xsl`, `extract-isosch.xsl`), con una carpeta local que simula el servidor de la TEI para `p5subset.xml`. El procedimiento está en `scripts/actualizar_esquema.py --desde-odd`; sin argumentos, el script descarga `schema.rng` y `dracor.sch` de dracor.org.
 - **Relax NG con jing** (Java). Se probó libxml2 (lxml): no logra compilar este esquema en más de cinco minutos; jing lo valida en menos de un segundo.
-- **Schematron** sin Java: las reglas de DraCor usan XPath 2 (`every … satisfies`, `matches()`, `sch:let`, `current()`), así que se compilan a XSLT con el esqueleto ISO de referencia (incluido en lxml) —trasladando antes el `@role` de cada `rule` a sus `assert`/`report`, que el esqueleto XSLT 1 no admite— y el resultado se ejecuta con **SaxonC-HE** (paquete pip). Se probaron las fixtures del propio repositorio de DraCor (`tst000018-who-references`, `tst000013-sex`…): los errores esperados aparecen.
+- **Schematron** sin Java: las reglas de DraCor usan XPath 2 (`every … satisfies`, `matches()`, `sch:let`, `current()`), así que se compilan a XSLT con el esqueleto ISO de referencia (incluido en lxml) —trasladando antes el `@role` de cada `rule` a sus `assert`/`report`, que el esqueleto XSLT 1 no admite— y el resultado se ejecuta con **SaxonC-HE** (paquete pip). Se probaron las fixtures del propio repositorio de DraCor (`tst000018-who-references`, `tst000013-sex`…): aparecen los errores esperados.
 - **Comprobaciones propias**: buena formación, ids duplicados, `@who` sin personaje, personajes sin parlamentos, valores de sexo, patrón de ids y presencia de la fuente original.
 
 ### 4.10 Interfaz
 
-FastAPI sirve una página única escrita en HTML, CSS y JavaScript sin bibliotecas ni CDN, de modo que funciona sin conexión. Fondo blanco, tipografía del sistema, serifa para el texto dramático, el rojo y el gris del logotipo del LINHD como únicos acentos, y un color por etiqueta. El logotipo se obtuvo de la web del LINHD (`linhd.uned.es`). La página **Créditos y referencias** (`/creditos`) recoge LINHD, DraCor, TEI, las bibliotecas de procedencia de los textos y todo el software usado.
+FastAPI sirve una página única escrita en HTML, CSS y JavaScript que funciona sin conexión. La página **Créditos y referencias** (`/creditos`) recoge LINHD, DraCor, TEI, las bibliotecas de procedencia de los textos y todo el software usado.
 
 ### 4.11 Pruebas
 
@@ -318,7 +318,7 @@ Las tres obras representan los casos que la aplicación debía resolver:
 - ***Flor del Carmelo***: mecanoscrito con cubierta sin texto, jornadas con erratas («PRIMERA JORNDAD», «ESCENA 11»), prosa y verso alternos, versos sin mayúscula inicial, rezos a coro («TODAS»).
 - ***Prisionera de amor***: digitalización a doble página (dos columnas), hablante en línea con punto («Doña Teodora. Venid amigos…»), ordinales («1.er Segador», «I. ER SEGADOR»), sangría francesa, canciones en español y en tagalo, acotaciones entre paréntesis dentro de los parlamentos.
 
-Qué queda para la revisión humana (lo marcan los filtros de dudas y la tabla de personajes): variantes que conviene fusionar («En ordenanza»/«El Ordenanza», «Son Gonzaga»/«Sor Gonzaga», diminutivos como «Berting»/«Alberting»), acotaciones sin paréntesis dentro de un parlamento, un parlamento en prosa que sigue a un poema dentro del mismo `<sp>`, y algún hablante cuyo nombre el OCR ha deformado. Son exactamente los casos para los que está pensada la revisión con IA en modo híbrido.
+Quedan variantes que habría que fusionar («En ordenanza»/«El Ordenanza», «Son Gonzaga»/«Sor Gonzaga», diminutivos como «Berting»/«Alberting»), acotaciones sin paréntesis dentro de un parlamento, un parlamento en prosa que sigue a un poema dentro del mismo `<sp>`, y algún hablante cuyo nombre el OCR ha deformado. Para este tipo de correcciones está pensada la revisión con IA en modo híbrido.
 
 ### 5.1 Evaluación frente al estándar de referencia
 
@@ -341,7 +341,7 @@ Con solo reglas (versión 1.0.3), la calidad dependía sobre todo de la fuente: 
 
 ### 5.2 Tiempos de proceso, modelos y equipo
 
-**Equipo**: portátil con Windows 11 (64 bits), Intel Core Ultra 7 255H (16 núcleos, 2,0 GHz), 64 GB de RAM a 5600 MT/s, gráfica integrada Intel Arc 140T (comparte la RAM; sin GPU dedicada). Ollama ejecutó el modelo **solo en la CPU** (`size_vram = 0`): no tiene soporte nativo para las gráficas integradas de Intel y su acceso mediante Vulkan es todavía experimental. Los tiempos son, por tanto, el caso más desfavorable.
+**Equipo**: portátil con Windows 11 (64 bits), Intel Core Ultra 7 255H (16 núcleos, 2,0 GHz), 64 GB de RAM a 5600 MT/s, gráfica integrada Intel Arc 140T (comparte la RAM; sin GPU dedicada). Ollama ejecutó el modelo **solo en la CPU** (`size_vram = 0`): no tiene soporte nativo para las gráficas integradas de Intel y su acceso mediante Vulkan es todavía experimental. Los tiempos son, por tanto, el caso más desfavorable pero prueban que se puede realizar todo el proceso solo con CPU, lo que ofrece posibilidades de accesibilidad.
 
 **Programas**: Marcador TEI-DraCor 1.0.3; Tesseract (`spa`); Jing con Eclipse Temurin JRE 21; SaxonC-HE; esquema DraCor `a813454`; Ollama 0.40.22; modelo `qwen2.5:3b` (3,1 B parámetros, Q4_K_M, 1,9 GB, contexto de 16 384 tókenes; *Qwen Research License*, de uso no comercial). Se eligió este modelo pequeño, y no el predeterminado (`gemma4:26b`), para medir el caso más exigente: un modelo que cabe en cualquier portátil y funciona sin GPU.
 
@@ -349,15 +349,15 @@ Con solo reglas (versión 1.0.3), la calidad dependía sobre todo de la fuente: 
 
 | Obra | Páginas | Solo reglas | IA completa | IA híbrida |
 |---|---:|---:|---:|---:|
-| *Asclepigenia* | 29 | 4 s | 2 h 58 min (17)¹ | — |
-| *Teresa* | 35 | 6 s | 3 h 44 min (24)¹ | — |
-| *La venganza de Atahualpa* | 67 | 10 s | 3 h 31 min (42)¹ | — |
-| *Casandra* | 94 | 1 min 10 s² | — | 55 min (31 de 62) |
-| *Mancha que limpia* | 113 | 1 min 12 s² | — | 60 min (35 de 71) |
-| *A fuerza de arrastrarse* | 130 | 18 s | — | 1 h 20 min (48 de 77) |
-| Ocho obras filipinas³ | 8–130 | 27 s – 5 min 56 s | — | — |
+| *Asclepigenia* | 29 | 4 s | 2 h 58 min (17) | — |
+| *Teresa* | 35 | 6 s | 3 h 44 min (24) | — |
+| *La venganza de Atahualpa* | 67 | 10 s | 3 h 31 min (42) | — |
+| *Casandra* | 94 | 1 min 10 s¹ | — | 55 min (31 de 62) |
+| *Mancha que limpia* | 113 | 1 min 12 s¹ | — | 60 min (35 de 71) |
+| *A fuerza de arrastrarse* | 130 | 18 s¹ | — | 1 h 20 min (48 de 77) |
+| Ocho obras filipinas² | 8–130 | 27 s – 5 min 56 s | — | — |
 
-¹ Coincidieron en el mismo servidor de modelos con otras ejecuciones de IA completa: el tiempo está inflado. ² Varias obras procesadas a la vez. ³ Procesadas a la vez; el máximo corresponde a *José, el carpintero*, con OCR en sus 46 páginas.
+¹ Varias obras procesadas a la vez. ² Procesadas a la vez; el máximo corresponde a *José, el carpintero*, con OCR en sus 46 páginas.
 
 Las reglas tardan entre 0,1 y 0,2 s por página con capa de texto; el OCR eleva el coste a varios segundos por página. El modelo tarda unos 100–110 s por tramo (medido en las ejecuciones híbridas, sin otras simultáneas), unos 2,5 s por línea: la IA completa de una obra de 60–85 tramos supondría de 1,5 a 2,5 horas, y la híbrida revisa aproximadamente la mitad de los tramos.
 
@@ -442,8 +442,6 @@ Gran parte de los errores restantes procede de la transcripción de partida (§ 
 - La validación Relax NG necesita Java; sin él, se ejecutan el Schematron y las comprobaciones propias.
 
 ### Trabajo futuro (versión 1.3.0)
-
-Como las nueve obras de § 5.4 servirán para desarrollar la versión 1.3.0, su evaluación necesitará un conjunto nuevo de obras con marcado de referencia.
 
 **Estructura y ruido**
 
@@ -574,7 +572,7 @@ Las nuevas reglas se aplican al analizar obras. En un proyecto ya corregido, gua
 
 ## Declaración de uso de IA
 
-La aplicación se creó con **Claude** (Anthropic) en conversación con el equipo, que formuló las reglas filológicas, revisó los resultados y decidió qué incorporar: versiones 1.0 a 1.0.3 (24–26 de noviembre de 2026) y versiones 1.1.0 y 1.2.0, creadas con **Claude Opus 5.5** el 19 y el 20 de diciembre de 2026, incluida la evaluación de los apartados 5.1 a 5.4 (obtención de los estándares de referencia, ejecución de la aplicación sin corregir sus resultados y cálculo de las medidas).
+La aplicación se creó con **Claude** (Anthropic) en conversación con el equipo, que formuló las reglas filológicas y revisó los resultados, contribuyendo a decidir qué incorporar: versiones 1.0 a 1.0.3 (24–26 de noviembre de 2026) y versiones 1.1.0 y 1.2.0, creadas con **Claude Opus 5.5** el 19 y el 20 de diciembre de 2026, incluida la evaluación de los apartados 5.1 a 5.4 (obtención de los estándares de referencia, ejecución de la aplicación sin corregir sus resultados y cálculo de las medidas).
 
 Las modificaciones de las reglas de reconocimiento de acotaciones y las ampliaciones de la documentación de la versión 1.0.4 se realizaron con asistencia de Codex de OpenAI, identificado en la sesión como basado en GPT-6. El mismo modelo se ha utilizado para realizar un primer borrador de este README
 
